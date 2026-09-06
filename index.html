@@ -560,7 +560,7 @@ input:focus,select:focus,textarea:focus{
 <header>
 <div class="container nav">
 
-```
+
 <div class="logo">
     ONE MILLION <span>PIXELS</span>
 </div>
@@ -574,7 +574,7 @@ input:focus,select:focus,textarea:focus{
 <a href="#registerSection" class="btn btn-primary">
     Book a Pixel
 </a>
-```
+
 
 </div>
 </header>
@@ -582,7 +582,7 @@ input:focus,select:focus,textarea:focus{
 <section class="hero">
 <div class="container">
 
-```
+
 <div class="badge">
     ✦ 1,00,000 Pixel Business Wall
 </div>
@@ -619,7 +619,7 @@ input:focus,select:focus,textarea:focus{
     </div>
 
 </div>
-```
+
 
 </div>
 </section>
@@ -627,7 +627,7 @@ input:focus,select:focus,textarea:focus{
 <section id="wallSection">
 <div class="container">
 
-```
+
 <div class="title">
     <h2>Live Business Wall</h2>
     <p>1 square = 1 pixel · 1,00,000 positions available per state</p>
@@ -694,7 +694,7 @@ input:focus,select:focus,textarea:focus{
     <span>◆ Edge ₹799</span>
     <span>◆ Corner ₹999</span>
 </div>
-```
+
 
 </div>
 </section>
@@ -702,7 +702,7 @@ input:focus,select:focus,textarea:focus{
 <section id="pricingSection">
 <div class="container">
 
-```
+
 <div class="title">
     <h2>Pixel Pricing</h2>
     <p>Choose the location that suits your business.</p>
@@ -735,7 +735,7 @@ input:focus,select:focus,textarea:focus{
     </div>
 
 </div>
-```
+
 
 </div>
 </section>
@@ -743,7 +743,7 @@ input:focus,select:focus,textarea:focus{
 <section id="registerSection">
 <div class="container">
 
-```
+
 <div class="title">
     <h2>Register Your Business</h2>
     <p>Submit your details and complete payment.</p>
@@ -944,7 +944,7 @@ input:focus,select:focus,textarea:focus{
     </form>
 
 </div>
-```
+
 
 </div>
 </section>
@@ -961,15 +961,15 @@ onclick="closeModal('paymentModal')"
 
 >
 
-```
+
 ×
-```
+
 
 </button>
 
 <div class="payment-box">
 
-```
+
 <h2>Complete Payment</h2>
 
 <p style="
@@ -1030,7 +1030,7 @@ onclick="closeModal('paymentModal')"
     Your payment will be marked for admin verification.
     The business will appear on the public wall only after approval.
 </div>
-```
+
 
 </div>
 
@@ -1049,9 +1049,9 @@ onclick="closeModal('detailsModal')"
 
 >
 
-```
+
 ×
-```
+
 
 </button>
 
@@ -1175,6 +1175,7 @@ function headers(extra = {}){
 
     return {
         "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer " + SUPABASE_KEY,
         "Content-Type":"application/json",
         ...extra
     };
@@ -2189,6 +2190,11 @@ async function uploadFile(
         );
 
         xhr.setRequestHeader(
+            "Authorization",
+            "Bearer " + SUPABASE_KEY
+        );
+
+        xhr.setRequestHeader(
             "Content-Type",
             contentType
         );
@@ -2196,6 +2202,11 @@ async function uploadFile(
         xhr.setRequestHeader(
             "x-upsert",
             "false"
+        );
+
+        xhr.setRequestHeader(
+            "cache-control",
+            "3600"
         );
 
         xhr.upload.onprogress =
@@ -2277,8 +2288,9 @@ async function uploadFile(
 
                         message =
                             data.message ||
-                            data.error ||
                             data.error_description ||
+                            data.error ||
+                            data.statusCode ||
                             data.hint ||
                             message;
 
@@ -2504,6 +2516,21 @@ document
             if(!videoFile){
                 throw new Error(
                     "Please select an advertisement video."
+                );
+            }
+
+            const MAX_LOGO_SIZE = 5 * 1024 * 1024;
+            const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+
+            if(logoFile.size > MAX_LOGO_SIZE){
+                throw new Error(
+                    "Business logo is too large. Please use an image up to 5 MB."
+                );
+            }
+
+            if(videoFile.size > MAX_VIDEO_SIZE){
+                throw new Error(
+                    "Advertisement video is too large. Please use a video up to 50 MB."
                 );
             }
 
@@ -3105,6 +3132,9 @@ document
                 "price"
             ).value = "";
 
+            document.getElementById("state").value =
+                selectedState;
+
             hideUploadProgress();
 
         },0);
@@ -3112,6 +3142,29 @@ document
     }
 );
 
+
+
+
+/* =========================================================
+   GLOBAL ERROR SAFETY
+========================================================= */
+
+window.addEventListener("unhandledrejection", function(event){
+
+    console.error("Unhandled promise error:", event.reason);
+
+    const message =
+        event.reason?.message ||
+        "Unexpected network error. Please try again.";
+
+    const box = document.getElementById("statusBox");
+
+    if(box){
+        box.className = "status error";
+        box.textContent = "Error: " + message;
+    }
+
+});
 
 /* =========================================================
    INITIALIZATION
