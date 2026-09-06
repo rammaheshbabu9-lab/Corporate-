@@ -208,9 +208,48 @@ textarea{
 
 .wall{
     display:grid;
-    grid-template-columns:repeat(20,minmax(35px,1fr));
+    grid-template-columns:repeat(10,minmax(34px,1fr));
     gap:3px;
-    min-width:760px;
+    min-width:520px;
+}
+.wall-page-note{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:14px 0 0;
+    color:#6b7280;
+    font-size:13px;
+}
+.wall-pages{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:14px;
+}
+.wall-page-btn{
+    border:1px solid #d1d5db;
+    background:#fff;
+    color:#374151;
+    border-radius:8px;
+    padding:7px 10px;
+    font-weight:700;
+    cursor:pointer;
+}
+.wall-page-btn.active{
+    background:#111827;
+    color:#fff;
+    border-color:#111827;
+}
+@media(max-width:500px){
+    .wall{
+        grid-template-columns:repeat(10,minmax(28px,1fr));
+        min-width:360px;
+        gap:2px;
+    }
+    .pixel-no{font-size:6px;}
 }
 
 .pixel{
@@ -569,7 +608,7 @@ select {
 
         <div class="title">
             <h2>Live Business Wall</h2>
-            <p>1 block = 100 pixels · 1,000 blocks available</p>
+            <p>1 square = 1 pixel · 1,00,000 positions available per state</p>
         </div>
 
         <div class="toolbar">
@@ -603,6 +642,12 @@ select {
 
         <div class="wall-box">
             <div id="wall" class="wall"></div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#6b7280;">
+            <span>◆ Center ₹599</span>
+            <span>◆ Premium ₹699</span>
+            <span>◆ Edge ₹799</span>
+            <span>◆ Corner ₹999</span>
         </div>
 
     </div>
@@ -711,14 +756,14 @@ select {
                     </div>
 
                     <div class="field">
-                        <label>Block Number *</label>
+                        <label>Position Number *</label>
                         <input
                             id="blockNumber"
                             type="number"
                             min="1"
-                            max="1000"
+                            max="100000"
                             required
-                            placeholder="1 - 1000"
+                            placeholder="1 - 100000"
                             onchange="updatePrice()"
                         >
                     </div>
@@ -873,9 +918,11 @@ const AD_VIDEO_STORAGE_URL =
 const UPI_ID =
     "yourplaystory-1@oksbi";
 
-const TOTAL_BLOCKS = 1000;
-const PIXELS_PER_BLOCK = 100;
+const TOTAL_BLOCKS = 100000;
+const PIXELS_PER_BLOCK = 1;
 const TOTAL_PIXELS = 100000;
+const GRID_COLUMNS = 100;
+const PAGE_SIZE = 1000;
 
 const SECTORS = [
     "Banking",
@@ -967,34 +1014,24 @@ function escapeAttr(value) {
 }
 
 function getZone(block) {
+    const row = Math.ceil(block / GRID_COLUMNS);
+    const col = ((block - 1) % GRID_COLUMNS) + 1;
+    const lastRow = Math.ceil(TOTAL_BLOCKS / GRID_COLUMNS);
+    const lastCol = GRID_COLUMNS;
 
-    const row = Math.ceil(block / 20);
-    const col = ((block - 1) % 20) + 1;
-
-    const lastRow = 50;
-
-    if (
-        (row === 1 || row === lastRow) &&
-        (col === 1 || col === 20)
-    ) {
+    if ((row === 1 || row === lastRow) &&
+        (col === 1 || col === lastCol)) {
         return "corner";
     }
 
-    if (
-        row === 1 ||
-        row === lastRow ||
-        col === 1 ||
-        col === 20
-    ) {
+    if (row === 1 || row === lastRow ||
+        col === 1 || col === lastCol) {
         return "edge";
     }
 
-    if (
-        row >= 2 &&
-        row <= 10 &&
-        col >= 2 &&
-        col <= 19
-    ) {
+    // Same premium/center concept as the old UI, scaled to the larger wall.
+    if (row >= 2 && row <= 10 &&
+        col >= 2 && col <= lastCol - 1) {
         return "premium";
     }
 
@@ -1082,8 +1119,7 @@ function updateStats() {
 
     const count = businesses.length;
 
-    const soldPixels =
-        count * PIXELS_PER_BLOCK;
+    const soldPixels = count;
 
     const available =
         TOTAL_PIXELS - soldPixels;
@@ -1160,95 +1196,102 @@ function populateSectorFilter() {
    FILTER
 ========================================================= */
 
-function getFilteredBusinesses() {
-
-    const search =
-        document.getElementById("searchInput")
-        .value
-        .trim()
-        .toLowerCase();
-
-    const sector =
-        document.getElementById("sectorFilter").value;
-
-    const zone =
-        document.getElementById("zoneFilter").value;
-
-    return businesses.filter(b => {
-        if (b.state && b.state !== selectedState) return false;
-
-        const block =
-            Number(b.block_number);
-
-        const matchesSearch =
-            !search ||
-            String(b.company_name || "")
-                .toLowerCase()
-                .includes(search) ||
-            String(b.sector || "")
-                .toLowerCase()
-                .includes(search) ||
-            String(block).includes(search);
-
-        const matchesSector =
-            !sector ||
-            b.sector === sector;
-
-        const matchesZone =
-            !zone ||
-            getZone(block) === zone;
-
-        return matchesSearch &&
-               matchesSector &&
-               matchesZone;
-    });
-}
-
-function applyFilters() {
-    renderWall();
-}
 
 
 /* =========================================================
    WALL
 ========================================================= */
 
+function getFilteredBusinesses() {
+    const search = (document.getElementById("searchInput")?.value || "")
+        .trim().toLowerCase();
+    const sector = document.getElementById("sectorFilter")?.value || "";
+    const zone = document.getElementById("zoneFilter")?.value || "";
+
+    return businesses.filter(b => {
+        if (b.state && b.state !== selectedState) return false;
+        const block = Number(b.block_number);
+        const matchesSearch =
+            !search ||
+            String(b.company_name || "").toLowerCase().includes(search) ||
+            String(b.sector || "").toLowerCase().includes(search) ||
+            String(block).includes(search);
+        const matchesSector = !sector || b.sector === sector;
+        const matchesZone = !zone || getZone(block) === zone;
+        return matchesSearch && matchesSector && matchesZone;
+    });
+}
+
+let currentWallPage = 1;
+
 function renderWall() {
-
-    const wall =
-        document.getElementById("wall");
-
+    const wall = document.getElementById("wall");
     if (!wall) return;
 
-    wall.innerHTML = "";
-
-    const filtered =
-        getFilteredBusinesses();
-
+    const filtered = getFilteredBusinesses();
     const businessMap = new Map();
 
     filtered.forEach(b => {
-
-        if (b.block_number) {
-            businessMap.set(
-                Number(b.block_number),
-                b
-            );
+        const n = Number(b.block_number);
+        if (Number.isInteger(n) && n >= 1 && n <= TOTAL_BLOCKS) {
+            businessMap.set(n, b);
         }
     });
 
-    for (let i = 1; i <= TOTAL_BLOCKS; i++) {
+    const totalPages = Math.ceil(TOTAL_BLOCKS / PAGE_SIZE);
+    currentWallPage = Math.max(1, Math.min(currentWallPage, totalPages));
 
-        const business =
-            businessMap.get(i);
+    const startNo = (currentWallPage - 1) * PAGE_SIZE + 1;
+    const endNo = Math.min(TOTAL_BLOCKS, startNo + PAGE_SIZE - 1);
 
-        const pixel =
-            createPixel(i,business);
+    wall.innerHTML = "";
 
-        wall.appendChild(pixel);
+    for (let i = startNo; i <= endNo; i++) {
+        wall.appendChild(createPixel(i, businessMap.get(i)));
     }
+
+    const oldPager = document.getElementById("wallPager");
+    if (oldPager) oldPager.remove();
+
+    const pager = document.createElement("div");
+    pager.id = "wallPager";
+    pager.innerHTML = `
+        <div class="wall-page-note">
+            <span>${startNo.toLocaleString("en-IN")} – ${endNo.toLocaleString("en-IN")} of ${TOTAL_BLOCKS.toLocaleString("en-IN")} positions</span>
+            <strong>${escapeHtml(selectedState)}</strong>
+        </div>
+        <div class="wall-pages">
+            <button class="wall-page-btn" onclick="goWallPage(1)">First</button>
+            <button class="wall-page-btn" onclick="goWallPage(${Math.max(1,currentWallPage-1)})">‹</button>
+            ${buildPageButtons(totalPages)}
+            <button class="wall-page-btn" onclick="goWallPage(${Math.min(totalPages,currentWallPage+1)})">›</button>
+            <button class="wall-page-btn" onclick="goWallPage(${totalPages})">Last</button>
+        </div>
+    `;
+    wall.parentElement.appendChild(pager);
 }
 
+function buildPageButtons(totalPages) {
+    const set = new Set([1, totalPages, currentWallPage]);
+    for (let p = currentWallPage - 2; p <= currentWallPage + 2; p++) {
+        if (p >= 1 && p <= totalPages) set.add(p);
+    }
+    return [...set].sort((a,b)=>a-b).map((p, i, arr) => {
+        const gap = i > 0 && p - arr[i-1] > 1 ? '<span style="padding:7px 2px">…</span>' : '';
+        return gap + `<button class="wall-page-btn ${p===currentWallPage?'active':''}" onclick="goWallPage(${p})">${p}</button>`;
+    }).join("");
+}
+
+function goWallPage(page) {
+    currentWallPage = Math.max(1, Math.min(Math.ceil(TOTAL_BLOCKS / PAGE_SIZE), Number(page) || 1));
+    renderWall();
+    document.getElementById("wallSection")?.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function applyFilters() {
+    currentWallPage = 1;
+    renderWall();
+}
 
 /* =========================================================
    CREATE PIXEL
@@ -1269,7 +1312,7 @@ function createPixel(blockNumber,business) {
     if (!business) {
 
         pixel.title =
-            `Block #${blockNumber} Available`;
+            `Position #${blockNumber} Available · ${getZone(blockNumber).toUpperCase()}`;
 
         pixel.innerHTML = `
             <div class="pixel-no">
@@ -1400,8 +1443,8 @@ function openDetails(business) {
         </div>
 
         <div class="detail-row">
-            <strong>Pixels</strong>
-            ${PIXELS_PER_BLOCK} Pixels
+            <strong>Position</strong>
+            1 Square / 1 Pixel
         </div>
 
         <div class="detail-row">
@@ -1654,14 +1697,14 @@ document
     if (
         !blockNumber ||
         blockNumber < 1 ||
-        blockNumber > 1000
+        blockNumber > TOTAL_BLOCKS
     ) {
 
         status.className =
             "status error";
 
         status.textContent =
-            "Please select a block between 1 and 1000.";
+            "Please select a position between 1 and 1,00,000.";
 
         return;
     }
@@ -1912,6 +1955,7 @@ function syncRegistrationState(){
     const sectorFilter = document.getElementById("sectorFilter");
     if (sectorFilter) { sectorFilter.value = ""; const t=document.getElementById("sectorFilterTriggerText"); if(t) t.textContent="All Sectors"; }
 
+    currentWallPage = 1;
     loadBusinesses();
 }
 
@@ -1929,6 +1973,7 @@ function changeState(){
     if(zoneFilter) zoneFilter.value="";
     const title=document.querySelector(".hero h1");
     if(title) title.innerHTML=`ONE MILLION PIXELS HOMEPAGE<br><span style="font-size:.45em;opacity:.9">${escapeHtml(selectedState)} • 1,00,000 Pixels</span>`;
+    currentWallPage = 1;
     loadBusinesses();
 }
 
