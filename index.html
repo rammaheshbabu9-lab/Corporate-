@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ONE MILLION PIXELS</title>
+<title>MILLION PIXEL</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,6 +62,8 @@ header{
 
 .btn-primary{background:#111827;color:#fff}
 .btn-blue{background:#2563eb;color:#fff}
+.btn-green{background:#16a34a;color:#fff}
+.btn-light{background:#f3f4f6;color:#111827}
 
 .hero{
     background:#fff;
@@ -300,7 +301,9 @@ input,select,textarea{
     font:inherit;
 }
 
-input:focus,select:focus,textarea:focus{
+input:focus,
+select:focus,
+textarea:focus{
     border-color:#2563eb;
 }
 
@@ -344,6 +347,345 @@ input:focus,select:focus,textarea:focus{
     background:#eff6ff;
     color:#1d4ed8;
 }
+
+.sector-dropdown{
+    position:relative;
+    width:100%;
+    z-index:50;
+}
+
+.toolbar-sector{
+    flex:0 0 210px;
+}
+
+.sector-trigger{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    background:#fff;
+    font:inherit;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    cursor:pointer;
+    text-align:left;
+    color:#111827;
+}
+
+.sector-chevron{color:#6b7280}
+
+.sector-menu{
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:calc(100% + 4px);
+    background:#fff;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    box-shadow:0 12px 30px rgba(0,0,0,.14);
+    max-height:260px;
+    overflow:auto;
+    z-index:9999;
+    padding:5px;
+}
+
+.sector-dropdown.open .sector-menu{display:block}
+
+.sector-option{
+    padding:11px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.sector-option:hover{
+    background:#eff6ff;
+    color:#1d4ed8;
+}
+
+.upload-progress{
+    display:none;
+    margin-top:15px;
+}
+
+.progress-track{
+    height:8px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#2563eb;
+    transition:width .2s;
+}
+
+.progress-text{
+    font-size:12px;
+    color:#6b7280;
+    margin-top:5px;
+}
+
+/* FULL SCREEN */
+
+.full-screen{
+    display:none;
+    min-height:100vh;
+    background:#f7f8fa;
+    padding:35px 15px;
+}
+
+.full-screen.show{display:block}
+
+.screen-card{
+    width:min(700px,100%);
+    margin:20px auto;
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,.06);
+}
+
+.screen-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.screen-header .screen-icon{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    background:#eff6ff;
+    color:#2563eb;
+    font-size:30px;
+    font-weight:800;
+}
+
+.screen-header h2{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.screen-header p{
+    color:#6b7280;
+    line-height:1.6;
+}
+
+.payment-amount-box{
+    text-align:center;
+    background:#f9fafb;
+    border:1px solid #e5e7eb;
+    border-radius:15px;
+    padding:22px;
+    margin:20px 0;
+}
+
+.payment-amount-box span{
+    display:block;
+    color:#6b7280;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.payment-amount-box strong{
+    display:block;
+    font-size:40px;
+}
+
+.upi{
+    background:#f3f4f6;
+    border-radius:10px;
+    padding:14px;
+    margin:18px 0;
+    font-weight:800;
+    word-break:break-all;
+    text-align:center;
+}
+
+.registration-id-box{
+    text-align:center;
+    font-size:13px;
+    color:#6b7280;
+    margin:12px 0;
+}
+
+.registration-id-box strong{color:#111827}
+
+.payment-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.payment-actions .btn{min-width:145px}
+
+.payment-help{
+    margin-top:18px;
+    font-size:12px;
+    color:#6b7280;
+    line-height:1.6;
+    text-align:center;
+}
+
+.payment-warning{
+    background:#fffbeb;
+    border:1px solid #fde68a;
+    color:#92400e;
+    padding:13px;
+    border-radius:10px;
+    font-size:13px;
+    line-height:1.5;
+    margin-top:18px;
+}
+
+/* INVOICE */
+
+.invoice-card{width:min(760px,100%)}
+
+.invoice-top{
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+    padding-bottom:22px;
+    margin-bottom:20px;
+}
+
+.invoice-brand{
+    font-size:24px;
+    font-weight:900;
+}
+
+.invoice-brand span{color:#2563eb}
+
+.invoice-title{
+    margin-top:8px;
+    font-size:14px;
+    color:#6b7280;
+}
+
+.invoice-status{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 14px;
+    border-radius:30px;
+    background:#fff7ed;
+    color:#c2410c;
+    font-weight:800;
+    font-size:13px;
+}
+
+.invoice-logo{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    margin:0 auto 18px;
+    display:block;
+}
+
+.invoice-company{
+    text-align:center;
+    font-size:25px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.invoice-subtitle{
+    text-align:center;
+    color:#6b7280;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.invoice-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.invoice-row{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.invoice-row:nth-child(odd){
+    border-right:1px solid #e5e7eb;
+}
+
+.invoice-row strong{
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    color:#6b7280;
+    margin-bottom:5px;
+}
+
+.invoice-row span{
+    font-size:14px;
+    font-weight:600;
+    word-break:break-word;
+}
+
+.invoice-total{
+    margin-top:20px;
+    padding:20px;
+    background:#f9fafb;
+    border-radius:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.invoice-total span{
+    color:#6b7280;
+    font-weight:700;
+}
+
+.invoice-total strong{font-size:30px}
+
+.invoice-note{
+    margin-top:18px;
+    padding:14px;
+    border-radius:10px;
+    background:#eff6ff;
+    color:#1d4ed8;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.invoice-actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.invoice-actions .btn{min-width:150px}
+
+.invoice-footer{
+    text-align:center;
+    color:#9ca3af;
+    font-size:11px;
+    margin-top:25px;
+}
+
+/* MODAL */
 
 .modal{
     position:fixed;
@@ -402,132 +744,32 @@ input:focus,select:focus,textarea:focus{
     margin-bottom:3px;
 }
 
-.payment-box{text-align:center}
-
-.upi{
-    background:#f3f4f6;
-    border-radius:10px;
-    padding:14px;
-    margin:18px 0;
-    font-weight:800;
-    word-break:break-all;
-}
-
-.payment-actions{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    justify-content:center;
-    margin-top:20px;
-}
-
-.payment-help{
-    margin-top:15px;
-    font-size:12px;
-    color:#6b7280;
-    line-height:1.5;
-}
-
-.sector-dropdown{
-    position:relative;
-    width:100%;
-    z-index:50;
-}
-
-.toolbar-sector{
-    flex:0 0 210px;
-}
-
-.sector-trigger{
-    width:100%;
-    padding:13px 14px;
-    border:1px solid #d1d5db;
-    border-radius:9px;
-    background:#fff;
-    font:inherit;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    cursor:pointer;
-    text-align:left;
-    color:#111827;
-}
-
-.sector-chevron{
-    color:#6b7280;
-}
-
-.sector-menu{
-    display:none;
-    position:absolute;
-    left:0;
-    right:0;
-    top:calc(100% + 4px);
-    background:#fff;
-    border:1px solid #d1d5db;
-    border-radius:9px;
-    box-shadow:0 12px 30px rgba(0,0,0,.14);
-    max-height:260px;
-    overflow:auto;
-    z-index:9999;
-    padding:5px;
-}
-
-.sector-dropdown.open .sector-menu{display:block}
-
-.sector-option{
-    padding:11px 12px;
-    border-radius:7px;
-    cursor:pointer;
-    font-size:14px;
-}
-
-.sector-option:hover{
-    background:#eff6ff;
-    color:#1d4ed8;
-}
-
-.upload-progress{
-    display:none;
-    margin-top:15px;
-}
-
-.progress-track{
-    height:8px;
-    background:#e5e7eb;
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.progress-bar{
-    width:0%;
-    height:100%;
-    background:#2563eb;
-    transition:width .2s;
-}
-
-.progress-text{
-    font-size:12px;
-    color:#6b7280;
-    margin-top:5px;
-}
+/* MOBILE */
 
 @media(max-width:800px){
-    .stats,.pricing{
+
+    .stats,
+    .pricing{
         grid-template-columns:repeat(2,1fr);
     }
 
-    .form-grid{
-        grid-template-columns:1fr;
-    }
+    .form-grid{grid-template-columns:1fr}
 
     .field.full{grid-column:auto}
 
     .nav a{display:none}
+
+    .screen-card{padding:22px}
+
+    .invoice-grid{grid-template-columns:1fr}
+
+    .invoice-row:nth-child(odd){border-right:0}
 }
 
 @media(max-width:500px){
-    .stats,.pricing{
+
+    .stats,
+    .pricing{
         grid-template-columns:1fr;
     }
 
@@ -547,22 +789,73 @@ input:focus,select:focus,textarea:focus{
 
     .pixel-no{font-size:6px}
 
-    .toolbar-sector{
-        flex:1 1 100%;
+    .toolbar-sector{flex:1 1 100%}
+
+    .screen-card{
+        padding:18px;
+        border-radius:15px;
     }
+
+    .screen-header h2{font-size:25px}
+
+    .payment-amount-box strong{font-size:34px}
+
+    .payment-actions .btn,
+    .invoice-actions .btn{
+        width:100%;
+    }
+
+    .invoice-total strong{font-size:25px}
+}
+
+/* PRINT */
+
+@media print{
+
+    body{background:#fff}
+
+    body *{visibility:hidden}
+
+    #invoiceScreen,
+    #invoiceScreen *{
+        visibility:visible;
+    }
+
+    #invoiceScreen{
+        display:block !important;
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+        padding:0;
+        background:#fff;
+    }
+
+    .invoice-card{
+        width:100%;
+        box-shadow:none;
+        border:0;
+        margin:0;
+    }
+
+    .invoice-actions{display:none !important}
+
+    .invoice-note{border:1px solid #ddd}
 }
 </style>
-
 </head>
 
 <body>
 
+<!-- MAIN WEBSITE -->
+
+<div id="mainApp">
+
 <header>
 <div class="container nav">
 
-
 <div class="logo">
-    ONE MILLION <span>PIXELS</span>
+    MILLION <span>PIXEL</span>
 </div>
 
 <nav>
@@ -575,20 +868,18 @@ input:focus,select:focus,textarea:focus{
     Book a Pixel
 </a>
 
-
 </div>
 </header>
 
 <section class="hero">
 <div class="container">
 
-
 <div class="badge">
     ✦ 1,00,000 Pixel Business Wall
 </div>
 
 <h1 id="heroTitle">
-    ONE MILLION<br>PIXELS
+    MILLION<br>PIXEL
 </h1>
 
 <p>
@@ -620,13 +911,11 @@ input:focus,select:focus,textarea:focus{
 
 </div>
 
-
 </div>
 </section>
 
 <section id="wallSection">
 <div class="container">
-
 
 <div class="title">
     <h2>Live Business Wall</h2>
@@ -635,8 +924,7 @@ input:focus,select:focus,textarea:focus{
 
 <div class="toolbar">
 
-    <select id="stateFilter">
-    </select>
+    <select id="stateFilter"></select>
 
     <input
         id="searchInput"
@@ -644,7 +932,10 @@ input:focus,select:focus,textarea:focus{
         placeholder="Search company, sector or block..."
     >
 
-    <div class="sector-dropdown toolbar-sector" id="sectorFilterDropdown">
+    <div
+        class="sector-dropdown toolbar-sector"
+        id="sectorFilterDropdown"
+    >
 
         <button
             type="button"
@@ -695,13 +986,11 @@ input:focus,select:focus,textarea:focus{
     <span>◆ Corner ₹999</span>
 </div>
 
-
 </div>
 </section>
 
 <section id="pricingSection">
 <div class="container">
-
 
 <div class="title">
     <h2>Pixel Pricing</h2>
@@ -736,13 +1025,11 @@ input:focus,select:focus,textarea:focus{
 
 </div>
 
-
 </div>
 </section>
 
 <section id="registerSection">
 <div class="container">
-
 
 <div class="title">
     <h2>Register Your Business</h2>
@@ -751,287 +1038,326 @@ input:focus,select:focus,textarea:focus{
 
 <div class="form-box">
 
-    <div id="statusBox" class="status"></div>
+<div id="statusBox" class="status"></div>
 
-    <form id="businessForm">
+<form id="businessForm">
 
-        <div class="form-grid">
+<div class="form-grid">
 
-            <div class="field">
-                <label>State *</label>
-                <select id="state" required></select>
-            </div>
+<div class="field">
+<label>State *</label>
+<select id="state" required></select>
+</div>
 
-            <div class="field">
-                <label>Company / Brand Name *</label>
-                <input id="companyName" required>
-            </div>
+<div class="field">
+<label>Company / Brand Name *</label>
+<input id="companyName" required>
+</div>
 
-            <div class="field">
-                <label>Contact Person *</label>
-                <input id="contactPerson" required>
-            </div>
+<div class="field">
+<label>Contact Person *</label>
+<input id="contactPerson" required>
+</div>
 
-            <div class="field">
-                <label>Mobile Number *</label>
-                <input
-                    id="mobile"
-                    required
-                    maxlength="10"
-                    inputmode="numeric"
-                    placeholder="10 digit mobile"
-                >
-            </div>
+<div class="field">
+<label>Mobile Number *</label>
+<input
+    id="mobile"
+    required
+    maxlength="10"
+    inputmode="numeric"
+    placeholder="10 digit mobile"
+>
+</div>
 
-            <div class="field">
-                <label>Website</label>
-                <input
-                    id="website"
-                    placeholder="www.example.com"
-                >
-            </div>
+<div class="field">
+<label>Website</label>
+<input id="website" placeholder="www.example.com">
+</div>
 
-            <div class="field">
+<div class="field">
 
-                <label>Business Sector *</label>
+<label>Business Sector *</label>
 
-                <input
-                    type="hidden"
-                    id="sector"
-                    value=""
-                >
+<input type="hidden" id="sector" value="">
 
-                <div
-                    class="sector-dropdown"
-                    id="sectorDropdown"
-                >
+<div class="sector-dropdown" id="sectorDropdown">
 
-                    <button
-                        type="button"
-                        class="sector-trigger"
-                        id="sectorTrigger"
-                    >
-                        <span id="sectorTriggerText">
-                            Select Business Sector
-                        </span>
+<button
+type="button"
+class="sector-trigger"
+id="sectorTrigger"
+>
+<span id="sectorTriggerText">
+Select Business Sector
+</span>
+<span class="sector-chevron">▾</span>
+</button>
 
-                        <span class="sector-chevron">▾</span>
-                    </button>
-
-                    <div
-                        class="sector-menu"
-                        id="sectorMenu"
-                    ></div>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label>Position Number *</label>
-
-                <input
-                    id="blockNumber"
-                    type="number"
-                    min="1"
-                    max="100000"
-                    required
-                    placeholder="1 - 100000"
-                >
-
-            </div>
-
-            <div class="field">
-
-                <label>Selected Price</label>
-
-                <input
-                    id="price"
-                    readonly
-                    value=""
-                >
-
-            </div>
-
-            <div class="field full">
-
-                <label>Description</label>
-
-                <textarea
-                    id="description"
-                    rows="4"
-                    maxlength="500"
-                    placeholder="Tell visitors about your business..."
-                ></textarea>
-
-            </div>
-
-            <div class="field full">
-
-                <label>Business Logo *</label>
-
-                <input
-                    id="logo"
-                    type="file"
-                    accept="image/*"
-                    required
-                >
-
-                <div class="file-note">
-                    JPG, PNG or WEBP recommended.
-                </div>
-
-            </div>
-
-            <div class="field full">
-
-                <label>Advertisement Video *</label>
-
-                <input
-                    id="adVideo"
-                    type="file"
-                    accept="video/*,.mp4,.webm,.mov,.m4v,.avi,.mkv,.3gp,.mpeg,.mpg,.wmv,.flv,.ogv"
-                    required
-                >
-
-                <div class="file-note">
-                    Advertisement video. Duration is not checked.
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="upload-progress" id="uploadProgress">
-
-            <div class="progress-track">
-                <div
-                    class="progress-bar"
-                    id="progressBar"
-                ></div>
-            </div>
-
-            <div
-                class="progress-text"
-                id="progressText"
-            >
-                Uploading...
-            </div>
-
-        </div>
-
-        <div class="form-actions">
-
-            <button
-                type="reset"
-                class="btn"
-                id="clearBtn"
-            >
-                Clear
-            </button>
-
-            <button
-                type="submit"
-                class="btn btn-blue"
-                id="submitBtn"
-            >
-                Submit Registration
-            </button>
-
-        </div>
-
-    </form>
+<div
+class="sector-menu"
+id="sectorMenu"
+></div>
 
 </div>
 
+</div>
 
+<div class="field">
+
+<label>Position Number *</label>
+
+<input
+id="blockNumber"
+type="number"
+min="1"
+max="100000"
+required
+placeholder="1 - 100000"
+>
+
+</div>
+
+<div class="field">
+
+<label>Selected Price</label>
+
+<input
+id="price"
+readonly
+value=""
+>
+
+</div>
+
+<div class="field full">
+
+<label>Description</label>
+
+<textarea
+id="description"
+rows="4"
+maxlength="500"
+placeholder="Tell visitors about your business..."
+></textarea>
+
+</div>
+
+<div class="field full">
+
+<label>Business Logo *</label>
+
+<input
+id="logo"
+type="file"
+accept="image/*"
+required
+>
+
+<div class="file-note">
+JPG, PNG or WEBP recommended. Maximum 5 MB.
+</div>
+
+</div>
+
+<div class="field full">
+
+<label>Advertisement Video *</label>
+
+<input
+id="adVideo"
+type="file"
+accept="video/*,.mp4,.webm,.mov,.m4v,.avi,.mkv,.3gp,.mpeg,.mpg,.wmv,.flv,.ogv"
+required
+>
+
+<div class="file-note">
+MP4, WEBM, MOV, AVI and other supported video formats.
+Maximum 50 MB.
+</div>
+
+</div>
+
+</div>
+
+<div class="upload-progress" id="uploadProgress">
+
+<div class="progress-track">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-text" id="progressText">
+Uploading...
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<button
+type="reset"
+class="btn"
+id="clearBtn"
+>
+Clear
+</button>
+
+<button
+type="submit"
+class="btn btn-blue"
+id="submitBtn"
+>
+Submit Registration
+</button>
+
+</div>
+
+</form>
+
+</div>
 </div>
 </section>
 
-<!-- PAYMENT MODAL -->
-
-<div id="paymentModal" class="modal">
-
-<div class="modal-box">
-
-<button
-class="close"
-onclick="closeModal('paymentModal')"
-
->
-
-
-×
-
-
-</button>
-
-<div class="payment-box">
-
-
-<h2>Complete Payment</h2>
-
-<p style="
-    margin-top:10px;
-    color:#6b7280;
-    line-height:1.6;
-">
-    Your registration has been submitted.
-    Please complete the payment using the UPI ID below.
-</p>
-
-<div class="upi" id="upiText">
-    yourplaystory-1@oksbi
 </div>
 
+<!-- PAYMENT -->
+
+<div id="paymentScreen" class="full-screen">
+
+<div class="screen-card">
+
+<div class="screen-header">
+
+<div class="screen-icon">₹</div>
+
+<h2>Complete Your Payment</h2>
+
 <p>
-    Amount:
-    <strong id="paymentAmount">₹599</strong>
+Your business registration was created successfully.
+Complete the payment using the UPI option below.
 </p>
 
-<p style="
-    margin-top:8px;
-    font-size:13px;
-    color:#6b7280;
-">
-    Registration ID:
-    <strong id="paymentRegistrationId">-</strong>
-</p>
+</div>
+
+<div class="payment-amount-box">
+
+<span>Total Amount</span>
+
+<strong id="paymentAmount">₹599</strong>
+
+</div>
+
+<div class="registration-id-box">
+
+Registration ID:
+<strong id="paymentRegistrationId">-</strong>
+
+</div>
+
+<div class="upi" id="upiText">
+yourplaystory-1@oksbi
+</div>
 
 <div class="payment-actions">
 
-    <button
-        class="btn"
-        onclick="copyUPI()"
-    >
-        Copy UPI ID
-    </button>
+<button
+class="btn btn-light"
+onclick="copyUPI()"
+>
+Copy UPI ID
+</button>
 
-    <button
-        class="btn btn-blue"
-        onclick="makePayment()"
-    >
-        Make Payment
-    </button>
+<button
+class="btn btn-blue"
+onclick="makePayment()"
+>
+Make Payment
+</button>
 
-    <button
-        class="btn btn-primary"
-        onclick="paidMessage()"
-        id="paidButton"
-    >
-        I Have Paid
-    </button>
+<button
+class="btn btn-primary"
+onclick="paidMessage()"
+id="paidButton"
+>
+I Have Paid
+</button>
+
+</div>
+
+<div class="payment-warning">
+
+<b>Important:</b>
+After completing the UPI payment, tap
+<b>I Have Paid</b>.
+This only submits your payment confirmation.
+Payment is manually verified by admin before approval.
 
 </div>
 
 <div class="payment-help">
-    After payment, tap <b>I Have Paid</b>.
-    Your payment will be marked for admin verification.
-    The business will appear on the public wall only after approval.
+
+Your business will appear on the public Pixel Wall
+only after payment verification and admin approval.
+
 </div>
 
+</div>
+</div>
 
+<!-- INVOICE -->
+
+<div id="invoiceScreen" class="full-screen">
+
+<div class="screen-card invoice-card" id="invoicePrintArea">
+
+<div class="invoice-top">
+
+<div class="invoice-brand">
+MILLION <span>PIXEL</span>
+</div>
+
+<div class="invoice-title">
+Business Pixel Booking Invoice
+</div>
+
+<div
+class="invoice-status"
+id="invoiceStatus"
+>
+PAYMENT SUBMITTED · PENDING VERIFICATION
+</div>
+
+</div>
+
+<div id="invoiceBody"></div>
+
+<div class="invoice-actions">
+
+<button
+class="btn btn-primary"
+onclick="printInvoice()"
+>
+Print / Save PDF
+</button>
+
+<button
+class="btn btn-blue"
+onclick="downloadInvoice()"
+>
+Download Invoice
+</button>
+
+<button
+class="btn btn-light"
+onclick="backToHome()"
+>
+Back to Website
+</button>
+
+</div>
+
+<div class="invoice-footer">
+MILLION PIXEL · Digital Business Wall
 </div>
 
 </div>
@@ -1046,13 +1372,8 @@ onclick="closeModal('paymentModal')"
 <button
 class="close"
 onclick="closeModal('detailsModal')"
-
 >
-
-
 ×
-
-
 </button>
 
 <div id="detailsContent"></div>
@@ -1063,26 +1384,26 @@ onclick="closeModal('detailsModal')"
 <script>
 
 /* =========================================================
-   SUPABASE CONFIGURATION
+SUPABASE
 ========================================================= */
 
 const SUPABASE_URL =
-    "https://eaowxilhfzyukzetgqxo.supabase.co";
+"https://eaowxilhfzyukzetgqxo.supabase.co";
 
 const SUPABASE_KEY =
-    "sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
+"sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
 
 const API_URL =
-    SUPABASE_URL + "/rest/v1/businesses";
+SUPABASE_URL + "/rest/v1/businesses";
 
 const LOGO_BUCKET =
-    "business-logos";
+"business-logos";
 
 const VIDEO_BUCKET =
-    "pixel-ad-videos";
+"pixel-ad-videos";
 
 const UPI_ID =
-    "yourplaystory-1@oksbi";
+"yourplaystory-1@oksbi";
 
 const TOTAL_BLOCKS = 100000;
 const TOTAL_PIXELS = 100000;
@@ -1097,67 +1418,67 @@ const PRICES = {
 };
 
 const SECTORS = [
-    "Banking",
-    "IT & Software",
-    "Finance & Insurance",
-    "Education",
-    "Healthcare & Medical",
-    "Real Estate",
-    "Retail & E-commerce",
-    "Food & Restaurant",
-    "Travel & Tourism",
-    "Manufacturing",
-    "Automobile",
-    "Construction",
-    "Media & Entertainment",
-    "Telecommunications",
-    "Logistics & Transportation",
-    "Agriculture",
-    "Pharmaceuticals",
-    "Beauty & Wellness",
-    "Legal Services",
-    "Professional Services",
-    "Government Services",
-    "Other"
+"Banking",
+"IT & Software",
+"Finance & Insurance",
+"Education",
+"Healthcare & Medical",
+"Real Estate",
+"Retail & E-commerce",
+"Food & Restaurant",
+"Travel & Tourism",
+"Manufacturing",
+"Automobile",
+"Construction",
+"Media & Entertainment",
+"Telecommunications",
+"Logistics & Transportation",
+"Agriculture",
+"Pharmaceuticals",
+"Beauty & Wellness",
+"Legal Services",
+"Professional Services",
+"Government Services",
+"Other"
 ];
 
 const STATES = [
-    "Andhra Pradesh",
-    "Arunachal Pradesh",
-    "Assam",
-    "Bihar",
-    "Chhattisgarh",
-    "Goa",
-    "Gujarat",
-    "Haryana",
-    "Himachal Pradesh",
-    "Jharkhand",
-    "Karnataka",
-    "Kerala",
-    "Madhya Pradesh",
-    "Maharashtra",
-    "Manipur",
-    "Meghalaya",
-    "Mizoram",
-    "Nagaland",
-    "Odisha",
-    "Punjab",
-    "Rajasthan",
-    "Sikkim",
-    "Tamil Nadu",
-    "Telangana",
-    "Tripura",
-    "Uttar Pradesh",
-    "Uttarakhand",
-    "West Bengal",
-    "Andaman and Nicobar Islands",
-    "Chandigarh",
-    "Dadra and Nagar Haveli and Daman and Diu",
-    "Delhi",
-    "Jammu and Kashmir",
-    "Ladakh",
-    "Lakshadweep",
-    "Puducherry"
+"Andhra Pradesh",
+"Arunachal Pradesh",
+"Assam",
+"Bihar",
+"Chhattisgarh",
+"Goa",
+"Gujarat",
+"Haryana",
+"Himachal Pradesh",
+"Jharkhand",
+"Karnataka",
+"Kerala",
+"Madhya Pradesh",
+"Maharashtra",
+"Manipur",
+"Meghalaya",
+"Mizoram",
+"Nagaland",
+"Odisha",
+"Punjab",
+"Rajasthan",
+"Sikkim",
+"Tamil Nadu",
+"Telangana",
+"Tripura",
+"Uttar Pradesh",
+"Uttarakhand",
+"West Bengal",
+"Andaman and Nicobar Islands",
+"Chandigarh",
+"Dadra and Nagar Haveli and Daman and Diu",
+"Delhi",
+"Jammu and Kashmir",
+"Ladakh",
+"Lakshadweep",
+"Puducherry"
 ];
 
 let selectedState = "Telangana";
@@ -1165,2042 +1486,2840 @@ let businesses = [];
 let currentWallPage = 1;
 let currentPaymentAmount = 0;
 let currentRegistrationId = null;
+let currentRegistrationData = null;
+
+/* APPROVAL POLLING */
+
+let approvalPollingTimer = null;
 
 
 /* =========================================================
-   HELPERS
+HELPERS
 ========================================================= */
 
 function headers(extra = {}){
 
-    return {
-        "apikey":SUPABASE_KEY,
-        "Authorization":"Bearer " + SUPABASE_KEY,
-        "Content-Type":"application/json",
-        ...extra
-    };
+return {
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer " + SUPABASE_KEY,
+"Content-Type":"application/json",
+...extra
+};
 
 }
 
 function escapeHtml(value){
 
-    return String(value ?? "")
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
+return String(value ?? "")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
 
 }
 
 async function readApiError(response,fallback){
 
-    let text = "";
+let text="";
 
-    try{
-        text = await response.text();
-    }catch(e){}
+try{
+text=await response.text();
+}catch(e){}
 
-    if(!text) return fallback;
+if(!text)return fallback;
 
-    try{
+try{
 
-        const data = JSON.parse(text);
+const data=JSON.parse(text);
 
-        return (
-            data.message ||
-            data.error_description ||
-            data.error ||
-            data.hint ||
-            text
-        );
+return (
+data.message ||
+data.error_description ||
+data.error ||
+data.hint ||
+text
+);
 
-    }catch(e){
+}catch(e){
 
-        return text;
+return text;
 
-    }
+}
 
 }
 
 function showStatus(message,type="info"){
 
-    const box =
-        document.getElementById("statusBox");
+const box=document.getElementById("statusBox");
 
-    box.className =
-        "status " + type;
-
-    box.textContent =
-        message;
+box.className="status "+type;
+box.textContent=message;
 
 }
 
 function getZone(block){
 
-    const row =
-        Math.ceil(block / GRID_COLUMNS);
+const row=Math.ceil(block/GRID_COLUMNS);
 
-    const col =
-        ((block - 1) % GRID_COLUMNS) + 1;
+const col=((block-1)%GRID_COLUMNS)+1;
 
-    const lastRow =
-        Math.ceil(TOTAL_BLOCKS / GRID_COLUMNS);
+const lastRow=Math.ceil(
+TOTAL_BLOCKS/GRID_COLUMNS
+);
 
-    const lastCol =
-        GRID_COLUMNS;
+const lastCol=GRID_COLUMNS;
 
-    if(
-        (row === 1 || row === lastRow) &&
-        (col === 1 || col === lastCol)
-    ){
-        return "corner";
-    }
+if(
+(row===1 || row===lastRow) &&
+(col===1 || col===lastCol)
+){
+return "corner";
+}
 
-    if(
-        row === 1 ||
-        row === lastRow ||
-        col === 1 ||
-        col === lastCol
-    ){
-        return "edge";
-    }
+if(
+row===1 ||
+row===lastRow ||
+col===1 ||
+col===lastCol
+){
+return "edge";
+}
 
-    if(
-        row >= 2 &&
-        row <= 10 &&
-        col >= 2 &&
-        col <= lastCol - 1
-    ){
-        return "premium";
-    }
+if(
+row>=2 &&
+row<=10 &&
+col>=2 &&
+col<=lastCol-1
+){
+return "premium";
+}
 
-    return "center";
+return "center";
+
 }
 
 function getPrice(block){
 
-    return PRICES[getZone(block)];
+return PRICES[getZone(block)];
 
 }
 
 
 /* =========================================================
-   PRICE
+PRICE
 ========================================================= */
 
 function updatePrice(){
 
-    const input =
-        document.getElementById("blockNumber");
+const input=document.getElementById("blockNumber");
+const price=document.getElementById("price");
 
-    const price =
-        document.getElementById("price");
+const raw=String(input.value||"").trim();
 
-    const raw =
-        String(input.value || "").trim();
+const block=Number(raw);
 
-    const block =
-        Number(raw);
+if(
+!raw ||
+!Number.isInteger(block) ||
+block<1 ||
+block>TOTAL_BLOCKS
+){
 
-    if(
-        !raw ||
-        !Number.isInteger(block) ||
-        block < 1 ||
-        block > TOTAL_BLOCKS
-    ){
+price.value="";
+currentPaymentAmount=0;
+return;
 
-        price.value = "";
-        currentPaymentAmount = 0;
-        return;
+}
 
-    }
+const amount=getPrice(block);
 
-    const amount =
-        getPrice(block);
+price.value="₹"+amount;
 
-    price.value =
-        "₹" + amount;
+price.dataset.price=amount;
+price.dataset.zone=getZone(block);
 
-    price.dataset.price =
-        amount;
-
-    price.dataset.zone =
-        getZone(block);
-
-    currentPaymentAmount =
-        amount;
+currentPaymentAmount=amount;
 
 }
 
 
 /* =========================================================
-   STATES
+STATES
 ========================================================= */
 
 function populateStates(){
 
-    const filter =
-        document.getElementById("stateFilter");
+const filter=document.getElementById("stateFilter");
+const form=document.getElementById("state");
 
-    const form =
-        document.getElementById("state");
+filter.innerHTML=STATES.map(
+state=>`
+<option value="${escapeHtml(state)}">
+${escapeHtml(state)}
+</option>
+`
+).join("");
 
-    filter.innerHTML =
-        STATES.map(
-            state =>
-            `<option value="${escapeHtml(state)}">${escapeHtml(state)}</option>`
-        ).join("");
+form.innerHTML=
+`<option value="">Select State</option>`+
+STATES.map(
+state=>`
+<option value="${escapeHtml(state)}">
+${escapeHtml(state)}
+</option>
+`
+).join("");
 
-    form.innerHTML =
-        `<option value="">Select State</option>` +
-        STATES.map(
-            state =>
-            `<option value="${escapeHtml(state)}">${escapeHtml(state)}</option>`
-        ).join("");
-
-    filter.value =
-        selectedState;
-
-    form.value =
-        selectedState;
+filter.value=selectedState;
+form.value=selectedState;
 
 }
 
 function updateHero(){
 
-    const title =
-        document.getElementById("heroTitle");
+const title=document.getElementById("heroTitle");
 
-    title.innerHTML =
-        `ONE MILLION<br>PIXELS
-        <div style="
-            font-size:.25em;
-            margin-top:15px;
-            letter-spacing:0;
-            color:#2563eb;
-        ">
-            ${escapeHtml(selectedState)} · 1,00,000 Pixels
-        </div>`;
+title.innerHTML=
+`MILLION<br>PIXEL
+
+<div style="
+font-size:.25em;
+margin-top:15px;
+letter-spacing:0;
+color:#2563eb;
+">
+${escapeHtml(selectedState)}
+· 1,00,000 Pixels
+</div>`;
 
 }
 
 
 /* =========================================================
-   SECTOR DROPDOWNS
+SECTORS
 ========================================================= */
 
 function buildSectorMenus(){
 
-    const regMenu =
-        document.getElementById("sectorMenu");
+const regMenu=document.getElementById("sectorMenu");
+const filterMenu=document.getElementById("sectorFilterMenu");
 
-    const filterMenu =
-        document.getElementById("sectorFilterMenu");
+const list=[...SECTORS].sort(
+(a,b)=>a.localeCompare(b)
+);
 
-    const list =
-        [...SECTORS].sort(
-            (a,b)=>a.localeCompare(b)
-        );
+regMenu.innerHTML=list.map(
+sector=>`
+<div
+class="sector-option"
+data-value="${escapeHtml(sector)}"
+>
+${escapeHtml(sector)}
+</div>
+`
+).join("");
 
-    regMenu.innerHTML =
-        list.map(
-            sector =>
-            `<div
-                class="sector-option"
-                data-value="${escapeHtml(sector)}"
-            >
-                ${escapeHtml(sector)}
-            </div>`
-        ).join("");
-
-    filterMenu.innerHTML =
-        `<div
-            class="sector-option"
-            data-value=""
-        >
-            All Sectors
-        </div>` +
-
-        list.map(
-            sector =>
-            `<div
-                class="sector-option"
-                data-value="${escapeHtml(sector)}"
-            >
-                ${escapeHtml(sector)}
-            </div>`
-        ).join("");
+filterMenu.innerHTML=
+`
+<div
+class="sector-option"
+data-value=""
+>
+All Sectors
+</div>
+`+
+list.map(
+sector=>`
+<div
+class="sector-option"
+data-value="${escapeHtml(sector)}"
+>
+${escapeHtml(sector)}
+</div>
+`
+).join("");
 
 }
 
 function chooseRegistrationSector(value){
 
-    document.getElementById("sector").value =
-        value;
+document.getElementById("sector").value=value;
 
-    document.getElementById("sectorTriggerText")
-        .textContent =
-        value || "Select Business Sector";
+document.getElementById(
+"sectorTriggerText"
+).textContent=
+value || "Select Business Sector";
 
-    document.getElementById("sectorDropdown")
-        .classList.remove("open");
+document.getElementById(
+"sectorDropdown"
+).classList.remove("open");
 
 }
 
 function chooseSectorFilter(value){
 
-    document.getElementById("sectorFilter").value =
-        value;
+document.getElementById("sectorFilter").value=value;
 
-    document.getElementById("sectorFilterTriggerText")
-        .textContent =
-        value || "All Sectors";
+document.getElementById(
+"sectorFilterTriggerText"
+).textContent=
+value || "All Sectors";
 
-    document.getElementById("sectorFilterDropdown")
-        .classList.remove("open");
+document.getElementById(
+"sectorFilterDropdown"
+).classList.remove("open");
 
-    currentWallPage = 1;
+currentWallPage=1;
 
-    renderWall();
+renderWall();
 
 }
 
 function initSectorDropdowns(){
 
-    const reg =
-        document.getElementById("sectorDropdown");
+const reg=document.getElementById("sectorDropdown");
+const regTrigger=document.getElementById("sectorTrigger");
 
-    const regTrigger =
-        document.getElementById("sectorTrigger");
+const filter=document.getElementById("sectorFilterDropdown");
+const filterTrigger=document.getElementById("sectorFilterTrigger");
 
-    const filter =
-        document.getElementById("sectorFilterDropdown");
+regTrigger.addEventListener("click",e=>{
 
-    const filterTrigger =
-        document.getElementById("sectorFilterTrigger");
+e.preventDefault();
+e.stopPropagation();
 
-    regTrigger.addEventListener("click",e=>{
+filter.classList.remove("open");
+reg.classList.toggle("open");
 
-        e.preventDefault();
-        e.stopPropagation();
+});
 
-        filter.classList.remove("open");
+reg.addEventListener("click",e=>{
 
-        reg.classList.toggle("open");
+const option=e.target.closest(".sector-option");
 
-    });
+if(option){
+chooseRegistrationSector(
+option.dataset.value || ""
+);
+}
 
-    reg.addEventListener("click",e=>{
+});
 
-        const option =
-            e.target.closest(".sector-option");
+filterTrigger.addEventListener("click",e=>{
 
-        if(option){
-            chooseRegistrationSector(
-                option.dataset.value || ""
-            );
-        }
+e.preventDefault();
+e.stopPropagation();
 
-    });
+reg.classList.remove("open");
+filter.classList.toggle("open");
 
-    filterTrigger.addEventListener("click",e=>{
+});
 
-        e.preventDefault();
-        e.stopPropagation();
+filter.addEventListener("click",e=>{
 
-        reg.classList.remove("open");
+const option=e.target.closest(".sector-option");
 
-        filter.classList.toggle("open");
+if(option){
+chooseSectorFilter(
+option.dataset.value || ""
+);
+}
 
-    });
+});
 
-    filter.addEventListener("click",e=>{
+document.addEventListener("click",e=>{
 
-        const option =
-            e.target.closest(".sector-option");
+if(!reg.contains(e.target)){
+reg.classList.remove("open");
+}
 
-        if(option){
-            chooseSectorFilter(
-                option.dataset.value || ""
-            );
-        }
+if(!filter.contains(e.target)){
+filter.classList.remove("open");
+}
 
-    });
-
-    document.addEventListener("click",e=>{
-
-        if(!reg.contains(e.target))
-            reg.classList.remove("open");
-
-        if(!filter.contains(e.target))
-            filter.classList.remove("open");
-
-    });
+});
 
 }
 
 
 /* =========================================================
-   LOAD APPROVED BUSINESSES
+LOAD APPROVED BUSINESSES
 ========================================================= */
 
 async function loadBusinesses(){
 
-    try{
+try{
 
-        const url =
-            API_URL +
-            "?approval_status=eq.approved" +
-            "&state=eq." +
-            encodeURIComponent(selectedState) +
-            "&order=block_number.asc";
+const url=
+API_URL+
+"?approval_status=eq.approved"+
+"&state=eq."+
+encodeURIComponent(selectedState)+
+"&order=block_number.asc";
 
-        const response =
-            await fetch(
-                url,
-                {
-                    method:"GET",
-                    headers:headers()
-                }
-            );
+const response=
+await fetch(
+url,
+{
+method:"GET",
+headers:headers()
+}
+);
 
-        if(!response.ok){
+if(!response.ok){
 
-            console.error(
-                await readApiError(
-                    response,
-                    "Unable to load businesses"
-                )
-            );
+console.error(
+await readApiError(
+response,
+"Unable to load businesses"
+)
+);
 
-            businesses = [];
+businesses=[];
 
-        }else{
+}else{
 
-            businesses =
-                await response.json();
+businesses=await response.json();
 
-        }
+}
 
-    }catch(error){
+}catch(error){
 
-        console.error(
-            "Load error:",
-            error
-        );
+console.error("Load error:",error);
+businesses=[];
 
-        businesses = [];
+}
 
-    }
-
-    renderWall();
-    updateStats();
+renderWall();
+updateStats();
 
 }
 
 
 /* =========================================================
-   STATS
+STATS
 ========================================================= */
 
 function updateStats(){
 
-    const count =
-        businesses.length;
+const count=businesses.length;
 
-    document.getElementById("soldPixels")
-        .textContent =
-        count.toLocaleString("en-IN");
+document.getElementById("soldPixels")
+.textContent=count.toLocaleString("en-IN");
 
-    document.getElementById("availablePixels")
-        .textContent =
-        Math.max(
-            0,
-            TOTAL_PIXELS - count
-        ).toLocaleString("en-IN");
+document.getElementById("availablePixels")
+.textContent=Math.max(
+0,
+TOTAL_PIXELS-count
+).toLocaleString("en-IN");
 
-    document.getElementById("businessBlocks")
-        .textContent =
-        count.toLocaleString("en-IN");
+document.getElementById("businessBlocks")
+.textContent=count.toLocaleString("en-IN");
 
 }
 
 
 /* =========================================================
-   FILTER
+FILTER
 ========================================================= */
 
 function getFilteredBusinesses(){
 
-    const search =
-        (
-            document.getElementById("searchInput").value
-            || ""
-        ).trim().toLowerCase();
+const search=(
+document.getElementById("searchInput").value||""
+).trim().toLowerCase();
 
-    const sector =
-        document.getElementById("sectorFilter").value;
+const sector=document.getElementById(
+"sectorFilter"
+).value;
 
-    const zone =
-        document.getElementById("zoneFilter").value;
+const zone=document.getElementById(
+"zoneFilter"
+).value;
 
-    return businesses.filter(b=>{
+return businesses.filter(b=>{
 
-        const block =
-            Number(b.block_number);
+const block=Number(b.block_number);
 
-        const matchesSearch =
-            !search ||
-            String(b.company_name || "")
-                .toLowerCase()
-                .includes(search) ||
-            String(b.sector || "")
-                .toLowerCase()
-                .includes(search) ||
-            String(block)
-                .includes(search);
+const matchesSearch=
+!search ||
+String(b.company_name||"")
+.toLowerCase()
+.includes(search) ||
 
-        const matchesSector =
-            !sector ||
-            b.sector === sector;
+String(b.sector||"")
+.toLowerCase()
+.includes(search) ||
 
-        const matchesZone =
-            !zone ||
-            getZone(block) === zone;
+String(block).includes(search);
 
-        return (
-            matchesSearch &&
-            matchesSector &&
-            matchesZone
-        );
+const matchesSector=
+!sector || b.sector===sector;
 
-    });
+const matchesZone=
+!zone || getZone(block)===zone;
+
+return (
+matchesSearch &&
+matchesSector &&
+matchesZone
+);
+
+});
 
 }
 
 
 /* =========================================================
-   WALL
+WALL
 ========================================================= */
 
 function renderWall(){
 
-    const wall =
-        document.getElementById("wall");
+const wall=document.getElementById("wall");
 
-    const filtered =
-        getFilteredBusinesses();
+const filtered=getFilteredBusinesses();
 
-    const businessMap =
-        new Map();
+const businessMap=new Map();
 
-    filtered.forEach(b=>{
+filtered.forEach(b=>{
 
-        const n =
-            Number(b.block_number);
+const n=Number(b.block_number);
 
-        if(
-            Number.isInteger(n) &&
-            n >= 1 &&
-            n <= TOTAL_BLOCKS
-        ){
-            businessMap.set(n,b);
-        }
+if(
+Number.isInteger(n) &&
+n>=1 &&
+n<=TOTAL_BLOCKS
+){
 
-    });
+businessMap.set(n,b);
 
-    const totalPages =
-        Math.ceil(
-            TOTAL_BLOCKS / PAGE_SIZE
-        );
+}
 
-    currentWallPage =
-        Math.max(
-            1,
-            Math.min(
-                currentWallPage,
-                totalPages
-            )
-        );
+});
 
-    const startNo =
-        (currentWallPage - 1) *
-        PAGE_SIZE + 1;
+const totalPages=Math.ceil(
+TOTAL_BLOCKS/PAGE_SIZE
+);
 
-    const endNo =
-        Math.min(
-            TOTAL_BLOCKS,
-            startNo + PAGE_SIZE - 1
-        );
+currentWallPage=Math.max(
+1,
+Math.min(
+currentWallPage,
+totalPages
+)
+);
 
-    wall.innerHTML = "";
+const startNo=
+(currentWallPage-1)*PAGE_SIZE+1;
 
-    for(
-        let i=startNo;
-        i<=endNo;
-        i++
-    ){
+const endNo=Math.min(
+TOTAL_BLOCKS,
+startNo+PAGE_SIZE-1
+);
 
-        wall.appendChild(
-            createPixel(
-                i,
-                businessMap.get(i)
-            )
-        );
+wall.innerHTML="";
 
-    }
+for(let i=startNo;i<=endNo;i++){
 
-    const old =
-        document.getElementById("wallPager");
+wall.appendChild(
+createPixel(
+i,
+businessMap.get(i)
+)
+);
 
-    if(old) old.remove();
+}
 
-    const pager =
-        document.createElement("div");
+const old=document.getElementById("wallPager");
 
-    pager.id =
-        "wallPager";
+if(old)old.remove();
 
-    pager.innerHTML = `
+const pager=document.createElement("div");
 
-        <div class="wall-page-note">
+pager.id="wallPager";
 
-            <span>
-                ${startNo.toLocaleString("en-IN")}
-                –
-                ${endNo.toLocaleString("en-IN")}
-                of
-                ${TOTAL_BLOCKS.toLocaleString("en-IN")}
-                positions
-            </span>
+pager.innerHTML=`
 
-            <strong>
-                ${escapeHtml(selectedState)}
-            </strong>
+<div class="wall-page-note">
 
-        </div>
+<span>
+${startNo.toLocaleString("en-IN")}
+–
+${endNo.toLocaleString("en-IN")}
+of
+${TOTAL_BLOCKS.toLocaleString("en-IN")}
+positions
+</span>
 
-        <div class="wall-pages">
+<strong>
+${escapeHtml(selectedState)}
+</strong>
 
-            <button
-                class="wall-page-btn"
-                onclick="goWallPage(1)"
-            >
-                First
-            </button>
+</div>
 
-            <button
-                class="wall-page-btn"
-                onclick="goWallPage(${Math.max(1,currentWallPage-1)})"
-            >
-                ‹
-            </button>
+<div class="wall-pages">
 
-            ${buildPageButtons(totalPages)}
+<button
+class="wall-page-btn"
+onclick="goWallPage(1)"
+>
+First
+</button>
 
-            <button
-                class="wall-page-btn"
-                onclick="goWallPage(${Math.min(totalPages,currentWallPage+1)})"
-            >
-                ›
-            </button>
+<button
+class="wall-page-btn"
+onclick="goWallPage(${Math.max(1,currentWallPage-1)})"
+>
+‹
+</button>
 
-            <button
-                class="wall-page-btn"
-                onclick="goWallPage(${totalPages})"
-            >
-                Last
-            </button>
+${buildPageButtons(totalPages)}
 
-        </div>
-    `;
+<button
+class="wall-page-btn"
+onclick="goWallPage(${Math.min(totalPages,currentWallPage+1)})"
+>
+›
+</button>
 
-    wall.parentElement.appendChild(pager);
+<button
+class="wall-page-btn"
+onclick="goWallPage(${totalPages})"
+>
+Last
+</button>
+
+</div>
+`;
+
+wall.parentElement.appendChild(pager);
 
 }
 
 function buildPageButtons(totalPages){
 
-    const set =
-        new Set([
-            1,
-            totalPages,
-            currentWallPage
-        ]);
+const set=new Set([
+1,
+totalPages,
+currentWallPage
+]);
 
-    for(
-        let p=currentWallPage-2;
-        p<=currentWallPage+2;
-        p++
-    ){
+for(
+let p=currentWallPage-2;
+p<=currentWallPage+2;
+p++
+){
 
-        if(
-            p>=1 &&
-            p<=totalPages
-        ){
-            set.add(p);
-        }
+if(p>=1 && p<=totalPages){
+set.add(p);
+}
 
-    }
+}
 
-    return [...set]
-        .sort((a,b)=>a-b)
-        .map(
-            (p,i,arr)=>{
+return [...set]
+.sort((a,b)=>a-b)
+.map((p,i,arr)=>{
 
-                const gap =
-                    i>0 &&
-                    p-arr[i-1]>1
-                    ? `<span style="padding:7px 2px">…</span>`
-                    : "";
+const gap=
+i>0 && p-arr[i-1]>1
+? `<span style="padding:7px 2px">…</span>`
+: "";
 
-                return gap +
-                    `<button
-                        class="wall-page-btn ${p===currentWallPage?"active":""}"
-                        onclick="goWallPage(${p})"
-                    >
-                        ${p}
-                    </button>`;
+return gap+
+`
+<button
+class="wall-page-btn ${
+p===currentWallPage?"active":""
+}"
+onclick="goWallPage(${p})"
+>
+${p}
+</button>
+`;
 
-            }
-        )
-        .join("");
+})
+.join("");
 
 }
 
 function goWallPage(page){
 
-    currentWallPage =
-        Math.max(
-            1,
-            Math.min(
-                Math.ceil(
-                    TOTAL_BLOCKS / PAGE_SIZE
-                ),
-                Number(page) || 1
-            )
-        );
+currentWallPage=Math.max(
+1,
+Math.min(
+Math.ceil(TOTAL_BLOCKS/PAGE_SIZE),
+Number(page)||1
+)
+);
 
-    renderWall();
+renderWall();
 
 }
 
 
 /* =========================================================
-   CREATE PIXEL
+PIXEL
 ========================================================= */
 
 function createPixel(blockNumber,business){
 
-    const pixel =
-        document.createElement("div");
+const pixel=document.createElement("div");
 
-    pixel.className =
-        business
-        ? "pixel sold"
-        : "pixel";
+pixel.className=
+business
+?"pixel sold"
+:"pixel";
 
-    pixel.dataset.block =
-        blockNumber;
+pixel.dataset.block=blockNumber;
 
-    if(!business){
+if(!business){
 
-        pixel.title =
-            `Position #${blockNumber} Available · ${getZone(blockNumber).toUpperCase()}`;
+pixel.title=
+`Position #${blockNumber} Available · ${getZone(blockNumber).toUpperCase()}`;
 
-        pixel.innerHTML = `
-            <div class="pixel-no">
-                ${blockNumber}
-            </div>
-        `;
+pixel.innerHTML=`
+<div class="pixel-no">
+${blockNumber}
+</div>
+`;
 
-        pixel.onclick = ()=>{
+pixel.onclick=()=>{
 
-            document.getElementById("blockNumber")
-                .value =
-                blockNumber;
+document.getElementById(
+"blockNumber"
+).value=blockNumber;
 
-            updatePrice();
+updatePrice();
 
-            document.getElementById("registerSection")
-                .scrollIntoView({
-                    behavior:"smooth"
-                });
+document.getElementById(
+"registerSection"
+).scrollIntoView({
+behavior:"smooth"
+});
 
-        };
+};
 
-    }else{
+}else{
 
-        pixel.title =
-            "Click to view business details";
+pixel.title="Click to view business details";
 
-        if(business.logo_url){
+if(business.logo_url){
 
-            pixel.innerHTML = `
-                <img
-                    src="${escapeHtml(business.logo_url)}"
-                    alt="${escapeHtml(business.company_name)}"
-                >
+pixel.innerHTML=`
+<img
+src="${escapeHtml(business.logo_url)}"
+alt="${escapeHtml(business.company_name)}"
+>
 
-                <div class="pixel-no">
-                    ${blockNumber}
-                </div>
-            `;
+<div class="pixel-no">
+${blockNumber}
+</div>
+`;
 
-        }else{
+}else{
 
-            pixel.innerHTML = `
-                <div style="
-                    width:100%;
-                    height:100%;
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    text-align:center;
-                    padding:3px;
-                    font-size:9px;
-                    font-weight:700;
-                ">
-                    ${escapeHtml(business.company_name)}
-                </div>
+pixel.innerHTML=`
+<div style="
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:3px;
+font-size:9px;
+font-weight:700;
+">
+${escapeHtml(business.company_name)}
+</div>
 
-                <div class="pixel-no">
-                    ${blockNumber}
-                </div>
-            `;
+<div class="pixel-no">
+${blockNumber}
+</div>
+`;
 
-        }
+}
 
-        pixel.onclick =
-            ()=>openDetails(business);
+pixel.onclick=()=>openDetails(business);
 
-    }
+}
 
-    return pixel;
+return pixel;
 
 }
 
 
 /* =========================================================
-   DETAILS
+DETAILS
 ========================================================= */
 
 function openDetails(business){
 
-    const content =
-        document.getElementById("detailsContent");
+const content=document.getElementById(
+"detailsContent"
+);
 
-    const logo =
-        business.logo_url
-        ? `
-            <img
-                class="details-logo"
-                src="${escapeHtml(business.logo_url)}"
-                alt="${escapeHtml(business.company_name)}"
-            >
-        `
-        : "";
+const logo=business.logo_url
+?`
+<img
+class="details-logo"
+src="${escapeHtml(business.logo_url)}"
+alt="${escapeHtml(business.company_name)}"
+>
+`
+:"";
 
-    const video =
-        business.ad_video_url
-        ? `
-            <video
-                controls
-                autoplay
-                muted
-                playsinline
-                style="
-                    width:100%;
-                    max-height:320px;
-                    border-radius:12px;
-                    background:#000;
-                    margin:15px 0;
-                "
-                src="${escapeHtml(business.ad_video_url)}"
-            ></video>
-        `
-        : "";
+const video=business.ad_video_url
+?`
+<video
+controls
+autoplay
+muted
+playsinline
+style="
+width:100%;
+max-height:320px;
+border-radius:12px;
+background:#000;
+margin:15px 0;
+"
+src="${escapeHtml(business.ad_video_url)}"
+></video>
+`
+:"";
 
-    content.innerHTML = `
+content.innerHTML=`
 
-        <div style="
-            text-align:center;
-            margin-bottom:18px;
-        ">
+<div style="
+text-align:center;
+margin-bottom:18px;
+">
 
-            ${logo}
+${logo}
 
-            <h2>
-                ${escapeHtml(business.company_name)}
-            </h2>
+<h2>
+${escapeHtml(business.company_name)}
+</h2>
 
-            <p style="
-                color:#16a34a;
-                font-weight:700;
-                margin-top:5px;
-            ">
-                ✓ Permanently Booked
-            </p>
+<p style="
+color:#16a34a;
+font-weight:700;
+margin-top:5px;
+">
+✓ Permanently Booked
+</p>
 
-            ${video}
+${video}
 
-        </div>
+</div>
 
-        <div class="detail-row">
-            <strong>State</strong>
-            ${escapeHtml(business.state)}
-        </div>
+<div class="detail-row">
+<strong>State</strong>
+${escapeHtml(business.state)}
+</div>
 
-        <div class="detail-row">
-            <strong>Block Number</strong>
-            #${escapeHtml(business.block_number)}
-        </div>
+<div class="detail-row">
+<strong>Block Number</strong>
+#${escapeHtml(business.block_number)}
+</div>
 
-        <div class="detail-row">
-            <strong>Position</strong>
-            1 Square / 1 Pixel
-        </div>
+<div class="detail-row">
+<strong>Position</strong>
+1 Square / 1 Pixel
+</div>
 
-        <div class="detail-row">
-            <strong>Business Sector</strong>
-            ${escapeHtml(business.sector)}
-        </div>
+<div class="detail-row">
+<strong>Business Sector</strong>
+${escapeHtml(business.sector)}
+</div>
 
-        <div class="detail-row">
-            <strong>Contact Person</strong>
-            ${escapeHtml(business.contact_person)}
-        </div>
+<div class="detail-row">
+<strong>Contact Person</strong>
+${escapeHtml(business.contact_person)}
+</div>
 
-        <div class="detail-row">
-            <strong>Website</strong>
-            ${escapeHtml(business.website || "Not provided")}
-        </div>
+<div class="detail-row">
+<strong>Website</strong>
+${escapeHtml(
+business.website||"Not provided"
+)}
+</div>
 
-        <div class="detail-row">
-            <strong>Description</strong>
-            ${escapeHtml(
-                business.description ||
-                "No description provided."
-            )}
-        </div>
+<div class="detail-row">
+<strong>Description</strong>
+${escapeHtml(
+business.description||
+"No description provided."
+)}
+</div>
 
-    `;
+`;
 
-    document.getElementById("detailsModal")
-        .classList.add("show");
+document.getElementById(
+"detailsModal"
+).classList.add("show");
 
 }
 
-
-/* =========================================================
-   MODALS
-========================================================= */
-
 function closeModal(id){
 
-    document.getElementById(id)
-        .classList.remove("show");
+document.getElementById(id)
+.classList.remove("show");
 
 }
 
 window.addEventListener("click",e=>{
 
-    if(
-        e.target.classList.contains("modal")
-    ){
-        e.target.classList.remove("show");
-    }
+if(
+e.target.classList.contains("modal")
+){
+e.target.classList.remove("show");
+}
 
 });
 
 
 /* =========================================================
-   STORAGE UPLOAD
+STORAGE
 ========================================================= */
 
-async function uploadFile(
-    file,
-    bucket,
-    label
+async function uploadFile(file,bucket,label){
+
+if(!file){
+
+throw new Error(
+`Please select ${label}.`
+);
+
+}
+
+const extension=
+file.name.split(".")
+.pop()
+.toLowerCase();
+
+const safeExtension=
+extension.replace(
+/[^a-z0-9]/gi,
+""
+);
+
+const fileName=
+Date.now()+
+"_"+Math.random()
+.toString(36)
+.substring(2,10)+
+"."+safeExtension;
+
+const uploadUrl=
+SUPABASE_URL+
+"/storage/v1/object/"+
+encodeURIComponent(bucket)+
+"/"+
+encodeURIComponent(fileName);
+
+const contentType=
+file.type||
+"application/octet-stream";
+
+showUploadProgress(
+`Uploading ${label}...`,
+10
+);
+
+return new Promise((resolve,reject)=>{
+
+const xhr=new XMLHttpRequest();
+
+xhr.open(
+"POST",
+uploadUrl,
+true
+);
+
+xhr.setRequestHeader(
+"apikey",
+SUPABASE_KEY
+);
+
+xhr.setRequestHeader(
+"Authorization",
+"Bearer "+SUPABASE_KEY
+);
+
+xhr.setRequestHeader(
+"Content-Type",
+contentType
+);
+
+xhr.setRequestHeader(
+"x-upsert",
+"false"
+);
+
+xhr.setRequestHeader(
+"cache-control",
+"3600"
+);
+
+xhr.upload.onprogress=function(event){
+
+if(event.lengthComputable){
+
+const percent=Math.round(
+(event.loaded/event.total)*100
+);
+
+showUploadProgress(
+`Uploading ${label}... ${percent}%`,
+percent
+);
+
+}
+
+};
+
+xhr.onerror=function(){
+
+reject(
+new Error(
+`${label} upload failed because the browser could not connect to Supabase. Check the Storage bucket name and Storage policies.`
+)
+);
+
+};
+
+xhr.ontimeout=function(){
+
+reject(
+new Error(
+`${label} upload timed out.`
+)
+);
+
+};
+
+xhr.onload=function(){
+
+if(
+xhr.status>=200 &&
+xhr.status<300
 ){
 
-    if(!file){
-        throw new Error(
-            `Please select ${label}.`
-        );
-    }
+const publicUrl=
+SUPABASE_URL+
+"/storage/v1/object/public/"+
+encodeURIComponent(bucket)+
+"/"+
+encodeURIComponent(fileName);
 
-    const extension =
-        file.name
-            .split(".")
-            .pop()
-            .toLowerCase();
+showUploadProgress(
+`${label} uploaded successfully.`,
+100
+);
 
-    const safeExtension =
-        extension.replace(
-            /[^a-z0-9]/gi,
-            ""
-        );
+resolve(publicUrl);
 
-    const fileName =
-        Date.now() +
-        "_" +
-        Math.random()
-            .toString(36)
-            .substring(2,10) +
-        "." +
-        safeExtension;
+}else{
 
-    const uploadUrl =
-        SUPABASE_URL +
-        "/storage/v1/object/" +
-        encodeURIComponent(bucket) +
-        "/" +
-        encodeURIComponent(fileName);
+let message=
+xhr.responseText||
+`HTTP ${xhr.status}`;
 
-    const contentType =
-        file.type ||
-        "application/octet-stream";
+try{
 
-    showUploadProgress(
-        `Uploading ${label}...`,
-        10
-    );
+const data=
+JSON.parse(xhr.responseText);
 
-    /*
-     * XMLHttpRequest is used here instead of fetch so that
-     * network/upload failures can be reported more clearly.
-     */
+message=
+data.message||
+data.error_description||
+data.error||
+data.statusCode||
+data.hint||
+message;
 
-    return new Promise((resolve,reject)=>{
+}catch(e){}
 
-        const xhr =
-            new XMLHttpRequest();
+reject(
+new Error(
+`${label} upload failed: ${message}`
+)
+);
 
-        xhr.open(
-            "POST",
-            uploadUrl,
-            true
-        );
+}
 
-        xhr.setRequestHeader(
-            "apikey",
-            SUPABASE_KEY
-        );
+};
 
-        xhr.setRequestHeader(
-            "Authorization",
-            "Bearer " + SUPABASE_KEY
-        );
+xhr.send(file);
 
-        xhr.setRequestHeader(
-            "Content-Type",
-            contentType
-        );
-
-        xhr.setRequestHeader(
-            "x-upsert",
-            "false"
-        );
-
-        xhr.setRequestHeader(
-            "cache-control",
-            "3600"
-        );
-
-        xhr.upload.onprogress =
-            function(event){
-
-                if(event.lengthComputable){
-
-                    const percent =
-                        Math.round(
-                            (event.loaded /
-                            event.total) * 100
-                        );
-
-                    showUploadProgress(
-                        `Uploading ${label}... ${percent}%`,
-                        percent
-                    );
-
-                }
-
-            };
-
-        xhr.onerror =
-            function(){
-
-                reject(
-                    new Error(
-                        `${label} upload failed because the browser could not connect to Supabase. Check the Storage bucket name and Storage policies.`
-                    )
-                );
-
-            };
-
-        xhr.ontimeout =
-            function(){
-
-                reject(
-                    new Error(
-                        `${label} upload timed out.`
-                    )
-                );
-
-            };
-
-        xhr.onload =
-            function(){
-
-                if(
-                    xhr.status >= 200 &&
-                    xhr.status < 300
-                ){
-
-                    const publicUrl =
-                        SUPABASE_URL +
-                        "/storage/v1/object/public/" +
-                        encodeURIComponent(bucket) +
-                        "/" +
-                        encodeURIComponent(fileName);
-
-                    showUploadProgress(
-                        `${label} uploaded successfully.`,
-                        100
-                    );
-
-                    resolve(publicUrl);
-
-                }else{
-
-                    let message =
-                        xhr.responseText ||
-                        `HTTP ${xhr.status}`;
-
-                    try{
-
-                        const data =
-                            JSON.parse(
-                                xhr.responseText
-                            );
-
-                        message =
-                            data.message ||
-                            data.error_description ||
-                            data.error ||
-                            data.statusCode ||
-                            data.hint ||
-                            message;
-
-                    }catch(e){}
-
-                    reject(
-                        new Error(
-                            `${label} upload failed: ${message}`
-                        )
-                    );
-
-                }
-
-            };
-
-        xhr.send(file);
-
-    });
+});
 
 }
 
 function showUploadProgress(text,percent){
 
-    const box =
-        document.getElementById("uploadProgress");
+const box=document.getElementById(
+"uploadProgress"
+);
 
-    const bar =
-        document.getElementById("progressBar");
+const bar=document.getElementById(
+"progressBar"
+);
 
-    const label =
-        document.getElementById("progressText");
+const label=document.getElementById(
+"progressText"
+);
 
-    box.style.display =
-        "block";
+box.style.display="block";
 
-    bar.style.width =
-        Math.max(
-            0,
-            Math.min(
-                100,
-                percent
-            )
-        ) + "%";
+bar.style.width=
+Math.max(
+0,
+Math.min(100,percent)
+)+"%";
 
-    label.textContent =
-        text;
+label.textContent=text;
 
 }
 
 function hideUploadProgress(){
 
-    document.getElementById("uploadProgress")
-        .style.display =
-        "none";
+document.getElementById(
+"uploadProgress"
+).style.display="none";
 
 }
 
 
 /* =========================================================
-   CHECK BLOCK
+CHECK BLOCK
 ========================================================= */
 
 async function checkBlockAvailability(
-    state,
-    blockNumber
+state,
+blockNumber
 ){
 
-    const url =
-        API_URL +
-        "?state=eq." +
-        encodeURIComponent(state) +
-        "&block_number=eq." +
-        encodeURIComponent(blockNumber) +
-        "&approval_status=neq.rejected" +
-        "&select=id,approval_status,payment_status";
+const url=
+API_URL+
+"?state=eq."+
+encodeURIComponent(state)+
+"&block_number=eq."+
+encodeURIComponent(blockNumber)+
+"&approval_status=neq.rejected"+
+"&select=id,approval_status,payment_status";
 
-    const response =
-        await fetch(
-            url,
-            {
-                method:"GET",
-                headers:headers()
-            }
-        );
+const response=
+await fetch(
+url,
+{
+method:"GET",
+headers:headers()
+}
+);
 
-    if(!response.ok){
+if(!response.ok){
 
-        throw new Error(
-            "Block availability check failed: " +
-            await readApiError(
-                response,
-                "Unable to verify block."
-            )
-        );
+throw new Error(
+"Block availability check failed: "+
+await readApiError(
+response,
+"Unable to verify block."
+)
+);
 
-    }
+}
 
-    const rows =
-        await response.json();
-
-    return rows;
+return await response.json();
 
 }
 
 
 /* =========================================================
-   REGISTRATION
+PAYMENT SCREEN
 ========================================================= */
 
-document
-.getElementById("businessForm")
-.addEventListener(
-    "submit",
-    async function(e){
-
-        e.preventDefault();
-
-        const submitBtn =
-            document.getElementById("submitBtn");
-
-        submitBtn.disabled =
-            true;
-
-        submitBtn.textContent =
-            "Checking...";
-
-        hideUploadProgress();
-
-        const companyName =
-            document.getElementById("companyName")
-                .value.trim();
-
-        const contactPerson =
-            document.getElementById("contactPerson")
-                .value.trim();
-
-        const mobile =
-            document.getElementById("mobile")
-                .value.trim();
-
-        const website =
-            document.getElementById("website")
-                .value.trim();
-
-        const sector =
-            document.getElementById("sector")
-                .value;
-
-        const state =
-            document.getElementById("state")
-                .value;
-
-        const blockNumber =
-            Number(
-                document.getElementById("blockNumber")
-                    .value
-            );
-
-        const description =
-            document.getElementById("description")
-                .value.trim();
-
-        const logoFile =
-            document.getElementById("logo")
-                .files[0];
-
-        const videoFile =
-            document.getElementById("adVideo")
-                .files[0];
-
-        try{
-
-            if(!STATES.includes(state)){
-                throw new Error(
-                    "Please select a valid state."
-                );
-            }
-
-            if(!companyName){
-                throw new Error(
-                    "Please enter Company / Brand Name."
-                );
-            }
-
-            if(!contactPerson){
-                throw new Error(
-                    "Please enter Contact Person."
-                );
-            }
-
-            if(
-                !/^[6-9]\d{9}$/.test(mobile)
-            ){
-                throw new Error(
-                    "Please enter a valid 10-digit Indian mobile number."
-                );
-            }
-
-            if(
-                !SECTORS.includes(sector)
-            ){
-                throw new Error(
-                    "Please select a Business Sector."
-                );
-            }
-
-            if(
-                !Number.isInteger(blockNumber) ||
-                blockNumber < 1 ||
-                blockNumber > TOTAL_BLOCKS
-            ){
-                throw new Error(
-                    "Please select a position between 1 and 1,00,000."
-                );
-            }
-
-            if(!logoFile){
-                throw new Error(
-                    "Please select your business logo."
-                );
-            }
+function showPaymentScreen(){
 
-            if(!videoFile){
-                throw new Error(
-                    "Please select an advertisement video."
-                );
-            }
+document.getElementById(
+"mainApp"
+).style.display="none";
 
-            const MAX_LOGO_SIZE = 5 * 1024 * 1024;
-            const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
+document.getElementById(
+"paymentScreen"
+).classList.add("show");
 
-            if(logoFile.size > MAX_LOGO_SIZE){
-                throw new Error(
-                    "Business logo is too large. Please use an image up to 5 MB."
-                );
-            }
+document.getElementById(
+"invoiceScreen"
+).classList.remove("show");
 
-            if(videoFile.size > MAX_VIDEO_SIZE){
-                throw new Error(
-                    "Advertisement video is too large. Please use a video up to 50 MB."
-                );
-            }
+window.scrollTo(0,0);
 
-            /*
-             * Check block before uploading files.
-             */
+}
 
-            submitBtn.textContent =
-                "Checking Block...";
 
-            const existing =
-                await checkBlockAvailability(
-                    state,
-                    blockNumber
-                );
+/* =========================================================
+APPROVAL POLLING
+========================================================= */
 
-            if(existing.length > 0){
+async function checkCurrentApprovalStatus(){
 
-                throw new Error(
-                    `Block #${blockNumber} is already reserved or booked in ${state}. Please select another block.`
-                );
+if(!currentRegistrationId)return;
 
-            }
-
-            const price =
-                getPrice(blockNumber);
-
-            /*
-             * Upload logo
-             */
-
-            submitBtn.textContent =
-                "Uploading Logo...";
-
-            const logoUrl =
-                await uploadFile(
-                    logoFile,
-                    LOGO_BUCKET,
-                    "business logo"
-                );
+try{
 
-            /*
-             * Upload advertisement video
-             */
+const url=
+API_URL+
+"?id=eq."+
+encodeURIComponent(currentRegistrationId)+
+"&select=id,payment_status,approval_status";
 
-            submitBtn.textContent =
-                "Uploading Advertisement...";
-
-            const videoUrl =
-                await uploadFile(
-                    videoFile,
-                    VIDEO_BUCKET,
-                    "advertisement video"
-                );
+const response=
+await fetch(
+url,
+{
+method:"GET",
+headers:headers()
+}
+);
 
-            /*
-             * Database registration
-             */
+if(!response.ok)return;
 
-            submitBtn.textContent =
-                "Saving Registration...";
+const rows=await response.json();
 
-            const payload = {
+if(!rows.length)return;
 
-                state:state,
+const row=rows[0];
 
-                company_name:
-                    companyName,
+if(currentRegistrationData){
 
-                contact_person:
-                    contactPerson,
-
-                mobile:
-                    mobile,
-
-                website:
-                    website,
+currentRegistrationData.payment_status=
+row.payment_status;
 
-                sector:
-                    sector,
+currentRegistrationData.approval_status=
+row.approval_status;
 
-                description:
-                    description,
+}
 
-                logo_url:
-                    logoUrl,
-
-                ad_video_url:
-                    videoUrl,
+updateInvoiceStatus(
+row.payment_status,
+row.approval_status
+);
 
-                block_number:
-                    blockNumber,
+}catch(error){
 
-                pixel_count:
-                    1,
+console.error(
+"Approval status check error:",
+error
+);
 
-                price:
-                    price,
-
-                booking_status:
-                    "available",
+}
 
-                approval_status:
-                    "pending",
+}
 
-                payment_status:
-                    "pending"
+function updateInvoiceStatus(
+paymentStatus,
+approvalStatus
+){
 
-            };
+const status=
+document.getElementById(
+"invoiceStatus"
+);
 
-            const response =
-                await fetch(
-                    API_URL,
-                    {
-                        method:"POST",
-                        headers:headers({
-                            "Prefer":
-                                "return=representation"
-                        }),
-                        body:
-                            JSON.stringify(
-                                payload
-                            )
-                    }
-                );
+const note=
+document.querySelector(
+".invoice-note"
+);
 
-            if(!response.ok){
+if(!status)return;
 
-                throw new Error(
-                    await readApiError(
-                        response,
-                        "Supabase rejected the registration."
-                    )
-                );
 
-            }
+/* REJECTED */
 
-            const created =
-                await response.json();
+if(
+approvalStatus==="rejected"
+){
 
-            /*
-             * Save registration ID for payment confirmation.
-             */
+status.textContent=
+"REGISTRATION REJECTED";
 
-            if(
-                Array.isArray(created) &&
-                created.length
-            ){
+status.style.background="#fef2f2";
+status.style.color="#b91c1c";
 
-                currentRegistrationId =
-                    created[0].id;
+if(note){
 
-            }
+note.innerHTML=`
+<b>Registration Rejected</b><br>
+Your registration has been rejected by admin.
+Please contact MILLION PIXEL support for more information.
+`;
 
-            currentPaymentAmount =
-                price;
+note.style.background="#fef2f2";
+note.style.color="#b91c1c";
 
-            document.getElementById(
-                "paymentAmount"
-            ).textContent =
-                "₹" + price;
+}
 
-            document.getElementById(
-                "paymentRegistrationId"
-            ).textContent =
-                currentRegistrationId || "Created";
+stopApprovalPolling();
 
-            showStatus(
-                "Registration successful! Please complete payment and tap I Have Paid.",
-                "success"
-            );
+return;
 
-            /*
-             * Clear form only after successful database insertion.
-             */
+}
 
-            document.getElementById(
-                "businessForm"
-            ).reset();
 
-            document.getElementById("sector")
-                .value = "";
+/* PAYMENT PAID + APPROVED */
 
-            document.getElementById(
-                "sectorTriggerText"
-            ).textContent =
-                "Select Business Sector";
+if(
+paymentStatus==="paid" &&
+approvalStatus==="approved"
+){
 
-            document.getElementById("price")
-                .value = "";
+status.textContent=
+"PAYMENT VERIFIED · APPROVED";
 
-            /*
-             * Open payment modal.
-             */
+status.style.background="#ecfdf5";
+status.style.color="#047857";
 
-            document.getElementById(
-                "paymentModal"
-            ).classList.add("show");
+if(note){
 
-        }catch(error){
+note.innerHTML=`
+<b>Payment Verified & Approved ✓</b><br>
+Your payment has been verified by admin and your business
+registration has been approved. Your business is now eligible
+to appear on the MILLION PIXEL public business wall.
+`;
 
-            console.error(
-                "REGISTRATION ERROR:",
-                error
-            );
+note.style.background="#ecfdf5";
+note.style.color="#047857";
 
-            showStatus(
-                "Registration failed: " +
-                (
-                    error?.message ||
-                    "Unknown error"
-                ),
-                "error"
-            );
+}
 
-        }finally{
+stopApprovalPolling();
 
-            submitBtn.disabled =
-                false;
+return;
 
-            submitBtn.textContent =
-                "Submit Registration";
+}
 
-        }
 
-    }
+/* PAYMENT VERIFIED, APPROVAL PENDING */
+
+if(
+paymentStatus==="paid" &&
+approvalStatus==="pending"
+){
+
+status.textContent=
+"PAYMENT VERIFIED · APPROVAL PENDING";
+
+status.style.background="#eff6ff";
+status.style.color="#1d4ed8";
+
+if(note){
+
+note.innerHTML=`
+<b>Payment Verified ✓</b><br>
+Your payment has been verified successfully.
+Admin approval is still pending. Your business will appear
+on the public wall after approval.
+`;
+
+note.style.background="#eff6ff";
+note.style.color="#1d4ed8";
+
+}
+
+return;
+
+}
+
+
+/* PAYMENT SUBMITTED */
+
+status.textContent=
+"PAYMENT SUBMITTED · PENDING VERIFICATION";
+
+status.style.background="#fff7ed";
+status.style.color="#c2410c";
+
+if(note){
+
+note.innerHTML=`
+<b>Payment Submitted – Pending Verification</b><br>
+Your payment confirmation has been submitted.
+The payment will be verified by admin.
+Your business listing will appear on the public
+MILLION PIXEL wall only after successful payment
+verification and admin approval.
+`;
+
+note.style.background="#eff6ff";
+note.style.color="#1d4ed8";
+
+}
+
+}
+
+function startApprovalPolling(){
+
+stopApprovalPolling();
+
+checkCurrentApprovalStatus();
+
+approvalPollingTimer=
+setInterval(
+checkCurrentApprovalStatus,
+10000
+);
+
+}
+
+function stopApprovalPolling(){
+
+if(approvalPollingTimer){
+
+clearInterval(
+approvalPollingTimer
+);
+
+approvalPollingTimer=null;
+
+}
+
+}
+
+
+/* =========================================================
+INVOICE SCREEN
+========================================================= */
+
+function showInvoiceScreen(){
+
+document.getElementById(
+"mainApp"
+).style.display="none";
+
+document.getElementById(
+"paymentScreen"
+).classList.remove("show");
+
+document.getElementById(
+"invoiceScreen"
+).classList.add("show");
+
+buildInvoice();
+
+startApprovalPolling();
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+REGISTRATION
+========================================================= */
+
+document.getElementById(
+"businessForm"
+).addEventListener(
+"submit",
+async function(e){
+
+e.preventDefault();
+
+const submitBtn=
+document.getElementById(
+"submitBtn"
+);
+
+submitBtn.disabled=true;
+submitBtn.textContent="Checking...";
+
+hideUploadProgress();
+
+const companyName=
+document.getElementById(
+"companyName"
+).value.trim();
+
+const contactPerson=
+document.getElementById(
+"contactPerson"
+).value.trim();
+
+const mobile=
+document.getElementById(
+"mobile"
+).value.trim();
+
+const website=
+document.getElementById(
+"website"
+).value.trim();
+
+const sector=
+document.getElementById(
+"sector"
+).value;
+
+const state=
+document.getElementById(
+"state"
+).value;
+
+const blockNumber=
+Number(
+document.getElementById(
+"blockNumber"
+).value
+);
+
+const description=
+document.getElementById(
+"description"
+).value.trim();
+
+const logoFile=
+document.getElementById(
+"logo"
+).files[0];
+
+const videoFile=
+document.getElementById(
+"adVideo"
+).files[0];
+
+try{
+
+if(!STATES.includes(state)){
+throw new Error(
+"Please select a valid state."
+);
+}
+
+if(!companyName){
+throw new Error(
+"Please enter Company / Brand Name."
+);
+}
+
+if(!contactPerson){
+throw new Error(
+"Please enter Contact Person."
+);
+}
+
+if(!/^[6-9]\d{9}$/.test(mobile)){
+throw new Error(
+"Please enter a valid 10-digit Indian mobile number."
+);
+}
+
+if(!SECTORS.includes(sector)){
+throw new Error(
+"Please select a Business Sector."
+);
+}
+
+if(
+!Number.isInteger(blockNumber) ||
+blockNumber<1 ||
+blockNumber>TOTAL_BLOCKS
+){
+
+throw new Error(
+"Please select a position between 1 and 1,00,000."
+);
+
+}
+
+if(!logoFile){
+throw new Error(
+"Please select your business logo."
+);
+}
+
+if(!videoFile){
+throw new Error(
+"Please select an advertisement video."
+);
+}
+
+const MAX_LOGO_SIZE=
+5*1024*1024;
+
+const MAX_VIDEO_SIZE=
+50*1024*1024;
+
+if(logoFile.size>MAX_LOGO_SIZE){
+
+throw new Error(
+"Business logo is too large. Please use an image up to 5 MB."
+);
+
+}
+
+if(videoFile.size>MAX_VIDEO_SIZE){
+
+throw new Error(
+"Advertisement video is too large. Please use a video up to 50 MB."
+);
+
+}
+
+
+/* BLOCK */
+
+submitBtn.textContent=
+"Checking Block...";
+
+const existing=
+await checkBlockAvailability(
+state,
+blockNumber
+);
+
+if(existing.length>0){
+
+throw new Error(
+`Block #${blockNumber} is already reserved or booked in ${state}. Please select another block.`
+);
+
+}
+
+const price=
+getPrice(blockNumber);
+
+
+/* LOGO */
+
+submitBtn.textContent=
+"Uploading Logo...";
+
+const logoUrl=
+await uploadFile(
+logoFile,
+LOGO_BUCKET,
+"business logo"
+);
+
+
+/* VIDEO */
+
+submitBtn.textContent=
+"Uploading Advertisement...";
+
+const videoUrl=
+await uploadFile(
+videoFile,
+VIDEO_BUCKET,
+"advertisement video"
+);
+
+
+/* DATABASE */
+
+submitBtn.textContent=
+"Saving Registration...";
+
+const payload={
+
+state:state,
+
+company_name:
+companyName,
+
+contact_person:
+contactPerson,
+
+mobile:
+mobile,
+
+website:
+website,
+
+sector:
+sector,
+
+description:
+description,
+
+logo_url:
+logoUrl,
+
+ad_video_url:
+videoUrl,
+
+block_number:
+blockNumber,
+
+pixel_count:
+1,
+
+price:
+price,
+
+booking_status:
+"available",
+
+approval_status:
+"pending",
+
+payment_status:
+"pending"
+
+};
+
+const response=
+await fetch(
+API_URL,
+{
+method:"POST",
+
+headers:headers({
+"Prefer":
+"return=representation"
+}),
+
+body:
+JSON.stringify(payload)
+
+}
+);
+
+if(!response.ok){
+
+throw new Error(
+await readApiError(
+response,
+"Supabase rejected the registration."
+)
+);
+
+}
+
+const created=
+await response.json();
+
+if(
+Array.isArray(created) &&
+created.length
+){
+
+currentRegistrationId=
+created[0].id;
+
+currentRegistrationData={
+...payload,
+...created[0]
+};
+
+}else{
+
+throw new Error(
+"Registration was saved but the registration ID could not be returned."
+);
+
+}
+
+currentPaymentAmount=price;
+
+document.getElementById(
+"paymentAmount"
+).textContent=
+"₹"+price;
+
+document.getElementById(
+"paymentRegistrationId"
+).textContent=
+currentRegistrationId;
+
+document.getElementById(
+"businessForm"
+).reset();
+
+document.getElementById(
+"sector"
+).value="";
+
+document.getElementById(
+"sectorTriggerText"
+).textContent=
+"Select Business Sector";
+
+document.getElementById(
+"price"
+).value="";
+
+hideUploadProgress();
+
+showPaymentScreen();
+
+}catch(error){
+
+console.error(
+"REGISTRATION ERROR:",
+error
+);
+
+showStatus(
+"Registration failed: "+
+(
+error?.message||
+"Unknown error"
+),
+"error"
+);
+
+window.scrollTo({
+top:
+document.getElementById(
+"registerSection"
+).offsetTop-80,
+behavior:"smooth"
+});
+
+}finally{
+
+submitBtn.disabled=false;
+submitBtn.textContent=
+"Submit Registration";
+
+}
+
+}
 );
 
 
 /* =========================================================
-   PAYMENT
+PAYMENT
 ========================================================= */
 
 function copyUPI(){
 
-    if(
-        navigator.clipboard &&
-        window.isSecureContext
-    ){
+if(
+navigator.clipboard &&
+window.isSecureContext
+){
 
-        navigator.clipboard
-            .writeText(UPI_ID)
-            .then(
-                ()=>alert(
-                    "UPI ID copied: " +
-                    UPI_ID
-                )
-            )
-            .catch(
-                ()=>alert(
-                    "UPI ID: " +
-                    UPI_ID
-                )
-            );
+navigator.clipboard
+.writeText(UPI_ID)
+.then(
+()=>{
+alert(
+"UPI ID copied:\n"+UPI_ID
+);
+}
+)
+.catch(
+()=>{
+alert(
+"UPI ID:\n"+UPI_ID
+);
+}
+);
 
-    }else{
+}else{
 
-        alert(
-            "UPI ID: " +
-            UPI_ID
-        );
+alert(
+"UPI ID:\n"+UPI_ID
+);
 
-    }
+}
 
 }
 
 function makePayment(){
 
-    if(
-        !currentPaymentAmount ||
-        currentPaymentAmount <= 0
-    ){
+if(
+!currentPaymentAmount ||
+currentPaymentAmount<=0
+){
 
-        alert(
-            "Payment amount is not available."
-        );
+alert(
+"Payment amount is not available."
+);
 
-        return;
+return;
 
-    }
+}
 
-    const amount =
-        Number(
-            currentPaymentAmount
-        ).toFixed(2);
+const amount=
+Number(
+currentPaymentAmount
+).toFixed(2);
 
-    const transactionNote =
-        currentRegistrationId
-        ? "Pixel Booking " +
-          currentRegistrationId
-        : "Pixel Business Booking";
+const transactionNote=
+currentRegistrationId
+?
+"Pixel Booking "+
+currentRegistrationId
+:
+"Pixel Business Booking";
 
-    const url =
-        "upi://pay?" +
-        "pa=" +
-        encodeURIComponent(UPI_ID) +
-        "&pn=" +
-        encodeURIComponent(
-            "One Million Pixels"
-        ) +
-        "&am=" +
-        amount +
-        "&cu=INR" +
-        "&tn=" +
-        encodeURIComponent(
-            transactionNote
-        );
+const url=
+"upi://pay?"+
+"pa="+
+encodeURIComponent(UPI_ID)+
+"&pn="+
+encodeURIComponent("MILLION PIXEL")+
+"&am="+
+amount+
+"&cu=INR"+
+"&tn="+
+encodeURIComponent(transactionNote);
 
-    window.location.href =
-        url;
+window.location.href=url;
 
 }
 
 
 /* =========================================================
-   PAYMENT CONFIRMATION
+I HAVE PAID
 ========================================================= */
 
 async function paidMessage(){
 
-    if(!currentRegistrationId){
+if(!currentRegistrationId){
 
-        alert(
-            "Registration ID not found. Please contact support."
-        );
+alert(
+"Registration ID not found. Please contact support."
+);
 
-        return;
+return;
 
-    }
+}
 
-    const button =
-        document.getElementById("paidButton");
+const button=
+document.getElementById(
+"paidButton"
+);
 
-    button.disabled =
-        true;
+button.disabled=true;
+button.textContent="Submitting...";
 
-    button.textContent =
-        "Submitting...";
+try{
 
-    try{
+const url=
+API_URL+
+"?id=eq."+
+encodeURIComponent(
+currentRegistrationId
+);
 
-        /*
-         * Mark payment as submitted.
-         * Admin can then verify payment and approve.
-         */
+const response=
+await fetch(
+url,
+{
+method:"PATCH",
 
-        const url =
-            API_URL +
-            "?id=eq." +
-            encodeURIComponent(
-                currentRegistrationId
-            );
+headers:headers({
+"Prefer":
+"return=representation"
+}),
 
-        const response =
-            await fetch(
-                url,
-                {
-                    method:"PATCH",
-                    headers:headers({
-                        "Prefer":
-                            "return=representation"
-                    }),
-                    body:JSON.stringify({
-                        payment_status:
-                            "submitted"
-                    })
-                }
-            );
+body:
+JSON.stringify({
+payment_status:"submitted"
+})
 
-        if(!response.ok){
+}
+);
 
-            throw new Error(
-                await readApiError(
-                    response,
-                    "Unable to submit payment confirmation."
-                )
-            );
+if(!response.ok){
 
-        }
+throw new Error(
+await readApiError(
+response,
+"Unable to submit payment confirmation."
+)
+);
 
-        alert(
-            "Payment confirmation submitted successfully!\n\n" +
-            "Our team will verify your payment and approve your business listing."
-        );
+}
 
-        closeModal(
-            "paymentModal"
-        );
+if(currentRegistrationData){
 
-        currentRegistrationId =
-            null;
+currentRegistrationData.payment_status=
+"submitted";
 
-        currentPaymentAmount =
-            0;
+}
 
-    }catch(error){
+showInvoiceScreen();
 
-        console.error(
-            "PAYMENT CONFIRMATION ERROR:",
-            error
-        );
+}catch(error){
 
-        alert(
-            "Payment confirmation failed: " +
-            (
-                error?.message ||
-                "Unknown error"
-            )
-        );
+console.error(
+"PAYMENT CONFIRMATION ERROR:",
+error
+);
 
-    }finally{
+alert(
+"Payment confirmation failed: "+
+(
+error?.message||
+"Unknown error"
+)
+);
 
-        button.disabled =
-            false;
+}finally{
 
-        button.textContent =
-            "I Have Paid";
+button.disabled=false;
+button.textContent="I Have Paid";
 
-    }
+}
 
 }
 
 
 /* =========================================================
-   STATE CHANGE
+BUILD INVOICE
 ========================================================= */
 
-document
-.getElementById("stateFilter")
-.addEventListener(
-    "change",
-    function(){
+function buildInvoice(){
 
-        const value =
-            this.value;
+const data=
+currentRegistrationData;
 
-        if(
-            !STATES.includes(value)
-        ) return;
+if(!data){
 
-        selectedState =
-            value;
+document.getElementById(
+"invoiceBody"
+).innerHTML=`
 
-        document.getElementById("state")
-            .value =
-            value;
+<div class="invoice-note">
+Invoice data is not available.
+Please contact support.
+</div>
 
-        document.getElementById("searchInput")
-            .value = "";
+`;
 
-        document.getElementById("sectorFilter")
-            .value = "";
+return;
 
-        document.getElementById(
-            "sectorFilterTriggerText"
-        ).textContent =
-            "All Sectors";
+}
 
-        document.getElementById("zoneFilter")
-            .value = "";
+const logo=data.logo_url
+?`
+<img
+class="invoice-logo"
+src="${escapeHtml(data.logo_url)}"
+alt="Business Logo"
+>
+`
+:"";
 
-        currentWallPage =
-            1;
+const createdAt=
+data.created_at
+?
+new Date(
+data.created_at
+).toLocaleString(
+"en-IN",
+{
+dateStyle:"medium",
+timeStyle:"short"
+}
+)
+:
+new Date().toLocaleString("en-IN");
 
-        updateHero();
-
-        loadBusinesses();
-
-    }
+const amount=
+Number(
+data.price||
+currentPaymentAmount||
+0
 );
+
+const block=
+Number(data.block_number);
+
+const zone=
+getZone(block);
+
+document.getElementById(
+"invoiceBody"
+).innerHTML=`
+
+${logo}
+
+<div class="invoice-company">
+${escapeHtml(data.company_name)}
+</div>
+
+<div class="invoice-subtitle">
+Business Pixel Registration
+</div>
+
+<div class="invoice-grid">
+
+<div class="invoice-row">
+<strong>Registration ID</strong>
+<span>${escapeHtml(data.id)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Date & Time</strong>
+<span>${escapeHtml(createdAt)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Company / Brand</strong>
+<span>${escapeHtml(data.company_name)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Contact Person</strong>
+<span>${escapeHtml(data.contact_person)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Mobile</strong>
+<span>${escapeHtml(data.mobile)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>State</strong>
+<span>${escapeHtml(data.state)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Business Sector</strong>
+<span>${escapeHtml(data.sector)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Website</strong>
+<span>${escapeHtml(data.website||"Not provided")}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Pixel Position</strong>
+<span>#${escapeHtml(data.block_number)}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Pixel Zone</strong>
+<span>${escapeHtml(zone.toUpperCase())}</span>
+</div>
+
+<div class="invoice-row">
+<strong>Pixel Count</strong>
+<span>1 Pixel</span>
+</div>
+
+<div class="invoice-row">
+<strong>Payment Status</strong>
+<span id="invoicePaymentText">
+Payment Submitted
+</span>
+</div>
+
+</div>
+
+<div class="invoice-total">
+
+<span>Total Amount</span>
+
+<strong>
+₹${amount.toLocaleString("en-IN")}
+</strong>
+
+</div>
+
+<div class="invoice-note">
+
+<b>Payment Submitted – Pending Verification</b><br>
+
+Your payment confirmation has been submitted.
+The payment will be verified by admin.
+Your business listing will appear on the public
+MILLION PIXEL wall only after successful payment
+verification and admin approval.
+
+</div>
+
+`;
+
+updateInvoiceStatus(
+data.payment_status||"submitted",
+data.approval_status||"pending"
+);
+
+}
 
 
 /* =========================================================
-   REGISTRATION STATE
+PRINT
 ========================================================= */
 
-document
-.getElementById("state")
-.addEventListener(
-    "change",
-    function(){
+function printInvoice(){
 
-        if(
-            !STATES.includes(this.value)
-        ) return;
+if(!currentRegistrationData){
 
-        selectedState =
-            this.value;
-
-        document.getElementById(
-            "stateFilter"
-        ).value =
-            selectedState;
-
-        updateHero();
-
-        currentWallPage =
-            1;
-
-        loadBusinesses();
-
-    }
+alert(
+"Invoice data is not available."
 );
+
+return;
+
+}
+
+window.print();
+
+}
 
 
 /* =========================================================
-   SEARCH / FILTER EVENTS
+DOWNLOAD INVOICE
 ========================================================= */
 
-document
-.getElementById("searchInput")
-.addEventListener(
-    "input",
-    function(){
+function downloadInvoice(){
 
-        currentWallPage =
-            1;
+if(!currentRegistrationData){
 
-        renderWall();
-
-    }
+alert(
+"Invoice data is not available."
 );
 
-document
-.getElementById("zoneFilter")
-.addEventListener(
-    "change",
-    function(){
+return;
 
-        currentWallPage =
-            1;
+}
 
-        renderWall();
+const d=
+currentRegistrationData;
 
-    }
+const amount=
+Number(
+d.price||
+currentPaymentAmount||
+0
 );
+
+const block=
+Number(d.block_number);
+
+const zone=
+getZone(block);
+
+const createdAt=
+d.created_at
+?
+new Date(
+d.created_at
+).toLocaleString(
+"en-IN",
+{
+dateStyle:"medium",
+timeStyle:"short"
+}
+)
+:
+new Date().toLocaleString("en-IN");
+
+const logo=
+d.logo_url
+?
+`
+<img
+src="${escapeHtml(d.logo_url)}"
+style="
+width:100px;
+height:100px;
+object-fit:contain;
+border:1px solid #ddd;
+border-radius:12px;
+display:block;
+margin:0 auto 18px;
+"
+>
+`
+:"";
+
+const html=`
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>MILLION PIXEL Invoice</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f7f8fa;
+padding:30px;
+color:#111827;
+}
+
+.invoice{
+max-width:760px;
+margin:auto;
+background:#fff;
+padding:35px;
+border-radius:18px;
+border:1px solid #ddd;
+}
+
+.brand{
+text-align:center;
+font-size:26px;
+font-weight:900;
+margin-bottom:5px;
+}
+
+.brand span{color:#2563eb}
+
+.title{
+text-align:center;
+color:#666;
+margin-bottom:20px;
+}
+
+.status{
+text-align:center;
+display:block;
+background:#fff7ed;
+color:#c2410c;
+padding:10px;
+border-radius:20px;
+font-weight:bold;
+margin-bottom:25px;
+}
+
+.company{
+text-align:center;
+font-size:24px;
+font-weight:bold;
+margin-bottom:5px;
+}
+
+.sub{
+text-align:center;
+color:#777;
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+border:1px solid #ddd;
+border-radius:10px;
+overflow:hidden;
+}
+
+.row{
+padding:14px;
+border-bottom:1px solid #ddd;
+}
+
+.row:nth-child(odd){
+border-right:1px solid #ddd;
+}
+
+.row strong{
+display:block;
+font-size:11px;
+color:#777;
+margin-bottom:5px;
+text-transform:uppercase;
+}
+
+.row span{
+font-size:14px;
+font-weight:bold;
+word-break:break-word;
+}
+
+.total{
+margin-top:20px;
+background:#f5f6f8;
+padding:20px;
+display:flex;
+justify-content:space-between;
+border-radius:10px;
+}
+
+.total strong{font-size:25px}
+
+.note{
+margin-top:20px;
+background:#eff6ff;
+color:#1d4ed8;
+padding:15px;
+border-radius:10px;
+line-height:1.6;
+font-size:13px;
+}
+
+.footer{
+text-align:center;
+color:#999;
+margin-top:25px;
+font-size:11px;
+}
+
+@media(max-width:600px){
+
+body{padding:10px}
+
+.invoice{padding:20px}
+
+.grid{grid-template-columns:1fr}
+
+.row:nth-child(odd){
+border-right:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice">
+
+<div class="brand">
+MILLION <span>PIXEL</span>
+</div>
+
+<div class="title">
+Business Pixel Booking Invoice
+</div>
+
+<div class="status">
+PAYMENT SUBMITTED · PENDING VERIFICATION
+</div>
+
+${logo}
+
+<div class="company">
+${escapeHtml(d.company_name)}
+</div>
+
+<div class="sub">
+Business Pixel Registration
+</div>
+
+<div class="grid">
+
+<div class="row">
+<strong>Registration ID</strong>
+<span>${escapeHtml(d.id)}</span>
+</div>
+
+<div class="row">
+<strong>Date & Time</strong>
+<span>${escapeHtml(createdAt)}</span>
+</div>
+
+<div class="row">
+<strong>Company / Brand</strong>
+<span>${escapeHtml(d.company_name)}</span>
+</div>
+
+<div class="row">
+<strong>Contact Person</strong>
+<span>${escapeHtml(d.contact_person)}</span>
+</div>
+
+<div class="row">
+<strong>Mobile</strong>
+<span>${escapeHtml(d.mobile)}</span>
+</div>
+
+<div class="row">
+<strong>State</strong>
+<span>${escapeHtml(d.state)}</span>
+</div>
+
+<div class="row">
+<strong>Business Sector</strong>
+<span>${escapeHtml(d.sector)}</span>
+</div>
+
+<div class="row">
+<strong>Website</strong>
+<span>${escapeHtml(d.website||"Not provided")}</span>
+</div>
+
+<div class="row">
+<strong>Pixel Position</strong>
+<span>#${escapeHtml(d.block_number)}</span>
+</div>
+
+<div class="row">
+<strong>Pixel Zone</strong>
+<span>${escapeHtml(zone.toUpperCase())}</span>
+</div>
+
+<div class="row">
+<strong>Pixel Count</strong>
+<span>1 Pixel</span>
+</div>
+
+<div class="row">
+<strong>Payment Status</strong>
+<span>${escapeHtml(d.payment_status||"submitted")}</span>
+</div>
+
+</div>
+
+<div class="total">
+
+<span>Total Amount</span>
+
+<strong>
+₹${amount.toLocaleString("en-IN")}
+</strong>
+
+</div>
+
+<div class="note">
+
+<b>Payment Submitted – Pending Verification</b><br>
+
+Your payment confirmation has been submitted.
+Payment will be verified by admin.
+Your business will appear on the public MILLION PIXEL
+wall only after successful payment verification
+and admin approval.
+
+</div>
+
+<div class="footer">
+MILLION PIXEL · Digital Business Wall
+</div>
+
+</div>
+
+</body>
+</html>
+`;
+
+const blob=
+new Blob(
+[html],
+{type:"text/html"}
+);
+
+const url=
+URL.createObjectURL(blob);
+
+const a=
+document.createElement("a");
+
+a.href=url;
+
+a.download=
+"Million-Pixel-Invoice-"+
+String(d.id)
+.replace(
+/[^a-zA-Z0-9_-]/g,
+"_"
+)+
+".html";
+
+document.body.appendChild(a);
+
+a.click();
+
+a.remove();
+
+URL.revokeObjectURL(url);
+
+}
 
 
 /* =========================================================
-   BLOCK PRICE EVENTS
+BACK HOME
 ========================================================= */
 
-document
-.getElementById("blockNumber")
-.addEventListener(
-    "input",
-    updatePrice
-);
+function backToHome(){
 
-document
-.getElementById("blockNumber")
-.addEventListener(
-    "change",
-    updatePrice
-);
+stopApprovalPolling();
 
+document.getElementById(
+"invoiceScreen"
+).classList.remove("show");
 
-/* =========================================================
-   MOBILE NUMBER
-========================================================= */
+document.getElementById(
+"paymentScreen"
+).classList.remove("show");
 
-document
-.getElementById("mobile")
-.addEventListener(
-    "input",
-    function(){
+document.getElementById(
+"mainApp"
+).style.display="block";
 
-        this.value =
-            this.value
-                .replace(/\D/g,"")
-                .slice(0,10);
+currentRegistrationId=null;
+currentPaymentAmount=0;
+currentRegistrationData=null;
 
-    }
-);
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-document
-.getElementById("businessForm")
-.addEventListener(
-    "reset",
-    function(){
-
-        setTimeout(()=>{
-
-            document.getElementById(
-                "sector"
-            ).value = "";
-
-            document.getElementById(
-                "sectorTriggerText"
-            ).textContent =
-                "Select Business Sector";
-
-            document.getElementById(
-                "price"
-            ).value = "";
-
-            document.getElementById("state").value =
-                selectedState;
-
-            hideUploadProgress();
-
-        },0);
-
-    }
-);
-
-
-
-
-/* =========================================================
-   GLOBAL ERROR SAFETY
-========================================================= */
-
-window.addEventListener("unhandledrejection", function(event){
-
-    console.error("Unhandled promise error:", event.reason);
-
-    const message =
-        event.reason?.message ||
-        "Unexpected network error. Please try again.";
-
-    const box = document.getElementById("statusBox");
-
-    if(box){
-        box.className = "status error";
-        box.textContent = "Error: " + message;
-    }
-
+window.scrollTo({
+top:0,
+behavior:"smooth"
 });
 
+loadBusinesses();
+
+}
+
+
 /* =========================================================
-   INITIALIZATION
+STATE FILTER
+========================================================= */
+
+document.getElementById(
+"stateFilter"
+).addEventListener(
+"change",
+function(){
+
+const value=this.value;
+
+if(!STATES.includes(value))return;
+
+selectedState=value;
+
+document.getElementById(
+"state"
+).value=value;
+
+document.getElementById(
+"searchInput"
+).value="";
+
+document.getElementById(
+"sectorFilter"
+).value="";
+
+document.getElementById(
+"sectorFilterTriggerText"
+).textContent="All Sectors";
+
+document.getElementById(
+"zoneFilter"
+).value="";
+
+currentWallPage=1;
+
+updateHero();
+
+loadBusinesses();
+
+}
+);
+
+
+/* =========================================================
+FORM STATE
+========================================================= */
+
+document.getElementById(
+"state"
+).addEventListener(
+"change",
+function(){
+
+if(!STATES.includes(this.value))return;
+
+selectedState=this.value;
+
+document.getElementById(
+"stateFilter"
+).value=selectedState;
+
+updateHero();
+
+currentWallPage=1;
+
+loadBusinesses();
+
+}
+);
+
+
+/* =========================================================
+SEARCH
+========================================================= */
+
+document.getElementById(
+"searchInput"
+).addEventListener(
+"input",
+function(){
+
+currentWallPage=1;
+
+renderWall();
+
+}
+);
+
+
+/* =========================================================
+ZONE
+========================================================= */
+
+document.getElementById(
+"zoneFilter"
+).addEventListener(
+"change",
+function(){
+
+currentWallPage=1;
+
+renderWall();
+
+}
+);
+
+
+/* =========================================================
+BLOCK
+========================================================= */
+
+document.getElementById(
+"blockNumber"
+).addEventListener(
+"input",
+updatePrice
+);
+
+document.getElementById(
+"blockNumber"
+).addEventListener(
+"change",
+updatePrice
+);
+
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+document.getElementById(
+"mobile"
+).addEventListener(
+"input",
+function(){
+
+this.value=
+this.value
+.replace(/\D/g,"")
+.slice(0,10);
+
+}
+);
+
+
+/* =========================================================
+RESET
+========================================================= */
+
+document.getElementById(
+"businessForm"
+).addEventListener(
+"reset",
+function(){
+
+setTimeout(()=>{
+
+document.getElementById(
+"sector"
+).value="";
+
+document.getElementById(
+"sectorTriggerText"
+).textContent=
+"Select Business Sector";
+
+document.getElementById(
+"price"
+).value="";
+
+document.getElementById(
+"state"
+).value=selectedState;
+
+hideUploadProgress();
+
+},0);
+
+}
+);
+
+
+/* =========================================================
+GLOBAL ERROR
+========================================================= */
+
+window.addEventListener(
+"unhandledrejection",
+function(event){
+
+console.error(
+"Unhandled promise error:",
+event.reason
+);
+
+const message=
+event.reason?.message||
+"Unexpected network error. Please try again.";
+
+const box=
+document.getElementById("statusBox");
+
+if(box){
+
+box.className="status error";
+
+box.textContent=
+"Error: "+message;
+
+}
+
+}
+);
+
+
+/* =========================================================
+INITIALIZATION
 ========================================================= */
 
 document.addEventListener(
-    "DOMContentLoaded",
-    function(){
+"DOMContentLoaded",
+function(){
 
-        populateStates();
+populateStates();
 
-        updateHero();
+updateHero();
 
-        buildSectorMenus();
+buildSectorMenus();
 
-        initSectorDropdowns();
+initSectorDropdowns();
 
-        document.getElementById(
-            "totalPixels"
-        ).textContent =
-            TOTAL_PIXELS.toLocaleString(
-                "en-IN"
-            );
+document.getElementById(
+"totalPixels"
+).textContent=
+TOTAL_PIXELS.toLocaleString("en-IN");
 
-        document.getElementById(
-            "availablePixels"
-        ).textContent =
-            TOTAL_PIXELS.toLocaleString(
-                "en-IN"
-            );
+document.getElementById(
+"availablePixels"
+).textContent=
+TOTAL_PIXELS.toLocaleString("en-IN");
 
-        updatePrice();
+updatePrice();
 
-        loadBusinesses();
+loadBusinesses();
 
-    }
+}
 );
 
 </script>
