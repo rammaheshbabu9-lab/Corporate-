@@ -703,7 +703,7 @@ textarea:focus{
 .modal.show{display:flex}
 
 .modal-box{
-    width:min(520px,100%);
+    width:min(560px,100%);
     max-height:90vh;
     overflow:auto;
     background:#fff;
@@ -773,6 +773,12 @@ textarea:focus{
 .social-whatsapp{
     color:#16a34a;
     background:#f0fdf4;
+}
+
+.location-button{
+    display:inline-block;
+    margin-top:7px;
+    text-decoration:none;
 }
 
 @media(max-width:800px){
@@ -944,7 +950,10 @@ textarea:focus{
 
 <div class="title">
     <h2>Live Business Wall</h2>
-    <p>1 square = 1 pixel · 1,00,000 positions available per state</p>
+    <p>
+        1 square = 1 pixel · Explore businesses by country,
+        region, district and city
+    </p>
 </div>
 
 <div class="toolbar">
@@ -954,13 +963,21 @@ textarea:focus{
 </select>
 
 <select id="stateFilter">
-    <option value="">All States / UTs</option>
+    <option value="">All States / Regions</option>
+</select>
+
+<select id="districtFilter">
+    <option value="">All Districts / Counties</option>
+</select>
+
+<select id="cityFilter">
+    <option value="">All Cities / Locations</option>
 </select>
 
 <input
     id="searchInput"
     type="text"
-    placeholder="Search company, country, sector or block..."
+    placeholder="Search business, city, district, address or block..."
 >
 
 <div
@@ -1085,9 +1102,66 @@ All Sectors
 
 <div class="field">
 
-<label>State / Region</label>
+<label>State / Province / Region *</label>
 
-<select id="state" required></select>
+<input
+    id="state"
+    list="stateOptions"
+    placeholder="State / Province / Region"
+    required
+>
+
+<datalist id="stateOptions"></datalist>
+
+</div>
+
+<div class="field">
+
+<label>District / County</label>
+
+<input
+    id="district"
+    placeholder="District / County"
+>
+
+</div>
+
+<div class="field">
+
+<label>City / Location</label>
+
+<input
+    id="city"
+    placeholder="City / Town / Location"
+>
+
+</div>
+
+<div class="field full">
+
+<label>Business Address</label>
+
+<textarea
+    id="address"
+    rows="2"
+    placeholder="Full business address"
+></textarea>
+
+</div>
+
+<div class="field full">
+
+<label>Google Maps Location</label>
+
+<input
+    id="googleMapsUrl"
+    type="url"
+    placeholder="https://maps.google.com/..."
+>
+
+<div class="file-note">
+Optional. If empty, a Google Maps location will be generated automatically from your address.
+</div>
 
 </div>
 
@@ -1114,9 +1188,9 @@ All Sectors
 <input
     id="mobile"
     required
-    maxlength="10"
-    inputmode="numeric"
-    placeholder="10 digit mobile"
+    maxlength="16"
+    inputmode="tel"
+    placeholder="+91 9999999999"
 >
 
 </div>
@@ -1132,8 +1206,6 @@ All Sectors
 >
 
 </div>
-
-<!-- OPTIONAL SOCIAL LINKS -->
 
 <div class="field">
 
@@ -1584,214 +1656,59 @@ const PRICES = {
 
 
 /* =========================================================
-ALL COUNTRIES
+COUNTRIES
 ========================================================= */
 
 const COUNTRIES = [
 
-"Afghanistan",
-"Albania",
-"Algeria",
-"Andorra",
-"Angola",
-"Antigua and Barbuda",
-"Argentina",
-"Armenia",
-"Australia",
-"Austria",
-"Azerbaijan",
-"Bahamas",
-"Bahrain",
-"Bangladesh",
-"Barbados",
-"Belarus",
-"Belgium",
-"Belize",
-"Benin",
-"Bhutan",
-"Bolivia",
-"Bosnia and Herzegovina",
-"Botswana",
-"Brazil",
-"Brunei",
-"Bulgaria",
-"Burkina Faso",
-"Burundi",
-"Cabo Verde",
-"Cambodia",
-"Cameroon",
-"Canada",
-"Central African Republic",
-"Chad",
-"Chile",
-"China",
-"Colombia",
-"Comoros",
-"Congo",
-"Costa Rica",
-"Croatia",
-"Cuba",
-"Cyprus",
-"Czechia",
-"Democratic Republic of the Congo",
-"Denmark",
-"Djibouti",
-"Dominica",
-"Dominican Republic",
-"Ecuador",
-"Egypt",
-"El Salvador",
-"Equatorial Guinea",
-"Eritrea",
-"Estonia",
-"Eswatini",
-"Ethiopia",
-"Fiji",
-"Finland",
-"France",
-"Gabon",
-"Gambia",
-"Georgia",
-"Germany",
-"Ghana",
-"Greece",
-"Grenada",
-"Guatemala",
-"Guinea",
-"Guinea-Bissau",
-"Guyana",
-"Haiti",
-"Honduras",
-"Hungary",
-"Iceland",
-"India",
-"Indonesia",
-"Iran",
-"Iraq",
-"Ireland",
-"Israel",
-"Italy",
-"Ivory Coast",
-"Jamaica",
-"Japan",
-"Jordan",
-"Kazakhstan",
-"Kenya",
-"Kiribati",
-"Kuwait",
-"Kyrgyzstan",
-"Laos",
-"Latvia",
-"Lebanon",
-"Lesotho",
-"Liberia",
-"Libya",
-"Liechtenstein",
-"Lithuania",
-"Luxembourg",
-"Madagascar",
-"Malawi",
-"Malaysia",
-"Maldives",
-"Mali",
-"Malta",
-"Marshall Islands",
-"Mauritania",
-"Mauritius",
-"Mexico",
-"Micronesia",
-"Moldova",
-"Monaco",
-"Mongolia",
-"Montenegro",
-"Morocco",
-"Mozambique",
-"Myanmar",
-"Namibia",
-"Nauru",
-"Nepal",
-"Netherlands",
-"New Zealand",
-"Nicaragua",
-"Niger",
-"Nigeria",
-"North Korea",
-"North Macedonia",
-"Norway",
-"Oman",
-"Pakistan",
-"Palau",
-"Palestine",
-"Panama",
-"Papua New Guinea",
-"Paraguay",
-"Peru",
-"Philippines",
-"Poland",
-"Portugal",
-"Qatar",
-"Romania",
-"Russia",
-"Rwanda",
-"Saint Kitts and Nevis",
-"Saint Lucia",
-"Saint Vincent and the Grenadines",
-"Samoa",
-"San Marino",
-"Sao Tome and Principe",
-"Saudi Arabia",
-"Senegal",
-"Serbia",
-"Seychelles",
-"Sierra Leone",
-"Singapore",
-"Slovakia",
-"Slovenia",
-"Solomon Islands",
-"Somalia",
-"South Africa",
-"South Korea",
-"South Sudan",
-"Spain",
-"Sri Lanka",
-"Sudan",
-"Suriname",
-"Sweden",
-"Switzerland",
-"Syria",
-"Taiwan",
-"Tajikistan",
-"Tanzania",
-"Thailand",
-"Timor-Leste",
-"Togo",
-"Tonga",
-"Trinidad and Tobago",
-"Tunisia",
-"Türkiye",
-"Turkmenistan",
-"Tuvalu",
-"Uganda",
-"Ukraine",
-"United Arab Emirates",
-"United Kingdom",
-"United States",
-"Uruguay",
-"Uzbekistan",
-"Vanuatu",
-"Vatican City",
-"Venezuela",
-"Vietnam",
-"Yemen",
-"Zambia",
-"Zimbabwe",
+"Afghanistan","Albania","Algeria","Andorra","Angola",
+"Antigua and Barbuda","Argentina","Armenia","Australia",
+"Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh",
+"Barbados","Belarus","Belgium","Belize","Benin","Bhutan",
+"Bolivia","Bosnia and Herzegovina","Botswana","Brazil",
+"Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde",
+"Cambodia","Cameroon","Canada","Central African Republic",
+"Chad","Chile","China","Colombia","Comoros","Congo",
+"Costa Rica","Croatia","Cuba","Cyprus","Czechia",
+"Democratic Republic of the Congo","Denmark","Djibouti",
+"Dominica","Dominican Republic","Ecuador","Egypt",
+"El Salvador","Equatorial Guinea","Eritrea","Estonia",
+"Eswatini","Ethiopia","Fiji","Finland","France","Gabon",
+"Gambia","Georgia","Germany","Ghana","Greece","Grenada",
+"Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti",
+"Honduras","Hungary","Iceland","India","Indonesia","Iran",
+"Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica",
+"Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait",
+"Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia",
+"Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar",
+"Malawi","Malaysia","Maldives","Mali","Malta",
+"Marshall Islands","Mauritania","Mauritius","Mexico",
+"Micronesia","Moldova","Monaco","Mongolia","Montenegro",
+"Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal",
+"Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
+"North Korea","North Macedonia","Norway","Oman","Pakistan",
+"Palau","Palestine","Panama","Papua New Guinea","Paraguay",
+"Peru","Philippines","Poland","Portugal","Qatar","Romania",
+"Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+"Saint Vincent and the Grenadines","Samoa","San Marino",
+"Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
+"Seychelles","Sierra Leone","Singapore","Slovakia",
+"Slovenia","Solomon Islands","Somalia","South Africa",
+"South Korea","South Sudan","Spain","Sri Lanka","Sudan",
+"Suriname","Sweden","Switzerland","Syria","Taiwan",
+"Tajikistan","Tanzania","Thailand","Timor-Leste","Togo",
+"Tonga","Trinidad and Tobago","Tunisia","Türkiye",
+"Turkmenistan","Tuvalu","Uganda","Ukraine",
+"United Arab Emirates","United Kingdom","United States",
+"Uruguay","Uzbekistan","Vanuatu","Vatican City",
+"Venezuela","Vietnam","Yemen","Zambia","Zimbabwe",
 "Other / Other Country"
 
 ];
 
 
 /* =========================================================
-STATES / UTs
+INDIAN STATES / UTs
 ========================================================= */
 
 const STATES = [
@@ -1837,7 +1754,7 @@ const STATES = [
 
 
 /* =========================================================
-ALL SECTORS
+SECTORS
 ========================================================= */
 
 const SECTORS = [
@@ -1890,11 +1807,17 @@ const SECTORS = [
 
 let selectedCountry = "India";
 let selectedState = "Telangana";
+
 let businesses = [];
+
 let currentWallPage = 1;
+
 let currentPaymentAmount = 0;
+
 let currentRegistrationId = null;
+
 let currentRegistrationData = null;
+
 let approvalPollingTimer = null;
 
 
@@ -1905,10 +1828,10 @@ HELPERS
 function headers(extra = {}){
 
 return {
-"apikey":SUPABASE_KEY,
-"Authorization":"Bearer " + SUPABASE_KEY,
-"Content-Type":"application/json",
-...extra
+    "apikey":SUPABASE_KEY,
+    "Authorization":"Bearer "+SUPABASE_KEY,
+    "Content-Type":"application/json",
+    ...extra
 };
 
 }
@@ -1940,11 +1863,11 @@ try{
 
 const data=JSON.parse(text);
 
-return (
-data.message ||
-data.error_description ||
-data.error ||
-data.hint ||
+return(
+data.message||
+data.error_description||
+data.error||
+data.hint||
 text
 );
 
@@ -1962,19 +1885,371 @@ function showStatus(message,type="info"){
 const box=document.getElementById("statusBox");
 
 box.className="status "+type;
+
 box.textContent=message;
 
 }
 
 
+/* =========================================================
+LOCATION HELPERS
+========================================================= */
+
+function firstValue(b,...keys){
+
+for(const key of keys){
+
+const value=b?.[key];
+
+if(
+value!==undefined &&
+value!==null &&
+String(value).trim()!=""
+){
+
+return String(value).trim();
+
+}
+
+}
+
+return "";
+
+}
+
+
+function countryValue(b){
+
+return firstValue(
+b,
+"country",
+"country_name",
+"countryName"
+);
+
+}
+
+
+function regionName(b){
+
+return firstValue(
+b,
+"state",
+"state_name",
+"stateName",
+"region",
+"region_name",
+"province",
+"province_name"
+);
+
+}
+
+
+function districtName(b){
+
+return firstValue(
+b,
+"district",
+"district_name",
+"districtName",
+"dist",
+"dist_name"
+);
+
+}
+
+
+function cityName(b){
+
+return firstValue(
+b,
+"city",
+"city_name",
+"cityName",
+"town",
+"town_name",
+"townName",
+"location_city"
+);
+
+}
+
+
+function addressName(b){
+
+return firstValue(
+b,
+"address",
+"business_address",
+"businessAddress",
+"full_address",
+"fullAddress",
+"address_line1",
+"address_line_1",
+"location",
+"location_address",
+"locationAddress"
+);
+
+}
+
+
+function mapsURL(b){
+
+const saved=firstValue(
+b,
+"google_maps_url",
+"google_maps",
+"googleMapsUrl",
+"maps_url",
+"mapsUrl",
+"location_url",
+"locationUrl"
+);
+
+if(saved){
+
+return saved;
+
+}
+
+const parts=[
+    addressName(b),
+    cityName(b),
+    districtName(b),
+    regionName(b),
+    countryValue(b)
+].filter(Boolean);
+
+if(!parts.length){
+
+return "";
+
+}
+
+return(
+"https://www.google.com/maps/search/?api=1&query="+
+encodeURIComponent(parts.join(", "))
+);
+
+}
+
+
+function uniqueSorted(values){
+
+return[
+    ...new Set(
+        values
+        .map(v=>String(v||"").trim())
+        .filter(Boolean)
+    )
+]
+.sort((a,b)=>a.localeCompare(b));
+
+}
+
+
+function fillLocationSelect(
+select,
+values,
+placeholder
+){
+
+if(!select)return;
+
+const oldValue=select.value;
+
+select.innerHTML=
+`<option value="">${escapeHtml(placeholder)}</option>`+
+values.map(value=>`
+<option value="${escapeHtml(value)}">
+${escapeHtml(value)}
+</option>
+`).join("");
+
+if(values.includes(oldValue)){
+
+select.value=oldValue;
+
+}
+
+}
+
+
+/* =========================================================
+LOCATION FILTERS
+========================================================= */
+
+function loadStateFilter(){
+
+const country=
+document.getElementById(
+"countryFilter"
+).value;
+
+let rows=businesses;
+
+if(country){
+
+rows=rows.filter(
+b=>countryValue(b)===country
+);
+
+}
+
+let values=uniqueSorted(
+rows.map(regionName)
+);
+
+if(
+!country ||
+country==="India"
+){
+
+values=uniqueSorted([
+    ...STATES,
+    ...values
+]);
+
+}
+
+fillLocationSelect(
+document.getElementById("stateFilter"),
+values,
+"All States / Regions"
+);
+
+}
+
+
+function loadDistrictFilter(){
+
+const country=
+document.getElementById(
+"countryFilter"
+).value;
+
+const state=
+document.getElementById(
+"stateFilter"
+).value;
+
+let rows=businesses;
+
+if(country){
+
+rows=rows.filter(
+b=>countryValue(b)===country
+);
+
+}
+
+if(state){
+
+rows=rows.filter(
+b=>regionName(b)===state
+);
+
+}
+
+fillLocationSelect(
+document.getElementById("districtFilter"),
+uniqueSorted(
+rows.map(districtName)
+),
+"All Districts / Counties"
+);
+
+}
+
+
+function loadCityFilter(){
+
+const country=
+document.getElementById(
+"countryFilter"
+).value;
+
+const state=
+document.getElementById(
+"stateFilter"
+).value;
+
+const district=
+document.getElementById(
+"districtFilter"
+).value;
+
+let rows=businesses;
+
+if(country){
+
+rows=rows.filter(
+b=>countryValue(b)===country
+);
+
+}
+
+if(state){
+
+rows=rows.filter(
+b=>regionName(b)===state
+);
+
+}
+
+if(district){
+
+rows=rows.filter(
+b=>districtName(b)===district
+);
+
+}
+
+fillLocationSelect(
+document.getElementById("cityFilter"),
+uniqueSorted(
+rows.map(cityName)
+),
+"All Cities / Locations"
+);
+
+
+}
+
+
+function refreshLocationFilters(){
+
+loadStateFilter();
+
+loadDistrictFilter();
+
+loadCityFilter();
+
+}
+
+
+/* =========================================================
+ZONE
+========================================================= */
+
 function getZone(block){
 
-const row=Math.ceil(block/GRID_COLUMNS);
+const row=Math.ceil(
+block/GRID_COLUMNS
+);
 
-const col=((block-1)%GRID_COLUMNS)+1;
+const col=
+((block-1)%GRID_COLUMNS)+1;
 
-const lastRow=Math.ceil(TOTAL_BLOCKS/GRID_COLUMNS);
-const lastCol=GRID_COLUMNS;
+const lastRow=
+Math.ceil(
+TOTAL_BLOCKS/GRID_COLUMNS
+);
+
+const lastCol=
+GRID_COLUMNS;
 
 if(
 (row===1 || row===lastRow) &&
@@ -2025,10 +2300,15 @@ PRICE
 
 function updatePrice(){
 
-const input=document.getElementById("blockNumber");
-const price=document.getElementById("price");
+const input=
+document.getElementById("blockNumber");
 
-const raw=String(input.value||"").trim();
+const price=
+document.getElementById("price");
+
+const raw=
+String(input.value||"").trim();
+
 const block=Number(raw);
 
 if(
@@ -2039,7 +2319,9 @@ block>TOTAL_BLOCKS
 ){
 
 price.value="";
+
 currentPaymentAmount=0;
+
 return;
 
 }
@@ -2047,8 +2329,12 @@ return;
 const amount=getPrice(block);
 
 price.value="₹"+amount;
+
 price.dataset.price=amount;
-price.dataset.zone=getZone(block);
+
+price.dataset.zone=
+getZone(block);
+
 currentPaymentAmount=amount;
 
 }
@@ -2060,10 +2346,21 @@ COUNTRY
 
 function populateCountries(){
 
-const filter=document.getElementById("countryFilter");
-const form=document.getElementById("country");
+const filter=
+document.getElementById(
+"countryFilter"
+);
 
-const list=[...COUNTRIES].sort((a,b)=>a.localeCompare(b));
+const form=
+document.getElementById(
+"country"
+);
+
+const list=
+[...COUNTRIES]
+.sort(
+(a,b)=>a.localeCompare(b)
+);
 
 filter.innerHTML=
 `<option value="">All Countries</option>`+
@@ -2082,50 +2379,72 @@ ${escapeHtml(country)}
 `).join("");
 
 filter.value=selectedCountry;
+
 form.value=selectedCountry;
 
 }
 
 
 /* =========================================================
-STATES
+STATES / REGIONS
 ========================================================= */
 
 function populateStates(){
 
-const filter=document.getElementById("stateFilter");
-const form=document.getElementById("state");
+const filter=
+document.getElementById(
+"stateFilter"
+);
+
+const form=
+document.getElementById(
+"state"
+);
+
+const list=
+document.getElementById(
+"stateOptions"
+);
 
 filter.innerHTML=
-`<option value="">All States / UTs</option>`+
+`<option value="">All States / Regions</option>`+
 STATES.map(state=>`
 <option value="${escapeHtml(state)}">
 ${escapeHtml(state)}
 </option>
 `).join("");
 
-form.innerHTML=
-`<option value="">Select State / Region</option>`+
+if(list){
+
+list.innerHTML=
 STATES.map(state=>`
-<option value="${escapeHtml(state)}">
-${escapeHtml(state)}
-</option>
+<option value="${escapeHtml(state)}"></option>
 `).join("");
 
-filter.value=selectedState;
-form.value=selectedState;
+}
+
+form.value=selectedState||"";
+
+filter.value=selectedState||"";
 
 }
 
 
 /* =========================================================
-COUNTRY + STATE FORM LOGIC
+STATE REQUIREMENT
 ========================================================= */
 
 function updateStateRequirement(){
 
-const country=document.getElementById("country").value;
-const state=document.getElementById("state");
+const country=
+document.getElementById(
+"country"
+).value;
+
+const state=
+document.getElementById(
+"state"
+);
 
 if(country==="India"){
 
@@ -2133,11 +2452,7 @@ state.required=true;
 
 }else{
 
-state.required=false;
-
-if(!state.value){
-state.value="";
-}
+state.required=true;
 
 }
 
@@ -2150,10 +2465,18 @@ HERO
 
 function updateHero(){
 
-const title=document.getElementById("heroTitle");
+const title=
+document.getElementById(
+"heroTitle"
+);
 
-const countryText=selectedCountry || "All Countries";
-const stateText=selectedState || "All States";
+const countryText=
+selectedCountry||
+"All Countries";
+
+const stateText=
+selectedState||
+"All States";
 
 title.innerHTML=`
 MILLION<br>PIXEL
@@ -2166,7 +2489,9 @@ color:#2563eb;
 ">
 
 ${escapeHtml(countryText)}
-${selectedState ? " · "+escapeHtml(stateText) : ""}
+${selectedState
+? " · "+escapeHtml(stateText)
+: ""}
 
 · 1,00,000 Pixels
 
@@ -2182,10 +2507,21 @@ SECTORS
 
 function buildSectorMenus(){
 
-const regMenu=document.getElementById("sectorMenu");
-const filterMenu=document.getElementById("sectorFilterMenu");
+const regMenu=
+document.getElementById(
+"sectorMenu"
+);
 
-const list=[...SECTORS].sort((a,b)=>a.localeCompare(b));
+const filterMenu=
+document.getElementById(
+"sectorFilterMenu"
+);
+
+const list=
+[...SECTORS]
+.sort(
+(a,b)=>a.localeCompare(b)
+);
 
 regMenu.innerHTML=
 list.map(sector=>`
@@ -2220,24 +2556,38 @@ ${escapeHtml(sector)}
 
 function chooseRegistrationSector(value){
 
-document.getElementById("sector").value=value;
+document.getElementById(
+"sector"
+).value=value;
 
-document.getElementById("sectorTriggerText").textContent=
-value || "Select Business Sector";
+document.getElementById(
+"sectorTriggerText"
+).textContent=
+value||
+"Select Business Sector";
 
-document.getElementById("sectorDropdown").classList.remove("open");
+document.getElementById(
+"sectorDropdown"
+).classList.remove("open");
 
 }
 
 
 function chooseSectorFilter(value){
 
-document.getElementById("sectorFilter").value=value;
+document.getElementById(
+"sectorFilter"
+).value=value;
 
-document.getElementById("sectorFilterTriggerText").textContent=
-value || "All Sectors";
+document.getElementById(
+"sectorFilterTriggerText"
+).textContent=
+value||
+"All Sectors";
 
-document.getElementById("sectorFilterDropdown").classList.remove("open");
+document.getElementById(
+"sectorFilterDropdown"
+).classList.remove("open");
 
 currentWallPage=1;
 
@@ -2248,98 +2598,140 @@ renderWall();
 
 function initSectorDropdowns(){
 
-const reg=document.getElementById("sectorDropdown");
-const regTrigger=document.getElementById("sectorTrigger");
+const reg=
+document.getElementById(
+"sectorDropdown"
+);
 
-const filter=document.getElementById("sectorFilterDropdown");
-const filterTrigger=document.getElementById("sectorFilterTrigger");
+const regTrigger=
+document.getElementById(
+"sectorTrigger"
+);
 
-regTrigger.addEventListener("click",e=>{
+const filter=
+document.getElementById(
+"sectorFilterDropdown"
+);
+
+const filterTrigger=
+document.getElementById(
+"sectorFilterTrigger"
+);
+
+regTrigger.addEventListener(
+"click",
+e=>{
 
 e.preventDefault();
 e.stopPropagation();
 
 filter.classList.remove("open");
+
 reg.classList.toggle("open");
 
-});
+}
+);
 
-reg.addEventListener("click",e=>{
+reg.addEventListener(
+"click",
+e=>{
 
-const option=e.target.closest(".sector-option");
+const option=
+e.target.closest(
+".sector-option"
+);
 
 if(option){
 
-chooseRegistrationSector(option.dataset.value || "");
+chooseRegistrationSector(
+option.dataset.value||""
+);
 
 }
 
-});
+}
+);
 
-filterTrigger.addEventListener("click",e=>{
+filterTrigger.addEventListener(
+"click",
+e=>{
 
 e.preventDefault();
 e.stopPropagation();
 
 reg.classList.remove("open");
+
 filter.classList.toggle("open");
 
-});
+}
+);
 
-filter.addEventListener("click",e=>{
+filter.addEventListener(
+"click",
+e=>{
 
-const option=e.target.closest(".sector-option");
+const option=
+e.target.closest(
+".sector-option"
+);
 
 if(option){
 
-chooseSectorFilter(option.dataset.value || "");
+chooseSectorFilter(
+option.dataset.value||""
+);
 
 }
 
-});
+}
+);
 
-document.addEventListener("click",e=>{
+document.addEventListener(
+"click",
+e=>{
 
 if(!reg.contains(e.target)){
+
 reg.classList.remove("open");
+
 }
 
 if(!filter.contains(e.target)){
+
 filter.classList.remove("open");
+
 }
 
-});
+}
+);
 
 }
 
 
 /* =========================================================
-LOAD BUSINESSES
+LOAD ALL APPROVED BUSINESSES
 ========================================================= */
 
-async function loadBusinesses(){
+async function fetchAllApprovedBusinesses(){
 
-try{
+const pageSize=1000;
 
-let url=
+let all=[];
+
+let offset=0;
+
+while(true){
+
+const url=
 API_URL+
-"?approval_status=eq.approved";
+"?select=*"+
+"&approval_status=eq.approved"+
+"&order=block_number.asc"+
+"&limit="+pageSize+
+"&offset="+offset;
 
-if(selectedCountry){
-
-url+="&country=eq."+encodeURIComponent(selectedCountry);
-
-}
-
-if(selectedState){
-
-url+="&state=eq."+encodeURIComponent(selectedState);
-
-}
-
-url+="&order=block_number.asc";
-
-const response=await fetch(
+const response=
+await fetch(
 url,
 {
 method:"GET",
@@ -2349,30 +2741,72 @@ headers:headers()
 
 if(!response.ok){
 
-console.error(
+throw new Error(
 await readApiError(
 response,
-"Unable to load businesses"
+"Unable to load businesses."
 )
+);
+
+}
+
+const rows=
+await response.json();
+
+all.push(...rows);
+
+if(rows.length<pageSize){
+
+break;
+
+}
+
+offset+=pageSize;
+
+}
+
+return all;
+
+}
+
+
+async function loadBusinesses(){
+
+try{
+
+businesses=
+await fetchAllApprovedBusinesses();
+
+refreshLocationFilters();
+
+currentWallPage=1;
+
+renderWall();
+
+updateStats();
+
+}catch(error){
+
+console.error(
+"Load businesses error:",
+error
 );
 
 businesses=[];
 
-}else{
-
-businesses=await response.json();
-
-}
-
-}catch(error){
-
-console.error("Load error:",error);
-businesses=[];
-
-}
+refreshLocationFilters();
 
 renderWall();
+
 updateStats();
+
+showStatus(
+error.message||
+"Unable to load businesses.",
+"error"
+);
+
+}
 
 }
 
@@ -2385,13 +2819,22 @@ function updateStats(){
 
 const count=businesses.length;
 
-document.getElementById("soldPixels").textContent=
+document.getElementById(
+"soldPixels"
+).textContent=
 count.toLocaleString("en-IN");
 
-document.getElementById("availablePixels").textContent=
-Math.max(0,TOTAL_PIXELS-count).toLocaleString("en-IN");
+document.getElementById(
+"availablePixels"
+).textContent=
+Math.max(
+0,
+TOTAL_PIXELS-count
+).toLocaleString("en-IN");
 
-document.getElementById("businessBlocks").textContent=
+document.getElementById(
+"businessBlocks"
+).textContent=
 count.toLocaleString("en-IN");
 
 }
@@ -2404,42 +2847,114 @@ FILTER
 function getFilteredBusinesses(){
 
 const search=(
-document.getElementById("searchInput").value||""
-).trim().toLowerCase();
+document.getElementById(
+"searchInput"
+).value||""
+)
+.trim()
+.toLowerCase();
 
-const country=document.getElementById("countryFilter").value;
-const state=document.getElementById("stateFilter").value;
-const sector=document.getElementById("sectorFilter").value;
-const zone=document.getElementById("zoneFilter").value;
+const country=
+document.getElementById(
+"countryFilter"
+).value;
+
+const state=
+document.getElementById(
+"stateFilter"
+).value;
+
+const district=
+document.getElementById(
+"districtFilter"
+).value;
+
+const city=
+document.getElementById(
+"cityFilter"
+).value;
+
+const sector=
+document.getElementById(
+"sectorFilter"
+).value;
+
+const zone=
+document.getElementById(
+"zoneFilter"
+).value;
 
 return businesses.filter(b=>{
 
-const block=Number(b.block_number);
+const block=
+Number(b.block_number);
 
-const matchesSearch=
-!search ||
+const haystack=[
 
-String(b.company_name||"").toLowerCase().includes(search) ||
+b.company_name,
 
-String(b.country||"").toLowerCase().includes(search) ||
+countryValue(b),
 
-String(b.state||"").toLowerCase().includes(search) ||
+regionName(b),
 
-String(b.sector||"").toLowerCase().includes(search) ||
+districtName(b),
 
-String(block).includes(search);
+cityName(b),
 
-const matchesCountry=!country || b.country===country;
-const matchesState=!state || b.state===state;
-const matchesSector=!sector || b.sector===sector;
-const matchesZone=!zone || getZone(block)===zone;
+addressName(b),
+
+b.sector,
+
+b.description,
+
+b.contact_person,
+
+b.mobile,
+
+b.website,
+
+String(block)
+
+]
+.filter(Boolean)
+.join(" ")
+.toLowerCase();
 
 return(
-matchesSearch &&
-matchesCountry &&
-matchesState &&
-matchesSector &&
-matchesZone
+
+(!search ||
+haystack.includes(search))
+
+&&
+
+(!country ||
+countryValue(b)===country)
+
+&&
+
+(!state ||
+regionName(b)===state)
+
+&&
+
+(!district ||
+districtName(b)===district)
+
+&&
+
+(!city ||
+cityName(b)===city)
+
+&&
+
+(!sector ||
+b.sector===sector)
+
+&&
+
+(!zone ||
+getZone(block)===zone)
+
 );
 
 });
@@ -2453,15 +2968,19 @@ WALL
 
 function renderWall(){
 
-const wall=document.getElementById("wall");
+const wall=
+document.getElementById("wall");
 
-const filtered=getFilteredBusinesses();
+const filtered=
+getFilteredBusinesses();
 
-const businessMap=new Map();
+const businessMap=
+new Map();
 
 filtered.forEach(b=>{
 
-const n=Number(b.block_number);
+const n=
+Number(b.block_number);
 
 if(
 Number.isInteger(n) &&
@@ -2475,37 +2994,60 @@ businessMap.set(n,b);
 
 });
 
-const totalPages=Math.ceil(TOTAL_BLOCKS/PAGE_SIZE);
-
-currentWallPage=Math.max(
-1,
-Math.min(currentWallPage,totalPages)
+const totalPages=
+Math.ceil(
+TOTAL_BLOCKS/PAGE_SIZE
 );
 
-const startNo=(currentWallPage-1)*PAGE_SIZE+1;
+currentWallPage=
+Math.max(
+1,
+Math.min(
+currentWallPage,
+totalPages
+)
+);
 
-const endNo=Math.min(
+const startNo=
+(currentWallPage-1)*
+PAGE_SIZE+1;
+
+const endNo=
+Math.min(
 TOTAL_BLOCKS,
 startNo+PAGE_SIZE-1
 );
 
 wall.innerHTML="";
 
-for(let i=startNo;i<=endNo;i++){
+for(
+let i=startNo;
+i<=endNo;
+i++
+){
 
 wall.appendChild(
-createPixel(i,businessMap.get(i))
+createPixel(
+i,
+businessMap.get(i)
+)
 );
 
 }
 
-const old=document.getElementById("wallPager");
+const old=
+document.getElementById(
+"wallPager"
+);
 
 if(old){
+
 old.remove();
+
 }
 
-const pager=document.createElement("div");
+const pager=
+document.createElement("div");
 
 pager.id="wallPager";
 
@@ -2529,7 +3071,10 @@ positions
 
 <strong>
 
-${escapeHtml(selectedCountry)}
+${escapeHtml(
+selectedCountry||
+"All Countries"
+)}
 
 ${selectedState
 ? " · "+escapeHtml(selectedState)
@@ -2572,16 +3117,20 @@ Last
 </button>
 
 </div>
+
 `;
 
-wall.parentElement.appendChild(pager);
+wall.parentElement.appendChild(
+pager
+);
 
 }
 
 
 function buildPageButtons(totalPages){
 
-const set=new Set([
+const set=
+new Set([
 1,
 totalPages,
 currentWallPage
@@ -2593,18 +3142,29 @@ p<=currentWallPage+2;
 p++
 ){
 
-if(p>=1 && p<=totalPages){
+if(
+p>=1 &&
+p<=totalPages
+){
+
 set.add(p);
-}
 
 }
 
-return[...set]
-.sort((a,b)=>a-b)
-.map((p,i,arr)=>{
+}
+
+return[
+...set
+]
+.sort(
+(a,b)=>a-b
+)
+.map(
+(p,i,arr)=>{
 
 const gap=
-i>0 && p-arr[i-1]>1
+i>0 &&
+p-arr[i-1]>1
 ?
 `<span style="padding:7px 2px">…</span>`
 :"";
@@ -2613,7 +3173,9 @@ return gap+
 `
 <button
 class="wall-page-btn ${
-p===currentWallPage ? "active":""
+p===currentWallPage
+? "active"
+: ""
 }"
 onclick="goWallPage(${p})"
 >
@@ -2621,7 +3183,8 @@ ${p}
 </button>
 `;
 
-})
+}
+)
 .join("");
 
 }
@@ -2629,10 +3192,13 @@ ${p}
 
 function goWallPage(page){
 
-currentWallPage=Math.max(
+currentWallPage=
+Math.max(
 1,
 Math.min(
-Math.ceil(TOTAL_BLOCKS/PAGE_SIZE),
+Math.ceil(
+TOTAL_BLOCKS/PAGE_SIZE
+),
 Number(page)||1
 )
 );
@@ -2646,13 +3212,21 @@ renderWall();
 PIXEL
 ========================================================= */
 
-function createPixel(blockNumber,business){
+function createPixel(
+blockNumber,
+business
+){
 
-const pixel=document.createElement("div");
+const pixel=
+document.createElement("div");
 
-pixel.className=business ? "pixel sold" : "pixel";
+pixel.className=
+business
+? "pixel sold"
+: "pixel";
 
-pixel.dataset.block=blockNumber;
+pixel.dataset.block=
+blockNumber;
 
 if(!business){
 
@@ -2671,13 +3245,16 @@ ${blockNumber}
 
 pixel.onclick=()=>{
 
-document.getElementById("blockNumber").value=
+document.getElementById(
+"blockNumber"
+).value=
 blockNumber;
 
 updatePrice();
 
-document.getElementById("registerSection")
-.scrollIntoView({
+document.getElementById(
+"registerSection"
+).scrollIntoView({
 behavior:"smooth"
 });
 
@@ -2685,24 +3262,32 @@ behavior:"smooth"
 
 }else{
 
-pixel.title="Click to view business details";
+pixel.title=
+"Click to view business details";
 
 if(business.logo_url){
 
 pixel.innerHTML=`
+
 <img
-src="${escapeHtml(business.logo_url)}"
-alt="${escapeHtml(business.company_name)}"
+src="${escapeHtml(
+business.logo_url
+)}"
+alt="${escapeHtml(
+business.company_name
+)}"
 >
 
 <div class="pixel-no">
 ${blockNumber}
 </div>
+
 `;
 
 }else{
 
 pixel.innerHTML=`
+
 <div style="
 width:100%;
 height:100%;
@@ -2714,17 +3299,24 @@ padding:3px;
 font-size:9px;
 font-weight:700;
 ">
-${escapeHtml(business.company_name)}
+
+${escapeHtml(
+business.company_name
+)}
+
 </div>
 
 <div class="pixel-no">
 ${blockNumber}
 </div>
+
 `;
 
 }
 
-pixel.onclick=()=>openDetails(business);
+pixel.onclick=()=>openDetails(
+business
+);
 
 }
 
@@ -2739,20 +3331,30 @@ DETAILS
 
 function openDetails(business){
 
-const content=document.getElementById("detailsContent");
+const content=
+document.getElementById(
+"detailsContent"
+);
 
-const logo=business.logo_url
+const logo=
+business.logo_url
 ?
 `
 <img
 class="details-logo"
-src="${escapeHtml(business.logo_url)}"
-alt="${escapeHtml(business.company_name)}"
+src="${escapeHtml(
+business.logo_url
+)}"
+alt="${escapeHtml(
+business.company_name
+)}"
 >
 `
 :"";
 
-const video=business.ad_video_url
+
+const video=
+business.ad_video_url
 ?
 `
 <video
@@ -2767,76 +3369,104 @@ border-radius:12px;
 background:#000;
 margin:15px 0;
 "
-src="${escapeHtml(business.ad_video_url)}"
+src="${escapeHtml(
+business.ad_video_url
+)}"
 ></video>
 `
 :"";
 
 
-/* OPTIONAL SOCIAL LINKS */
-
-const instagram=business.instagram
+const instagram=
+business.instagram
 ?
 `
 <a
 class="social-link social-instagram"
-href="${escapeHtml(business.instagram)}"
+href="${escapeHtml(
+business.instagram
+)}"
 target="_blank"
 rel="noopener noreferrer"
 >
 Open Instagram ↗
 </a>
 `
-:
-"Not provided";
+:"Not provided";
 
 
-const facebook=business.facebook
+const facebook=
+business.facebook
 ?
 `
 <a
 class="social-link social-facebook"
-href="${escapeHtml(business.facebook)}"
+href="${escapeHtml(
+business.facebook
+)}"
 target="_blank"
 rel="noopener noreferrer"
 >
 Open Facebook ↗
 </a>
 `
-:
-"Not provided";
+:"Not provided";
 
 
-const twitter=business.twitter
+const twitter=
+business.twitter
 ?
 `
 <a
 class="social-link social-twitter"
-href="${escapeHtml(business.twitter)}"
+href="${escapeHtml(
+business.twitter
+)}"
 target="_blank"
 rel="noopener noreferrer"
 >
 Open X / Twitter ↗
 </a>
 `
-:
-"Not provided";
+:"Not provided";
 
 
-const whatsapp=business.whatsapp
+const whatsapp=
+business.whatsapp
 ?
 `
 <a
 class="social-link social-whatsapp"
-href="${escapeHtml(business.whatsapp)}"
+href="${escapeHtml(
+business.whatsapp
+)}"
 target="_blank"
 rel="noopener noreferrer"
 >
 Chat on WhatsApp ↗
 </a>
 `
+:"Not provided";
+
+
+const location=
+mapsURL(business);
+
+const locationButton=
+location
+?
+`
+<a
+href="${escapeHtml(location)}"
+target="_blank"
+rel="noopener noreferrer"
+class="btn btn-blue location-button"
+>
+📍 Open Location ↗
+</a>
+`
 :
-"Not provided";
+"Location not available";
 
 
 content.innerHTML=
@@ -2850,7 +3480,9 @@ margin-bottom:18px;
 ${logo}
 
 <h2>
-${escapeHtml(business.company_name)}
+${escapeHtml(
+business.company_name
+)}
 </h2>
 
 <p style="
@@ -2869,18 +3501,51 @@ ${video}
 <div class="detail-row">
 <strong>Country</strong>
 ${escapeHtml(
-business.country ||
-"Other / Other Country"
+countryValue(business)||
+"Not provided"
 )}
 </div>
 
 
 <div class="detail-row">
-<strong>State / Region</strong>
+<strong>State / Province / Region</strong>
 ${escapeHtml(
-business.state ||
-"Other / International"
+regionName(business)||
+"Not provided"
 )}
+</div>
+
+
+<div class="detail-row">
+<strong>District / County</strong>
+${escapeHtml(
+districtName(business)||
+"Not provided"
+)}
+</div>
+
+
+<div class="detail-row">
+<strong>City / Location</strong>
+${escapeHtml(
+cityName(business)||
+"Not provided"
+)}
+</div>
+
+
+<div class="detail-row">
+<strong>Business Address</strong>
+${escapeHtml(
+addressName(business)||
+"Not provided"
+)}
+</div>
+
+
+<div class="detail-row">
+<strong>Google Maps</strong>
+${locationButton}
 </div>
 
 
@@ -2901,7 +3566,7 @@ business.block_number
 <div class="detail-row">
 <strong>Business Sector</strong>
 ${escapeHtml(
-business.sector ||
+business.sector||
 "Other / Other Sector"
 )}
 </div>
@@ -2918,7 +3583,7 @@ business.contact_person
 <div class="detail-row">
 <strong>Mobile</strong>
 ${escapeHtml(
-business.mobile ||
+business.mobile||
 "Not provided"
 )}
 </div>
@@ -2932,7 +3597,9 @@ business.website
 ?
 `
 <a
-href="${escapeHtml(business.website)}"
+href="${escapeHtml(
+business.website
+)}"
 target="_blank"
 rel="noopener noreferrer"
 style="
@@ -2978,43 +3645,58 @@ ${whatsapp}
 <div class="detail-row">
 <strong>Description</strong>
 ${escapeHtml(
-business.description ||
+business.description||
 "No description provided."
 )}
 </div>
 
 `;
 
-document.getElementById("detailsModal")
-.classList.add("show");
+document.getElementById(
+"detailsModal"
+).classList.add("show");
 
 }
 
 
 function closeModal(id){
 
-document.getElementById(id)
-.classList.remove("show");
+document.getElementById(
+id
+).classList.remove("show");
 
 }
 
 
-window.addEventListener("click",e=>{
+window.addEventListener(
+"click",
+e=>{
 
-if(e.target.classList.contains("modal")){
+if(
+e.target.classList.contains(
+"modal"
+)
+){
 
-e.target.classList.remove("show");
+e.target.classList.remove(
+"show"
+);
 
 }
 
-});
+}
+);
 
 
 /* =========================================================
 STORAGE
 ========================================================= */
 
-async function uploadFile(file,bucket,label){
+async function uploadFile(
+file,
+bucket,
+label
+){
 
 if(!file){
 
@@ -3025,10 +3707,16 @@ throw new Error(
 }
 
 const extension=
-file.name.split(".").pop().toLowerCase();
+file.name
+.split(".")
+.pop()
+.toLowerCase();
 
 const safeExtension=
-extension.replace(/[^a-z0-9]/gi,"");
+extension.replace(
+/[^a-z0-9]/gi,
+""
+);
 
 const fileName=
 Date.now()+
@@ -3053,11 +3741,17 @@ showUploadProgress(
 10
 );
 
-return new Promise((resolve,reject)=>{
+return new Promise(
+(resolve,reject)=>{
 
-const xhr=new XMLHttpRequest();
+const xhr=
+new XMLHttpRequest();
 
-xhr.open("POST",uploadUrl,true);
+xhr.open(
+"POST",
+uploadUrl,
+true
+);
 
 xhr.setRequestHeader(
 "apikey",
@@ -3084,11 +3778,13 @@ xhr.setRequestHeader(
 "3600"
 );
 
-xhr.upload.onprogress=function(event){
+xhr.upload.onprogress=
+function(event){
 
 if(event.lengthComputable){
 
-const percent=Math.round(
+const percent=
+Math.round(
 (event.loaded/event.total)*100
 );
 
@@ -3114,14 +3810,19 @@ new Error(
 xhr.ontimeout=function(){
 
 reject(
-new Error(`${label} upload timed out.`)
+new Error(
+`${label} upload timed out.`
+)
 );
 
 };
 
 xhr.onload=function(){
 
-if(xhr.status>=200 && xhr.status<300){
+if(
+xhr.status>=200 &&
+xhr.status<300
+){
 
 const publicUrl=
 SUPABASE_URL+
@@ -3145,7 +3846,10 @@ xhr.responseText||
 
 try{
 
-const data=JSON.parse(xhr.responseText);
+const data=
+JSON.parse(
+xhr.responseText
+);
 
 message=
 data.message||
@@ -3174,18 +3878,35 @@ xhr.send(file);
 }
 
 
-function showUploadProgress(text,percent){
+function showUploadProgress(
+text,
+percent
+){
 
-const box=document.getElementById("uploadProgress");
-const bar=document.getElementById("progressBar");
-const label=document.getElementById("progressText");
+const box=
+document.getElementById(
+"uploadProgress"
+);
+
+const bar=
+document.getElementById(
+"progressBar"
+);
+
+const label=
+document.getElementById(
+"progressText"
+);
 
 box.style.display="block";
 
 bar.style.width=
 Math.max(
 0,
-Math.min(100,percent)
+Math.min(
+100,
+percent
+)
 )+"%";
 
 label.textContent=text;
@@ -3195,8 +3916,9 @@ label.textContent=text;
 
 function hideUploadProgress(){
 
-document.getElementById("uploadProgress")
-.style.display="none";
+document.getElementById(
+"uploadProgress"
+).style.display="none";
 
 }
 
@@ -3214,7 +3936,9 @@ blockNumber
 let url=
 API_URL+
 "?block_number=eq."+
-encodeURIComponent(blockNumber)+
+encodeURIComponent(
+blockNumber
+)+
 "&approval_status=neq.rejected"+
 "&select=id,approval_status,payment_status,country,state";
 
@@ -3222,7 +3946,9 @@ if(country){
 
 url+=
 "&country=eq."+
-encodeURIComponent(country);
+encodeURIComponent(
+country
+);
 
 }
 
@@ -3230,7 +3956,9 @@ if(state){
 
 url+=
 "&state=eq."+
-encodeURIComponent(state);
+encodeURIComponent(
+state
+);
 
 }
 
@@ -3266,13 +3994,17 @@ PAYMENT SCREEN
 
 function showPaymentScreen(){
 
-document.getElementById("mainApp").style.display="none";
+document.getElementById(
+"mainApp"
+).style.display="none";
 
-document.getElementById("paymentScreen")
-.classList.add("show");
+document.getElementById(
+"paymentScreen"
+).classList.add("show");
 
-document.getElementById("invoiceScreen")
-.classList.remove("show");
+document.getElementById(
+"invoiceScreen"
+).classList.remove("show");
 
 window.scrollTo(0,0);
 
@@ -3293,7 +4025,9 @@ try{
 const url=
 API_URL+
 "?id=eq."+
-encodeURIComponent(currentRegistrationId)+
+encodeURIComponent(
+currentRegistrationId
+)+
 "&select=id,payment_status,approval_status";
 
 const response=
@@ -3308,7 +4042,8 @@ headers:headers()
 if(!response.ok)
 return;
 
-const rows=await response.json();
+const rows=
+await response.json();
 
 if(!rows.length)
 return;
@@ -3347,9 +4082,28 @@ paymentStatus,
 approvalStatus
 ){
 
-const status=document.getElementById("invoiceStatus");
+const status=
+document.getElementById(
+"invoiceStatus"
+);
 
-const note=document.querySelector(".invoice-note");
+const note=
+document.querySelector(
+".invoice-note"
+);
+
+const paymentText=
+document.getElementById(
+"invoicePaymentText"
+);
+
+if(paymentText){
+
+paymentText.textContent=
+paymentStatus||
+"pending";
+
+}
 
 if(!status)
 return;
@@ -3357,12 +4111,18 @@ return;
 
 /* REJECTED */
 
-if(approvalStatus==="rejected"){
+if(
+approvalStatus==="rejected"
+){
 
-status.textContent="REGISTRATION REJECTED";
+status.textContent=
+"REGISTRATION REJECTED";
 
-status.style.background="#fef2f2";
-status.style.color="#b91c1c";
+status.style.background=
+"#fef2f2";
+
+status.style.color=
+"#b91c1c";
 
 if(note){
 
@@ -3372,8 +4132,11 @@ Your registration has been rejected by admin.
 Please contact MILLION PIXEL support for more information.
 `;
 
-note.style.background="#fef2f2";
-note.style.color="#b91c1c";
+note.style.background=
+"#fef2f2";
+
+note.style.color=
+"#b91c1c";
 
 }
 
@@ -3394,8 +4157,11 @@ approvalStatus==="approved"
 status.textContent=
 "PAYMENT VERIFIED · APPROVED";
 
-status.style.background="#ecfdf5";
-status.style.color="#047857";
+status.style.background=
+"#ecfdf5";
+
+status.style.color=
+"#047857";
 
 if(note){
 
@@ -3406,8 +4172,11 @@ registration has been approved. Your business is now eligible
 to appear on the MILLION PIXEL public business wall.
 `;
 
-note.style.background="#ecfdf5";
-note.style.color="#047857";
+note.style.background=
+"#ecfdf5";
+
+note.style.color=
+"#047857";
 
 }
 
@@ -3428,8 +4197,11 @@ approvalStatus==="pending"
 status.textContent=
 "PAYMENT VERIFIED · APPROVAL PENDING";
 
-status.style.background="#eff6ff";
-status.style.color="#1d4ed8";
+status.style.background=
+"#eff6ff";
+
+status.style.color=
+"#1d4ed8";
 
 if(note){
 
@@ -3440,8 +4212,11 @@ Admin approval is still pending.
 Your business will appear on the public wall after approval.
 `;
 
-note.style.background="#eff6ff";
-note.style.color="#1d4ed8";
+note.style.background=
+"#eff6ff";
+
+note.style.color=
+"#1d4ed8";
 
 }
 
@@ -3455,8 +4230,11 @@ return;
 status.textContent=
 "PAYMENT SUBMITTED · PENDING VERIFICATION";
 
-status.style.background="#fff7ed";
-status.style.color="#c2410c";
+status.style.background=
+"#fff7ed";
+
+status.style.color=
+"#c2410c";
 
 if(note){
 
@@ -3469,8 +4247,11 @@ MILLION PIXEL wall only after successful payment
 verification and admin approval.
 `;
 
-note.style.background="#eff6ff";
-note.style.color="#1d4ed8";
+note.style.background=
+"#eff6ff";
+
+note.style.color=
+"#1d4ed8";
 
 }
 
@@ -3496,7 +4277,9 @@ function stopApprovalPolling(){
 
 if(approvalPollingTimer){
 
-clearInterval(approvalPollingTimer);
+clearInterval(
+approvalPollingTimer
+);
 
 approvalPollingTimer=null;
 
@@ -3511,13 +4294,17 @@ INVOICE SCREEN
 
 function showInvoiceScreen(){
 
-document.getElementById("mainApp").style.display="none";
+document.getElementById(
+"mainApp"
+).style.display="none";
 
-document.getElementById("paymentScreen")
-.classList.remove("show");
+document.getElementById(
+"paymentScreen"
+).classList.remove("show");
 
-document.getElementById("invoiceScreen")
-.classList.add("show");
+document.getElementById(
+"invoiceScreen"
+).classList.add("show");
 
 buildInvoice();
 
@@ -3532,71 +4319,122 @@ window.scrollTo(0,0);
 REGISTRATION
 ========================================================= */
 
-document.getElementById("businessForm")
-.addEventListener(
+document.getElementById(
+"businessForm"
+).addEventListener(
 "submit",
 async function(e){
 
 e.preventDefault();
 
 const submitBtn=
-document.getElementById("submitBtn");
+document.getElementById(
+"submitBtn"
+);
 
 submitBtn.disabled=true;
-submitBtn.textContent="Checking...";
+
+submitBtn.textContent=
+"Checking...";
 
 hideUploadProgress();
 
 const country=
-document.getElementById("country").value;
+document.getElementById(
+"country"
+).value;
 
 const state=
-document.getElementById("state").value;
+document.getElementById(
+"state"
+).value.trim();
+
+const district=
+document.getElementById(
+"district"
+).value.trim();
+
+const city=
+document.getElementById(
+"city"
+).value.trim();
+
+const address=
+document.getElementById(
+"address"
+).value.trim();
+
+const googleMapsUrl=
+document.getElementById(
+"googleMapsUrl"
+).value.trim();
 
 const companyName=
-document.getElementById("companyName").value.trim();
+document.getElementById(
+"companyName"
+).value.trim();
 
 const contactPerson=
-document.getElementById("contactPerson").value.trim();
+document.getElementById(
+"contactPerson"
+).value.trim();
 
 const mobile=
-document.getElementById("mobile").value.trim();
+document.getElementById(
+"mobile"
+).value.trim();
 
 const website=
-document.getElementById("website").value.trim();
-
-
-/* OPTIONAL SOCIAL FIELDS */
+document.getElementById(
+"website"
+).value.trim();
 
 const instagram=
-document.getElementById("instagram").value.trim();
+document.getElementById(
+"instagram"
+).value.trim();
 
 const facebook=
-document.getElementById("facebook").value.trim();
+document.getElementById(
+"facebook"
+).value.trim();
 
 const twitter=
-document.getElementById("twitter").value.trim();
+document.getElementById(
+"twitter"
+).value.trim();
 
 const whatsapp=
-document.getElementById("whatsapp").value.trim();
-
+document.getElementById(
+"whatsapp"
+).value.trim();
 
 const sector=
-document.getElementById("sector").value;
+document.getElementById(
+"sector"
+).value;
 
 const blockNumber=
 Number(
-document.getElementById("blockNumber").value
+document.getElementById(
+"blockNumber"
+).value
 );
 
 const description=
-document.getElementById("description").value.trim();
+document.getElementById(
+"description"
+).value.trim();
 
 const logoFile=
-document.getElementById("logo").files[0];
+document.getElementById(
+"logo"
+).files[0];
 
 const videoFile=
-document.getElementById("adVideo").files[0];
+document.getElementById(
+"adVideo"
+).files[0];
 
 try{
 
@@ -3611,7 +4449,18 @@ throw new Error(
 }
 
 
-/* STATE */
+/* STATE / REGION */
+
+if(!state){
+
+throw new Error(
+"Please enter State / Province / Region."
+);
+
+}
+
+
+/* INDIA STATE */
 
 if(
 country==="India" &&
@@ -3647,14 +4496,22 @@ throw new Error(
 }
 
 
-/* MOBILE */
+/* MOBILE - WORLDWIDE */
+
+const mobileClean=
+mobile.replace(
+(/[^\d+]/g),
+""
+);
 
 if(
-!/^[6-9]\d{9}$/.test(mobile)
+!/^\+?\d{7,15}$/.test(
+mobileClean
+)
 ){
 
 throw new Error(
-"Please enter a valid 10-digit Indian mobile number."
+"Please enter a valid mobile number."
 );
 
 }
@@ -3716,7 +4573,10 @@ const MAX_LOGO_SIZE=
 const MAX_VIDEO_SIZE=
 50*1024*1024;
 
-if(logoFile.size>MAX_LOGO_SIZE){
+if(
+logoFile.size>
+MAX_LOGO_SIZE
+){
 
 throw new Error(
 "Business logo is too large. Please use an image up to 5 MB."
@@ -3724,7 +4584,10 @@ throw new Error(
 
 }
 
-if(videoFile.size>MAX_VIDEO_SIZE){
+if(
+videoFile.size>
+MAX_VIDEO_SIZE
+){
 
 throw new Error(
 "Advertisement video is too large. Please use a video up to 50 MB."
@@ -3735,7 +4598,8 @@ throw new Error(
 
 /* CHECK BLOCK */
 
-submitBtn.textContent="Checking Block...";
+submitBtn.textContent=
+"Checking Block...";
 
 const existing=
 await checkBlockAvailability(
@@ -3752,12 +4616,14 @@ throw new Error(
 
 }
 
-const price=getPrice(blockNumber);
+const price=
+getPrice(blockNumber);
 
 
 /* LOGO */
 
-submitBtn.textContent="Uploading Logo...";
+submitBtn.textContent=
+"Uploading Logo...";
 
 const logoUrl=
 await uploadFile(
@@ -3792,15 +4658,25 @@ country:country,
 
 state:state,
 
-company_name:companyName,
+district:district,
 
-contact_person:contactPerson,
+city:city,
 
-mobile:mobile,
+address:address,
+
+google_maps_url:
+googleMapsUrl,
+
+company_name:
+companyName,
+
+contact_person:
+contactPerson,
+
+mobile:
+mobileClean,
 
 website:website,
-
-/* SOCIAL LINKS */
 
 instagram:instagram,
 
@@ -3841,10 +4717,12 @@ API_URL,
 method:"POST",
 
 headers:headers({
-"Prefer":"return=representation"
+"Prefer":
+"return=representation"
 }),
 
-body:JSON.stringify(payload)
+body:
+JSON.stringify(payload)
 
 }
 );
@@ -3888,7 +4766,8 @@ throw new Error(
 }
 
 
-currentPaymentAmount=price;
+currentPaymentAmount=
+price;
 
 document.getElementById(
 "paymentAmount"
@@ -3965,6 +4844,7 @@ behavior:"smooth"
 }finally{
 
 submitBtn.disabled=false;
+
 submitBtn.textContent=
 "Submit Registration";
 
@@ -4032,27 +4912,35 @@ return;
 }
 
 const amount=
-Number(currentPaymentAmount)
-.toFixed(2);
+Number(
+currentPaymentAmount
+).toFixed(2);
 
 const transactionNote=
 currentRegistrationId
 ?
-"Pixel Booking "+currentRegistrationId
+"Pixel Booking "+
+currentRegistrationId
 :
 "Pixel Business Booking";
 
 const url=
 "upi://pay?"+
 "pa="+
-encodeURIComponent(UPI_ID)+
+encodeURIComponent(
+UPI_ID
+)+
 "&pn="+
-encodeURIComponent("MILLION PIXEL")+
+encodeURIComponent(
+"MILLION PIXEL"
+)+
 "&am="+
 amount+
 "&cu=INR"+
 "&tn="+
-encodeURIComponent(transactionNote);
+encodeURIComponent(
+transactionNote
+);
 
 window.location.href=url;
 
@@ -4076,17 +4964,23 @@ return;
 }
 
 const button=
-document.getElementById("paidButton");
+document.getElementById(
+"paidButton"
+);
 
 button.disabled=true;
-button.textContent="Submitting...";
+
+button.textContent=
+"Submitting...";
 
 try{
 
 const url=
 API_URL+
 "?id=eq."+
-encodeURIComponent(currentRegistrationId);
+encodeURIComponent(
+currentRegistrationId
+);
 
 const response=
 await fetch(
@@ -4096,11 +4990,14 @@ url,
 method:"PATCH",
 
 headers:headers({
-"Prefer":"return=representation"
+"Prefer":
+"return=representation"
 }),
 
-body:JSON.stringify({
-payment_status:"submitted"
+body:
+JSON.stringify({
+payment_status:
+"submitted"
 })
 
 }
@@ -4144,7 +5041,9 @@ error?.message||
 }finally{
 
 button.disabled=false;
-button.textContent="I Have Paid";
+
+button.textContent=
+"I Have Paid";
 
 }
 
@@ -4157,7 +5056,8 @@ INVOICE
 
 function buildInvoice(){
 
-const data=currentRegistrationData;
+const data=
+currentRegistrationData;
 
 if(!data){
 
@@ -4175,20 +5075,27 @@ return;
 
 }
 
-const logo=data.logo_url
+const logo=
+data.logo_url
 ?
 `
 <img
 class="invoice-logo"
-src="${escapeHtml(data.logo_url)}"
+src="${escapeHtml(
+data.logo_url
+)}"
 alt="Business Logo"
 >
 `
 :"";
 
-const createdAt=data.created_at
+
+const createdAt=
+data.created_at
 ?
-new Date(data.created_at).toLocaleString(
+new Date(
+data.created_at
+).toLocaleString(
 "en-IN",
 {
 dateStyle:"medium",
@@ -4196,7 +5103,9 @@ timeStyle:"short"
 }
 )
 :
-new Date().toLocaleString("en-IN");
+new Date().toLocaleString(
+"en-IN"
+);
 
 const amount=
 Number(
@@ -4206,9 +5115,15 @@ currentPaymentAmount||
 );
 
 const block=
-Number(data.block_number);
+Number(
+data.block_number
+);
 
-const zone=getZone(block);
+const zone=
+getZone(block);
+
+const invoiceMap=
+mapsURL(data);
 
 document.getElementById(
 "invoiceBody"
@@ -4218,7 +5133,9 @@ document.getElementById(
 ${logo}
 
 <div class="invoice-company">
-${escapeHtml(data.company_name)}
+${escapeHtml(
+data.company_name
+)}
 </div>
 
 <div class="invoice-subtitle">
@@ -4229,34 +5146,50 @@ Business Pixel Registration
 
 <div class="invoice-row">
 <strong>Registration ID</strong>
-<span>${escapeHtml(data.id)}</span>
+<span>
+${escapeHtml(data.id)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Date & Time</strong>
-<span>${escapeHtml(createdAt)}</span>
+<span>
+${escapeHtml(createdAt)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Company / Brand</strong>
-<span>${escapeHtml(data.company_name)}</span>
+<span>
+${escapeHtml(
+data.company_name
+)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Contact Person</strong>
-<span>${escapeHtml(data.contact_person)}</span>
+<span>
+${escapeHtml(
+data.contact_person
+)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Mobile</strong>
-<span>${escapeHtml(data.mobile)}</span>
+<span>
+${escapeHtml(
+data.mobile
+)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Country</strong>
 <span>
 ${escapeHtml(
-data.country ||
+data.country||
 "Other / Other Country"
 )}
 </span>
@@ -4266,9 +5199,52 @@ data.country ||
 <strong>State / Region</strong>
 <span>
 ${escapeHtml(
-data.state ||
-"Other / International"
+data.state||
+"Not provided"
 )}
+</span>
+</div>
+
+<div class="invoice-row">
+<strong>District / County</strong>
+<span>
+${escapeHtml(
+data.district||
+"Not provided"
+)}
+</span>
+</div>
+
+<div class="invoice-row">
+<strong>City / Location</strong>
+<span>
+${escapeHtml(
+data.city||
+"Not provided"
+)}
+</span>
+</div>
+
+<div class="invoice-row">
+<strong>Business Address</strong>
+<span>
+${escapeHtml(
+data.address||
+"Not provided"
+)}
+</span>
+</div>
+
+<div class="invoice-row">
+<strong>Google Maps</strong>
+<span>
+${
+invoiceMap
+?
+"Location Available"
+:
+"Not provided"
+}
 </span>
 </div>
 
@@ -4276,7 +5252,7 @@ data.state ||
 <strong>Business Sector</strong>
 <span>
 ${escapeHtml(
-data.sector ||
+data.sector||
 "Other / Other Sector"
 )}
 </span>
@@ -4294,17 +5270,27 @@ data.website||
 
 <div class="invoice-row">
 <strong>Pixel Position</strong>
-<span>#${escapeHtml(data.block_number)}</span>
+<span>
+#${escapeHtml(
+data.block_number
+)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Pixel Zone</strong>
-<span>${escapeHtml(zone.toUpperCase())}</span>
+<span>
+${escapeHtml(
+zone.toUpperCase()
+)}
+</span>
 </div>
 
 <div class="invoice-row">
 <strong>Pixel Count</strong>
-<span>1 Pixel</span>
+<span>
+1 Pixel
+</span>
 </div>
 
 <div class="invoice-row">
@@ -4321,7 +5307,9 @@ Payment Submitted
 <span>Total Amount</span>
 
 <strong>
-₹${amount.toLocaleString("en-IN")}
+₹${amount.toLocaleString(
+"en-IN"
+)}
 </strong>
 
 </div>
@@ -4344,8 +5332,10 @@ verification and admin approval.
 `;
 
 updateInvoiceStatus(
-data.payment_status||"submitted",
-data.approval_status||"pending"
+data.payment_status||
+"submitted",
+data.approval_status||
+"pending"
 );
 
 }
@@ -4388,7 +5378,8 @@ return;
 
 }
 
-const d=currentRegistrationData;
+const d=
+currentRegistrationData;
 
 const amount=
 Number(
@@ -4397,12 +5388,20 @@ currentPaymentAmount||
 0
 );
 
-const block=Number(d.block_number);
-const zone=getZone(block);
+const block=
+Number(
+d.block_number
+);
 
-const createdAt=d.created_at
+const zone=
+getZone(block);
+
+const createdAt=
+d.created_at
 ?
-new Date(d.created_at).toLocaleString(
+new Date(
+d.created_at
+).toLocaleString(
 "en-IN",
 {
 dateStyle:"medium",
@@ -4410,13 +5409,21 @@ timeStyle:"short"
 }
 )
 :
-new Date().toLocaleString("en-IN");
+new Date().toLocaleString(
+"en-IN"
+);
 
-const logo=d.logo_url
+const location=
+mapsURL(d);
+
+const logo=
+d.logo_url
 ?
 `
 <img
-src="${escapeHtml(d.logo_url)}"
+src="${escapeHtml(
+d.logo_url
+)}"
 style="
 width:100px;
 height:100px;
@@ -4535,6 +5542,17 @@ font-weight:bold;
 word-break:break-word;
 }
 
+.location{
+display:inline-block;
+margin-top:5px;
+padding:8px 12px;
+background:#2563eb;
+color:#fff;
+border-radius:7px;
+text-decoration:none;
+font-weight:bold;
+}
+
 .total{
 margin-top:20px;
 background:#f5f6f8;
@@ -4608,7 +5626,9 @@ PAYMENT SUBMITTED · PENDING VERIFICATION
 ${logo}
 
 <div class="company">
-${escapeHtml(d.company_name)}
+${escapeHtml(
+d.company_name
+)}
 </div>
 
 <div class="sub">
@@ -4619,27 +5639,43 @@ Business Pixel Registration
 
 <div class="row">
 <strong>Registration ID</strong>
-<span>${escapeHtml(d.id)}</span>
+<span>
+${escapeHtml(d.id)}
+</span>
 </div>
 
 <div class="row">
 <strong>Date & Time</strong>
-<span>${escapeHtml(createdAt)}</span>
+<span>
+${escapeHtml(createdAt)}
+</span>
 </div>
 
 <div class="row">
 <strong>Company / Brand</strong>
-<span>${escapeHtml(d.company_name)}</span>
+<span>
+${escapeHtml(
+d.company_name
+)}
+</span>
 </div>
 
 <div class="row">
 <strong>Contact Person</strong>
-<span>${escapeHtml(d.contact_person)}</span>
+<span>
+${escapeHtml(
+d.contact_person
+)}
+</span>
 </div>
 
 <div class="row">
 <strong>Mobile</strong>
-<span>${escapeHtml(d.mobile)}</span>
+<span>
+${escapeHtml(
+d.mobile
+)}
+</span>
 </div>
 
 <div class="row">
@@ -4657,8 +5693,61 @@ d.country||
 <span>
 ${escapeHtml(
 d.state||
-"Other / International"
+"Not provided"
 )}
+</span>
+</div>
+
+<div class="row">
+<strong>District / County</strong>
+<span>
+${escapeHtml(
+d.district||
+"Not provided"
+)}
+</span>
+</div>
+
+<div class="row">
+<strong>City / Location</strong>
+<span>
+${escapeHtml(
+d.city||
+"Not provided"
+)}
+</span>
+</div>
+
+<div class="row">
+<strong>Business Address</strong>
+<span>
+${escapeHtml(
+d.address||
+"Not provided"
+)}
+</span>
+</div>
+
+<div class="row">
+<strong>Google Maps</strong>
+<span>
+
+${
+location
+?
+`
+<a
+class="location"
+href="${escapeHtml(location)}"
+target="_blank"
+>
+Open Location ↗
+</a>
+`
+:
+"Not provided"
+}
+
 </span>
 </div>
 
@@ -4684,17 +5773,27 @@ d.website||
 
 <div class="row">
 <strong>Pixel Position</strong>
-<span>#${escapeHtml(d.block_number)}</span>
+<span>
+#${escapeHtml(
+d.block_number
+)}
+</span>
 </div>
 
 <div class="row">
 <strong>Pixel Zone</strong>
-<span>${escapeHtml(zone.toUpperCase())}</span>
+<span>
+${escapeHtml(
+zone.toUpperCase()
+)}
+</span>
 </div>
 
 <div class="row">
 <strong>Pixel Count</strong>
-<span>1 Pixel</span>
+<span>
+1 Pixel
+</span>
 </div>
 
 <div class="row">
@@ -4714,7 +5813,9 @@ d.payment_status||
 <span>Total Amount</span>
 
 <strong>
-₹${amount.toLocaleString("en-IN")}
+₹${amount.toLocaleString(
+"en-IN"
+)}
 </strong>
 
 </div>
@@ -4748,21 +5849,27 @@ MILLION PIXEL · Digital Business Wall
 `;
 
 
-const blob=new Blob(
+const blob=
+new Blob(
 [html],
 {type:"text/html"}
 );
 
-const url=URL.createObjectURL(blob);
+const url=
+URL.createObjectURL(blob);
 
-const a=document.createElement("a");
+const a=
+document.createElement("a");
 
 a.href=url;
 
 a.download=
 "Million-Pixel-Invoice-"+
 String(d.id)
-.replace(/[^a-zA-Z0-9_-]/g,"_")+
+.replace(
+/[^a-zA-Z0-9_-]/g,
+"_"
+)+
 ".html";
 
 document.body.appendChild(a);
@@ -4784,17 +5891,22 @@ function backToHome(){
 
 stopApprovalPolling();
 
-document.getElementById("invoiceScreen")
-.classList.remove("show");
+document.getElementById(
+"invoiceScreen"
+).classList.remove("show");
 
-document.getElementById("paymentScreen")
-.classList.remove("show");
+document.getElementById(
+"paymentScreen"
+).classList.remove("show");
 
-document.getElementById("mainApp")
-.style.display="block";
+document.getElementById(
+"mainApp"
+).style.display="block";
 
 currentRegistrationId=null;
+
 currentPaymentAmount=0;
+
 currentRegistrationData=null;
 
 window.scrollTo({
@@ -4811,153 +5923,13 @@ loadBusinesses();
 COUNTRY FILTER
 ========================================================= */
 
-document.getElementById("countryFilter")
-.addEventListener(
-"change",
-function(){
-
-const value=this.value;
-
-if(!value)
-return;
-
-selectedCountry=value;
-
-if(selectedCountry!=="India"){
-
-selectedState="";
-
-document.getElementById(
-"stateFilter"
-).value="";
-
-document.getElementById(
-"state"
-).value="";
-
-}else{
-
-if(!selectedState){
-
-selectedState="Telangana";
-
-}
-
-document.getElementById(
-"stateFilter"
-).value=
-selectedState;
-
-document.getElementById(
-"state"
-).value=
-selectedState;
-
-}
-
-document.getElementById(
-"country"
-).value=
-selectedCountry;
-
-document.getElementById(
-"searchInput"
-).value="";
-
-document.getElementById(
-"sectorFilter"
-).value="";
-
-document.getElementById(
-"sectorFilterTriggerText"
-).textContent=
-"All Sectors";
-
-document.getElementById(
-"zoneFilter"
-).value="";
-
-currentWallPage=1;
-
-updateHero();
-
-loadBusinesses();
-
-}
-);
-
-
-/* =========================================================
-STATE FILTER
-========================================================= */
-
-document.getElementById("stateFilter")
-.addEventListener(
-"change",
-function(){
-
-const value=this.value;
-
-selectedState=value;
-
-if(value){
-
-selectedCountry="India";
-
 document.getElementById(
 "countryFilter"
-).value="India";
-
-document.getElementById(
-"country"
-).value="India";
-
-}
-
-document.getElementById(
-"state"
-).value=
-selectedState;
-
-document.getElementById(
-"searchInput"
-).value="";
-
-document.getElementById(
-"sectorFilter"
-).value="";
-
-document.getElementById(
-"sectorFilterTriggerText"
-).textContent=
-"All Sectors";
-
-document.getElementById(
-"zoneFilter"
-).value="";
-
-currentWallPage=1;
-
-updateHero();
-
-loadBusinesses();
-
-}
-);
-
-
-/* =========================================================
-FORM COUNTRY
-========================================================= */
-
-document.getElementById("country")
-.addEventListener(
+).addEventListener(
 "change",
 function(){
 
 const value=this.value;
-
-if(COUNTRIES.includes(value)){
 
 selectedCountry=value;
 
@@ -4969,6 +5941,219 @@ selectedState="Telangana";
 
 }
 
+}else{
+
+selectedState="";
+
+}
+
+document.getElementById(
+"stateFilter"
+).value=
+selectedState;
+
+document.getElementById(
+"districtFilter"
+).value="";
+
+document.getElementById(
+"cityFilter"
+).value="";
+
+document.getElementById(
+"country"
+).value=
+selectedCountry;
+
+document.getElementById(
+"state"
+).value=
+selectedState;
+
+document.getElementById(
+"searchInput"
+).value="";
+
+document.getElementById(
+"sectorFilter"
+).value="";
+
+document.getElementById(
+"sectorFilterTriggerText"
+).textContent=
+"All Sectors";
+
+document.getElementById(
+"zoneFilter"
+).value="";
+
+currentWallPage=1;
+
+updateHero();
+
+refreshLocationFilters();
+
+renderWall();
+
+}
+);
+
+
+/* =========================================================
+STATE FILTER
+========================================================= */
+
+document.getElementById(
+"stateFilter"
+).addEventListener(
+"change",
+function(){
+
+const value=this.value;
+
+selectedState=value;
+
+document.getElementById(
+"districtFilter"
+).value="";
+
+document.getElementById(
+"cityFilter"
+).value="";
+
+if(value){
+
+/*
+Only force India when the selected
+region is one of the predefined
+Indian states.
+*/
+
+if(STATES.includes(value)){
+
+selectedCountry="India";
+
+document.getElementById(
+"countryFilter"
+).value=
+"India";
+
+document.getElementById(
+"country"
+).value=
+"India";
+
+}
+
+}
+
+document.getElementById(
+"state"
+).value=
+selectedState;
+
+document.getElementById(
+"searchInput"
+).value="";
+
+document.getElementById(
+"sectorFilter"
+).value="";
+
+document.getElementById(
+"sectorFilterTriggerText"
+).textContent=
+"All Sectors";
+
+document.getElementById(
+"zoneFilter"
+).value="";
+
+currentWallPage=1;
+
+refreshLocationFilters();
+
+updateHero();
+
+renderWall();
+
+}
+);
+
+
+/* =========================================================
+DISTRICT FILTER
+========================================================= */
+
+document.getElementById(
+"districtFilter"
+).addEventListener(
+"change",
+function(){
+
+document.getElementById(
+"cityFilter"
+).value="";
+
+loadCityFilter();
+
+currentWallPage=1;
+
+renderWall();
+
+}
+);
+
+
+/* =========================================================
+CITY FILTER
+========================================================= */
+
+document.getElementById(
+"cityFilter"
+).addEventListener(
+"change",
+function(){
+
+currentWallPage=1;
+
+renderWall();
+
+}
+);
+
+
+/* =========================================================
+FORM COUNTRY
+========================================================= */
+
+document.getElementById(
+"country"
+).addEventListener(
+"change",
+function(){
+
+const value=this.value;
+
+if(!COUNTRIES.includes(value)){
+
+return;
+
+}
+
+selectedCountry=value;
+
+if(value==="India"){
+
+if(
+!selectedState ||
+!STATES.includes(selectedState)
+){
+
+selectedState="Telangana";
+
+}
+
 document.getElementById(
 "state"
 ).value=
@@ -4984,9 +6169,21 @@ document.getElementById(
 
 }
 
+document.getElementById(
+"countryFilter"
+).value=
+selectedCountry;
+
+document.getElementById(
+"stateFilter"
+).value=
+selectedState;
+
 updateStateRequirement();
 
-}
+updateHero();
+
+refreshLocationFilters();
 
 }
 );
@@ -4996,42 +6193,30 @@ updateStateRequirement();
 FORM STATE
 ========================================================= */
 
-document.getElementById("state")
-.addEventListener(
-"change",
+document.getElementById(
+"state"
+).addEventListener(
+"input",
 function(){
 
+selectedState=this.value.trim();
+
 if(
-this.value &&
-selectedCountry!=="India"
+selectedCountry==="India" &&
+!STATES.includes(selectedState)
 ){
 
-selectedCountry="India";
-
-document.getElementById(
-"country"
-).value="India";
-
-document.getElementById(
-"countryFilter"
-).value="India";
+/*
+Allow typing while registering,
+but validation will require a valid
+Indian state.
+*/
 
 }
 
-if(STATES.includes(this.value)){
-
-selectedState=this.value;
-
-document.getElementById(
-"stateFilter"
-).value=
-selectedState;
-
-}
+updateStateRequirement();
 
 updateHero();
-
-loadBusinesses();
 
 }
 );
@@ -5041,8 +6226,9 @@ loadBusinesses();
 SEARCH
 ========================================================= */
 
-document.getElementById("searchInput")
-.addEventListener(
+document.getElementById(
+"searchInput"
+).addEventListener(
 "input",
 function(){
 
@@ -5058,8 +6244,9 @@ renderWall();
 ZONE
 ========================================================= */
 
-document.getElementById("zoneFilter")
-.addEventListener(
+document.getElementById(
+"zoneFilter"
+).addEventListener(
 "change",
 function(){
 
@@ -5075,14 +6262,16 @@ renderWall();
 BLOCK
 ========================================================= */
 
-document.getElementById("blockNumber")
-.addEventListener(
+document.getElementById(
+"blockNumber"
+).addEventListener(
 "input",
 updatePrice
 );
 
-document.getElementById("blockNumber")
-.addEventListener(
+document.getElementById(
+"blockNumber"
+).addEventListener(
 "change",
 updatePrice
 );
@@ -5092,15 +6281,19 @@ updatePrice
 MOBILE
 ========================================================= */
 
-document.getElementById("mobile")
-.addEventListener(
+document.getElementById(
+"mobile"
+).addEventListener(
 "input",
 function(){
 
 this.value=
 this.value
-.replace(/\D/g,"")
-.slice(0,10);
+.replace(
+/[^\d+]/g,
+""
+)
+.slice(0,16);
 
 }
 );
@@ -5110,8 +6303,9 @@ this.value
 RESET
 ========================================================= */
 
-document.getElementById("businessForm")
-.addEventListener(
+document.getElementById(
+"businessForm"
+).addEventListener(
 "reset",
 function(){
 
@@ -5128,6 +6322,22 @@ document.getElementById(
 selectedState;
 
 document.getElementById(
+"district"
+).value="";
+
+document.getElementById(
+"city"
+).value="";
+
+document.getElementById(
+"address"
+).value="";
+
+document.getElementById(
+"googleMapsUrl"
+).value="";
+
+document.getElementById(
 "sector"
 ).value="";
 
@@ -5139,12 +6349,6 @@ document.getElementById(
 document.getElementById(
 "price"
 ).value="";
-
-
-/*
-Reset optional social fields
-explicitly as well.
-*/
 
 document.getElementById(
 "instagram"
@@ -5161,7 +6365,6 @@ document.getElementById(
 document.getElementById(
 "whatsapp"
 ).value="";
-
 
 updateStateRequirement();
 
@@ -5191,11 +6394,14 @@ event.reason?.message||
 "Unexpected network error. Please try again.";
 
 const box=
-document.getElementById("statusBox");
+document.getElementById(
+"statusBox"
+);
 
 if(box){
 
-box.className="status error";
+box.className=
+"status error";
 
 box.textContent=
 "Error: "+message;
@@ -5218,6 +6424,8 @@ populateCountries();
 
 populateStates();
 
+refreshLocationFilters();
+
 updateStateRequirement();
 
 updateHero();
@@ -5229,12 +6437,16 @@ initSectorDropdowns();
 document.getElementById(
 "totalPixels"
 ).textContent=
-TOTAL_PIXELS.toLocaleString("en-IN");
+TOTAL_PIXELS.toLocaleString(
+"en-IN"
+);
 
 document.getElementById(
 "availablePixels"
 ).textContent=
-TOTAL_PIXELS.toLocaleString("en-IN");
+TOTAL_PIXELS.toLocaleString(
+"en-IN"
+);
 
 updatePrice();
 
