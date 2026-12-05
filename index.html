@@ -65,6 +65,13 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
 .header-left{display:flex;align-items:center;gap:9px}
 .menu-button{width:40px;height:40px;border-radius:13px;background:#f5f5f5;font-size:21px}
 
+
+.tool-panel{border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;background:#fff}
+.tool-panel h3{margin:0 0 7px;font-size:15px}.tool-panel p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5}
+.canvas-sign{width:100%;height:180px;border:1px dashed #aaa;border-radius:14px;touch-action:none;background:#fff}
+.chip{display:inline-flex;padding:5px 9px;border-radius:20px;background:#fff5c7;font-size:11px;margin:3px}
+.doc-badge{font-size:10px;background:#fff3bc;border-radius:6px;padding:3px 6px;margin-top:5px;display:inline-block}
+
 @media(min-width:600px){.app{padding-left:25px;padding-right:25px}.modal{align-items:center}.sheet{border-radius:24px}.hero{min-height:210px}.pagecards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -114,7 +121,22 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
 <div class="toolgrid">
 <button class="tooltile" onclick="openQR()"><span class="toolico">▦</span><strong>QR Scanner</strong></button>
 </div>
-<p class="muted" style="font-size:12px;line-height:1.6">More PDF editing tools such as merge, split, compress, signature and QR generation can be added as working modules in the next build. They are not presented as active tools yet.</p>
+<div class="sectionhead"><h2>PDF Utilities</h2></div>
+<div class="toolgrid">
+<button class="tooltile" onclick="mergePDFs()"><span class="toolico">⇧</span><strong>Merge PDFs</strong></button>
+<button class="tooltile" onclick="splitPDF()"><span class="toolico">✂</span><strong>Split PDF</strong></button>
+<button class="tooltile" onclick="compressPDF()"><span class="toolico">▣</span><strong>Compress PDF</strong></button>
+<button class="tooltile" onclick="rotatePDF()"><span class="toolico">↻</span><strong>Rotate PDF</strong></button>
+<button class="tooltile" onclick="openSignature()"><span class="toolico">✍</span><strong>Signature</strong></button>
+<button class="tooltile" onclick="openQRGenerator()"><span class="toolico">▦</span><strong>QR Generator</strong></button>
+</div>
+<div class="sectionhead"><h2>Organize</h2></div>
+<div class="toolgrid">
+<button class="tooltile" onclick="showFavorites()"><span class="toolico">♡</span><strong>Favourites</strong></button>
+<button class="tooltile" onclick="manageTags()"><span class="toolico">🏷</span><strong>Manage Tags</strong></button>
+<button class="tooltile" onclick="showTrash()"><span class="toolico">🗑</span><strong>Trash / Restore</strong></button>
+</div>
+<div id="advancedToolOutput"></div>
 </section>
 <section id="settings" class="page">
 <h1 style="margin-top:8px">Settings</h1><p class="sub">Manage your MakeScan experience.</p>
@@ -144,7 +166,10 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
  <aside class="drawer" onclick="event.stopPropagation()">
   <div class="drawer-head"><div class="brand"><span class="brandmark">▤</span>MakeScan</div><button class="iconbtn" onclick="closeDrawer()">✕</button></div>
   <div class="drawer-group"><div class="drawer-label">General</div>
-   <button class="drawer-item" onclick="showPage('documents');closeDrawer()"><span class="drawer-ico">♡</span>Documents & Favourites</button>
+   <button class="drawer-item" onclick="showFavorites();closeDrawer()"><span class="drawer-ico">♡</span>Favourite</button>
+   <button class="drawer-item" onclick="manageTags();closeDrawer()"><span class="drawer-ico">▦</span>Manage Tags</button>
+   <button class="drawer-item" onclick="showTrash();closeDrawer()"><span class="drawer-ico">🗑</span>Trash</button>
+   <button class="drawer-item" onclick="showPage('documents');closeDrawer()"><span class="drawer-ico">📁</span>Documents & Folders</button>
    <button class="drawer-item" onclick="showPage('documents');closeDrawer()"><span class="drawer-ico">▦</span>Folders</button>
    <button class="drawer-item" onclick="showPage('settings');closeDrawer()"><span class="drawer-ico">⚙</span>Settings</button>
   </div>
@@ -153,6 +178,11 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
    <button class="drawer-item" onclick="document.getElementById('imageInput').click();closeDrawer()"><span class="drawer-ico">▧</span>Image to PDF</button>
    <button class="drawer-item" onclick="document.getElementById('pdfInput').click();closeDrawer()"><span class="drawer-ico">▤</span>PDF Viewer</button>
    <button class="drawer-item" onclick="openQR();closeDrawer()"><span class="drawer-ico">▦</span>QR Scanner</button>
+   <button class="drawer-item" onclick="openQRGenerator();closeDrawer()"><span class="drawer-ico">▧</span>QR Generator</button>
+   <button class="drawer-item" onclick="openSignature();closeDrawer()"><span class="drawer-ico">✍</span>Signature</button>
+   <button class="drawer-item" onclick="mergePDFs();closeDrawer()"><span class="drawer-ico">⇧</span>Merge PDFs</button>
+   <button class="drawer-item" onclick="splitPDF();closeDrawer()"><span class="drawer-ico">✂</span>Split PDF</button>
+   <button class="drawer-item" onclick="compressPDF();closeDrawer()"><span class="drawer-ico">▣</span>Compress PDF</button>
   </div>
   <div class="drawer-group"><div class="drawer-label">Other</div>
    <button class="drawer-item" onclick="showPage('tools');closeDrawer()"><span class="drawer-ico">☷</span>All Tools</button>
@@ -161,8 +191,14 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
  </aside>
 </div>
 
+
+<div class="modal" id="signatureModal"><div class="sheet"><div class="sheethead"><h2>Draw Signature</h2><button class="iconbtn" onclick="closeSignature()">✕</button></div><canvas id="signatureCanvas" class="canvas-sign"></canvas><div class="toolbar"><button class="secondary" onclick="clearSignature()">Clear</button><button class="primary" onclick="saveSignature()">Save signature</button><button class="secondary" onclick="applySignatureToPDF()">Sign a PDF</button></div><p class="muted" style="font-size:12px">Draw with your finger or mouse. Your signature is stored locally in this browser.</p></div></div>
+<div class="modal" id="qrGenModal"><div class="sheet"><div class="sheethead"><h2>QR Generator</h2><button class="iconbtn" onclick="hideModal('qrGenModal')">✕</button></div><label>Text or URL</label><input class="field" id="qrText" placeholder="Enter text or website URL"><div id="qrGenerated" style="display:flex;justify-content:center;padding:15px"></div><div class="toolbar"><button class="primary" onclick="generateQR()">Generate QR</button><button class="secondary" onclick="downloadQR()">Download QR</button></div></div></div>
+<div class="modal" id="fileToolModal"><div class="sheet"><div class="sheethead"><h2 id="fileToolTitle">PDF Tool</h2><button class="iconbtn" onclick="hideModal('fileToolModal')">✕</button></div><p id="fileToolHelp" class="muted" style="font-size:13px"></p><input type="file" id="toolPDFInput" accept="application/pdf,.pdf" class="field"><div id="fileToolExtra"></div><div class="toolbar"><button class="primary" id="runFileTool" onclick="runFileTool()">Continue</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
@@ -180,7 +216,9 @@ async function getAll(name){return reqPromise(store(name).getAll())}
 async function saveDoc(doc){return reqPromise(store('documents','readwrite').put(doc))}
 async function deleteDoc(id){return reqPromise(store('documents','readwrite').delete(id))}
 async function refreshAll(){try{const docs=await getAll('documents');renderDocs(docs);renderFolders(await getAll('folders'));$('docCount').textContent=docs.length+' items';$('settingsCount').textContent=docs.length;$('storageInfo').textContent='On this device';}catch(e){toast('Could not load local documents: '+e.message)}}
-function openDrawer(){ $('drawerBackdrop').classList.add('show') }\nfunction closeDrawer(){ $('drawerBackdrop').classList.remove('show') }\nfunction showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='documents'||id==='settings')refreshAll()}
+function openDrawer(){ $('drawerBackdrop').classList.add('show') }
+function closeDrawer(){ $('drawerBackdrop').classList.remove('show') }
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='documents'||id==='settings')refreshAll()}
 function dataURL(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
 function loadImage(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})}
 function canvasData(src,filter='original',rotation=0){return loadImage(src).then(im=>{const c=document.createElement('canvas'),ctx=c.getContext('2d');const swap=Math.abs(rotation)%180===90;c.width=swap?im.height:im.width;c.height=swap?im.width:im.height;ctx.translate(c.width/2,c.height/2);ctx.rotate(rotation*Math.PI/180);ctx.filter=filter==='gray'?'grayscale(1)':filter==='bw'?'grayscale(1) contrast(1.8) brightness(1.08)':'none';ctx.drawImage(im,-im.width/2,-im.height/2);return c.toDataURL('image/jpeg',.9)})}
@@ -188,7 +226,7 @@ $('imageInput').addEventListener('change',async e=>{const files=[...e.target.fil
 $('pdfInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const url=URL.createObjectURL(f);$('previewTitle').textContent=f.name;$('previewContent').innerHTML='<div class="muted" style="text-align:center;padding:12px">Loading PDF preview…</div>';showModal('previewModal');const pdfjs=window['pdfjs-dist/build/pdf'];pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjs.getDocument(url).promise;let out='';for(let n=1;n<=Math.min(pdf.numPages,12);n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1.1}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out+=`<div style="margin:12px 0"><div class="muted" style="font-size:12px;margin-bottom:5px">Page ${n}</div><img style="width:100%;border:1px solid #eee" src="${c.toDataURL()}"></div>`}$('previewContent').innerHTML=out+(pdf.numPages>12?'<p class="muted">Showing first 12 pages.</p>':'');$('previewActions').innerHTML='<button class="secondary" onclick="closePreview()">Close preview</button>';URL.revokeObjectURL(url)}catch(err){toast('Unable to preview this PDF. Try another file.');closePreview()}e.target.value=''});
 function showModal(id){$(id).classList.add('show')}function hideModal(id){$(id).classList.remove('show')}
 async function openCamera(){showModal('cameraModal');$('cameraMessage').style.display='block';$('cameraMessage').textContent='Starting camera…';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera is not supported in this browser.');cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});$('cameraVideo').srcObject=cameraStream;$('cameraMessage').style.display='none'}catch(e){$('cameraMessage').textContent=e.name==='NotAllowedError'?'Camera permission denied. Allow camera access in your browser settings.':e.message||'Unable to access camera. Use HTTPS and allow permission.';toast('Camera unavailable')}} 
-function closeCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('cameraVideo').srcObject=null;hideModal('cameraModal')}
+function closeCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('cameraVideo').srcObject=null;hideModal('cameraModal');if(pages.length)openEditor()}
 async function switchCamera(){facing=facing==='environment'?'user':'environment';if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}await openCamera()}
 function capturePage(){const v=$('cameraVideo');if(!v.videoWidth){toast('Camera is not ready yet');return}const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);pages.push({src:c.toDataURL('image/jpeg',.92),filter:'original',rotation:0,name:'Camera scan'});toast('Page captured');}
 function openEditor(){renderPages();showModal('editorModal')}
@@ -201,9 +239,19 @@ function resetCrop(){if(cropper)cropper.reset()}
 async function applyCrop(){if(!cropper)return;const c=cropper.getCroppedCanvas({maxWidth:3000,maxHeight:3000});pages[cropIndex].src=c.toDataURL('image/jpeg',.92);pages[cropIndex].rotation=0;cropper.destroy();cropper=null;hideModal('cropModal');renderPages()}
 function closeCrop(){if(cropper){cropper.destroy();cropper=null}hideModal('cropModal')}
 async function makePDF(){if(!pages.length){toast('Add at least one page first');return}if(!window.jspdf){toast('PDF library failed to load. Check internet connection.');return}const btn=document.querySelector('#editorModal .toolbar .primary');btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Creating…';try{const {jsPDF}=window.jspdf,size=$('pdfSize').value;let pdf;if(size==='a4')pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});else if(size==='letter')pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'letter'});else pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});for(let i=0;i<pages.length;i++){const p=pages[i],data=await canvasData(p.src,p.filter,p.rotation),im=await loadImage(data);if(size==='original'){const w=im.width*0.264583,h=im.height*0.264583;if(i>0)pdf.addPage([w,h]);else pdf.deletePage(1),pdf.addPage([w,h]);pdf.addImage(data,'JPEG',0,0,w,h)}else{if(i>0)pdf.addPage();const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),ratio=Math.min(pw/im.width,ph/im.height),w=im.width*ratio,h=im.height*ratio;pdf.addImage(data,'JPEG',(pw-w)/2,(ph-h)/2,w,h)}}const blob=pdf.output('blob'),url=URL.createObjectURL(blob);const name='MakeScan_'+new Date().toISOString().slice(0,10)+'_'+Date.now()+'.pdf';const doc={name,pdfBlob:blob,createdAt:Date.now(),folderId:currentFolder||null,pageCount:pages.length,preview:pages[0].src};await saveDoc(doc);pdf.save(name);toast('PDF created and saved on this device');pages=[];closeEditor();await refreshAll()}catch(e){console.error(e);toast('PDF creation failed: '+e.message)}finally{btn.disabled=false;btn.textContent='Create PDF'}}
-function renderDocs(docs){const recent=[...docs].sort((a,b)=>b.createdAt-a.createdAt).slice(0,4);renderDocList($('recentList'),recent);renderDocList($('allDocs'),[...docs].sort((a,b)=>b.createdAt-a.createdAt))}
+function renderDocs(docs){docs=docs.filter(d=>!d.trashed);const recent=[...docs].sort((a,b)=>b.createdAt-a.createdAt).slice(0,4);renderDocList($('recentList'),recent);renderDocList($('allDocs'),[...docs].sort((a,b)=>b.createdAt-a.createdAt))}
 function renderDocList(el,docs){el.innerHTML='';if(!docs.length){el.innerHTML='<div class="empty">No documents yet. Scan a page or import images to create your first PDF.</div>';return}docs.forEach(d=>{const row=document.createElement('div');row.className='doc';const th=document.createElement('div');th.className='thumb';if(d.preview){const im=document.createElement('img');im.src=d.preview;th.append(im)}else th.textContent='PDF';const info=document.createElement('div');info.className='docinfo';const name=document.createElement('strong');name.textContent=d.name;const meta=document.createElement('small');meta.textContent=`${d.pageCount||'PDF'} pages · ${new Date(d.createdAt).toLocaleDateString()}`;info.append(name,meta);const more=document.createElement('button');more.className='dots';more.textContent='⋯';more.onclick=()=>docMenu(d);row.append(th,info,more);el.append(row)})}
-async function docMenu(d){const choice=prompt('Document: '+d.name+'\nType: rename, download, share, delete, or cancel','download');if(!choice||choice==='cancel')return;if(choice==='rename'){const n=prompt('New document name',d.name);if(n){d.name=n;await saveDoc(d);refreshAll()}}else if(choice==='delete'){if(confirm('Delete this saved document?')){await deleteDoc(d.id);refreshAll();toast('Document deleted')}}else if(choice==='download'){downloadDoc(d)}else if(choice==='share'){shareDoc(d)}}
+async function docMenu(d){
+ const choice=prompt('Document: '+d.name+'\nType: rename, favourite, tag, download, share, trash, restore, or cancel','download');
+ if(!choice||choice==='cancel')return;
+ if(choice==='rename'){const n=prompt('New document name',d.name);if(n){d.name=n;await saveDoc(d);refreshAll()}}
+ else if(choice==='favourite'){d.favorite=!d.favorite;await saveDoc(d);refreshAll();toast(d.favorite?'Added to favourites':'Removed from favourites')}
+ else if(choice==='tag'){const t=prompt('Enter tag name',d.tag||'');if(t!==null){d.tag=t.trim();await saveDoc(d);refreshAll()}}
+ else if(choice==='trash'){d.trashed=true;d.trashedAt=Date.now();await saveDoc(d);refreshAll();toast('Moved to Trash')}
+ else if(choice==='restore'){d.trashed=false;await saveDoc(d);refreshAll();toast('Document restored')}
+ else if(choice==='delete'){if(confirm('Permanently delete this document?')){await deleteDoc(d.id);refreshAll();toast('Document permanently deleted')}}
+ else if(choice==='download'){downloadDoc(d)}else if(choice==='share'){shareDoc(d)}
+}
 function downloadDoc(d){if(!d.pdfBlob){toast('PDF data is not available');return}const u=URL.createObjectURL(d.pdfBlob),a=document.createElement('a');a.href=u;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 async function shareDoc(d){if(!d.pdfBlob){toast('PDF data is not available');return}const file=new File([d.pdfBlob],d.name,{type:'application/pdf'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:d.name})}catch(e){if(e.name!=='AbortError')toast('Sharing failed')}}else{downloadDoc(d);toast('File sharing is unavailable; downloaded instead')}}
 async function newFolder(){const name=prompt('Folder name');if(!name?.trim())return;await reqPromise(store('folders','readwrite').add({name:name.trim(),createdAt:Date.now()}));renderFolders(await getAll('folders'))}
@@ -211,6 +259,64 @@ function renderFolders(folders){const area=$('folderArea');if(!area)return;area.
 async function openQR(){showModal('qrModal');$('qrResult').textContent='Starting camera…';try{if(!window.Html5Qrcode)throw Error('QR scanner library did not load.');qrScanner=new Html5Qrcode('qr-reader');await qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:240}},txt=>{$('qrResult').textContent='Result: '+txt;toast('Code detected')},()=>{});$('qrResult').textContent='Point your camera at a QR code or barcode.'}catch(e){$('qrResult').textContent='Scanner unavailable: '+e.message+' Make sure camera permission is enabled.';toast('Could not start scanner')}}
 async function closeQR(){if(qrScanner){try{await qrScanner.stop();qrScanner.clear()}catch(e){}qrScanner=null}hideModal('qrModal')}
 function closePreview(){hideModal('previewModal');$('previewContent').innerHTML=''}
+
+let activeFileTool='';
+function openQRGenerator(){showModal('qrGenModal');$('qrGenerated').innerHTML='';$('qrText').value=''}
+function generateQR(){const text=$('qrText').value.trim();if(!text){toast('Enter text or a URL');return}if(!window.QRCode){toast('QR library did not load');return}$('qrGenerated').innerHTML='';new QRCode($('qrGenerated'),{text,width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
+function downloadQR(){const img=$('qrGenerated').querySelector('img'),canvas=$('qrGenerated').querySelector('canvas');let url=canvas?.toDataURL('image/png')||img?.src;if(!url){toast('Generate a QR code first');return}const a=document.createElement('a');a.href=url;a.download='MakeScan-QR.png';a.click()}
+function showFavorites(){getAll('documents').then(ds=>{const list=ds.filter(d=>d.favorite&&!d.trashed);showPage('documents');renderDocList($('allDocs'),list);$('docCount').textContent=list.length+' favourites';toast('Showing favourite documents')})}
+function showTrash(){getAll('documents').then(ds=>{const list=ds.filter(d=>d.trashed);showPage('documents');renderDocList($('allDocs'),list);$('docCount').textContent=list.length+' in Trash';toast('Trash: use document menu → restore or delete')})}
+function manageTags(){getAll('documents').then(ds=>{const tags=[...new Set(ds.map(d=>d.tag).filter(Boolean))];const tag=prompt('Saved tags:\n'+(tags.join(', ')||'No tags yet')+'\n\nEnter a tag to filter documents:');if(tag){const list=ds.filter(d=>d.tag===tag&&!d.trashed);showPage('documents');renderDocList($('allDocs'),list);$('docCount').textContent=list.length+' tagged "'+tag+'"'}})}
+function openSignature(){showModal('signatureModal');setupSignature()}
+let sigCtx,sigDrawing=false,sigCanvas;
+function setupSignature(){sigCanvas=$('signatureCanvas');const rect=sigCanvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;sigCanvas.width=rect.width*ratio;sigCanvas.height=180*ratio;sigCtx=sigCanvas.getContext('2d');sigCtx.scale(ratio,ratio);sigCtx.lineWidth=2.5;sigCtx.lineCap='round';sigCtx.strokeStyle='#111';const point=e=>{const r=sigCanvas.getBoundingClientRect();return {x:(e.clientX-r.left),y:(e.clientY-r.top)}};sigCanvas.onpointerdown=e=>{sigDrawing=true;const p=point(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);sigCanvas.setPointerCapture(e.pointerId)};sigCanvas.onpointermove=e=>{if(!sigDrawing)return;const p=point(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke()};sigCanvas.onpointerup=()=>sigDrawing=false;sigCanvas.onpointercancel=()=>sigDrawing=false}
+function clearSignature(){sigCtx?.clearRect(0,0,sigCanvas.width,sigCanvas.height)}
+async function applySignatureToPDF(){
+ const signature=localStorage.getItem('makescan_signature')||sigCanvas?.toDataURL('image/png');
+ if(!signature){toast('Draw and save your signature first');return}
+ const picker=document.createElement('input');picker.type='file';picker.accept='application/pdf,.pdf';
+ picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;try{
+  if(!window.PDFLib)throw Error('PDF library unavailable');
+  const {PDFDocument}=PDFLib,doc=await PDFDocument.load(await file.arrayBuffer());
+  const png=await doc.embedPng(signature),pages=doc.getPages();
+  pages.forEach(pg=>{const size=pg.getSize(),w=Math.min(size.width*.23,155),h=w*png.height/png.width;pg.drawImage(png,{x:size.width-w-28,y:24,width:w,height:h})});
+  downloadBytes(await doc.save(),'MakeScan-Signed-'+file.name,'application/pdf');toast('Signature added to PDF pages')
+ }catch(e){toast('Could not sign PDF: '+e.message)}};
+ picker.click();
+}
+function closeSignature(){hideModal('signatureModal')}
+function saveSignature(){const data=sigCanvas.toDataURL('image/png');localStorage.setItem('makescan_signature',data);closeSignature();toast('Signature saved locally')}
+function chooseFileTool(kind,title,help,extra=''){activeFileTool=kind;$('fileToolTitle').textContent=title;$('fileToolHelp').textContent=help;$('fileToolExtra').innerHTML=extra;$('toolPDFInput').value='';showModal('fileToolModal')}
+function mergePDFs(){chooseFileTool('merge','Merge PDF files','Choose two or more PDFs to combine into one file.');$('toolPDFInput').multiple=true}
+function splitPDF(){chooseFileTool('split','Split PDF','Choose a PDF and enter the page range to extract.','<label>Pages (example: 1-3 or 2,4,6)</label><input class="field" id="splitPages" placeholder="1-3">');$('toolPDFInput').multiple=false}
+function compressPDF(){chooseFileTool('compress','Compress PDF','Choose a PDF. Pages are rendered and rebuilt as an image-based PDF to reduce file size; selectable text may be lost.','<label>Image quality</label><select id="compressQuality" class="field"><option value="0.72">Balanced</option><option value="0.5">Smaller file</option><option value="0.9">Higher quality</option></select>');$('toolPDFInput').multiple=false}
+function rotatePDF(){chooseFileTool('rotate','Rotate PDF pages','Choose a PDF to rotate all pages by 90 degrees.');$('toolPDFInput').multiple=false}
+async function runFileTool(){
+ const files=[...$('toolPDFInput').files];if(!files.length){toast('Select PDF file(s) first');return}
+ if(!window.PDFLib){toast('PDF tools library did not load');return}
+ const btn=$('runFileTool');btn.disabled=true;btn.textContent='Working…';
+ try{
+  const {PDFDocument, degrees}=PDFLib;
+  if(activeFileTool==='merge'){
+   if(files.length<2)throw Error('Select at least two PDF files');const out=await PDFDocument.create();
+   for(const f of files){const src=await PDFDocument.load(await f.arrayBuffer());const copied=await out.copyPages(src,src.getPageIndices());copied.forEach(pg=>out.addPage(pg))}
+   const bytes=await out.save();downloadBytes(bytes,'MakeScan-Merged.pdf','application/pdf');toast('PDFs merged successfully')
+  }else if(activeFileTool==='split'){
+   const src=await PDFDocument.load(await files[0].arrayBuffer()),total=src.getPageCount(),raw=$('splitPages').value.trim();if(!raw)throw Error('Enter page range');let ids=[];
+   raw.split(',').forEach(part=>{const m=part.trim().match(/^(\d+)\s*-\s*(\d+)$/);if(m){for(let n=+m[1];n<=+m[2];n++)ids.push(n-1)}else if(/^\d+$/.test(part.trim()))ids.push(+part.trim()-1);else throw Error('Invalid page range')});
+   ids=[...new Set(ids)];if(ids.some(n=>n<0||n>=total))throw Error('Page number outside PDF range');const out=await PDFDocument.create(),copied=await out.copyPages(src,ids);copied.forEach(pg=>out.addPage(pg));downloadBytes(await out.save(),'MakeScan-Split.pdf','application/pdf');toast('Selected pages extracted')
+  }else if(activeFileTool==='rotate'){
+   const src=await PDFDocument.load(await files[0].arrayBuffer());src.getPages().forEach(pg=>pg.setRotation(degrees((pg.getRotation().angle+90)%360)));downloadBytes(await src.save(),'MakeScan-Rotated.pdf','application/pdf');toast('PDF pages rotated')
+  }else if(activeFileTool==='compress'){
+   const f=files[0],quality=+$('compressQuality').value;const pdfjs=window['pdfjs-dist/build/pdf'];pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const doc=await pdfjs.getDocument(await f.arrayBuffer()).promise;const {jsPDF}=window.jspdf;let out;
+   for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),vp=pg.getViewport({scale:1.35}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const img=c.toDataURL('image/jpeg',quality);if(!out)out=new jsPDF({unit:'pt',format:[vp.width,vp.height]});else out.addPage([vp.width,vp.height]);out.addImage(img,'JPEG',0,0,vp.width,vp.height)}
+   out.save('MakeScan-Compressed.pdf');toast('Compressed PDF downloaded')
+  }
+  hideModal('fileToolModal')
+ }catch(e){toast(e.message||'PDF operation failed')}finally{btn.disabled=false;btn.textContent='Continue';$('toolPDFInput').multiple=false}
+}
+function downloadBytes(bytes,name,type){const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2500)}
+
 window.addEventListener('beforeunload',()=>{if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop())});
 (async()=>{try{db=await openDB();await refreshAll()}catch(e){toast('Local storage unavailable. Please use a modern browser.')}})();
 </script>
