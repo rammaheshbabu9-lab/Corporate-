@@ -46,12 +46,31 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
 .spinner{display:inline-block;width:16px;height:16px;border:2px solid #ccc;border-top-color:#111;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .settingrow{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}
 .foldergrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.folder{padding:17px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left}.folder b{display:block;margin-top:9px}.muted{color:var(--muted)}
+
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:40;display:none}
+.drawer-backdrop.show{display:block}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:min(82vw,340px);background:#fff;overflow:auto;padding:22px 16px calc(25px + env(safe-area-inset-bottom));box-shadow:12px 0 35px rgba(0,0,0,.12);animation:drawerIn .2s ease}
+@keyframes drawerIn{from{transform:translateX(-30px);opacity:.6}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:5px 5px 20px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.drawer-group{padding:13px 4px 10px;border-bottom:1px solid var(--line)}
+.drawer-label{font-size:13px;color:#777;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:7px 10px}
+.drawer-item{width:100%;display:flex;align-items:center;gap:14px;padding:13px 10px;background:#fff;border-radius:12px;text-align:left;font-weight:650;color:#171717}
+.drawer-item:active,.drawer-item:hover{background:#f6f6f6}
+.drawer-ico{width:35px;height:35px;border-radius:11px;background:#fff3b7;display:grid;place-items:center;font-size:17px}
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 28px}
+.tooltile{background:#f7f7f7;border:1px solid #eee;border-radius:16px;padding:13px 7px;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.tooltile:active{transform:scale(.97);background:#fff8d8}
+.tooltile .toolico{width:39px;height:39px;background:#fff;border-radius:13px;display:grid;place-items:center;font-size:19px}
+.tooltile strong{font-size:11px;line-height:1.25}
+.header-left{display:flex;align-items:center;gap:9px}
+.menu-button{width:40px;height:40px;border-radius:13px;background:#f5f5f5;font-size:21px}
+
 @media(min-width:600px){.app{padding-left:25px;padding-right:25px}.modal{align-items:center}.sheet{border-radius:24px}.hero{min-height:210px}.pagecards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v5h4M8 13h8M8 17h6"/></svg></span>MakeScan</div><button class="iconbtn" onclick="showPage('settings')" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></button></header>
+<header><div class="header-left"><button class="menu-button" onclick="openDrawer()" aria-label="Open menu">☰</button><div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v5h4M8 13h8M8 17h6"/></svg></span>MakeScan</div></div><button class="iconbtn" onclick="showPage('settings')" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></button></header>
 <main>
 <section id="home" class="page active">
 <h1>Scan smarter.</h1><p class="sub">Your documents, clear and organized — all in one place.</p>
@@ -59,6 +78,15 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
 <div class="actions">
 <button class="action" onclick="document.getElementById('imageInput').click()"><span class="ic">▧</span><strong>Import from Gallery</strong><small>Select multiple images</small></button>
 <button class="action" onclick="document.getElementById('pdfInput').click()"><span class="ic">▤</span><strong>Import PDF</strong><small>Preview an existing PDF</small></button>
+</div>
+<div class="sectionhead"><h2>Quick Tools</h2><button class="link" onclick="showPage('tools')">All tools</button></div>
+<div class="toolgrid">
+<button class="tooltile" onclick="openCamera()"><span class="toolico">⌗</span><strong>Camera Scan</strong></button>
+<button class="tooltile" onclick="document.getElementById('imageInput').click()"><span class="toolico">▧</span><strong>Image to PDF</strong></button>
+<button class="tooltile" onclick="document.getElementById('pdfInput').click()"><span class="toolico">▤</span><strong>PDF Viewer</strong></button>
+<button class="tooltile" onclick="openQR()"><span class="toolico">▦</span><strong>QR / Barcode</strong></button>
+<button class="tooltile" onclick="showPage('documents')"><span class="toolico">📁</span><strong>My Folders</strong></button>
+<button class="tooltile" onclick="showPage('settings')"><span class="toolico">⚙</span><strong>App Settings</strong></button>
 </div>
 <div class="sectionhead"><h2>Recent Documents</h2><button class="link" onclick="showPage('documents')">See all</button></div>
 <div id="recentList" class="doclist"><div class="empty">No scans yet. Tap Scan Document to get started.</div></div>
@@ -69,13 +97,24 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
 <div id="allDocs" class="doclist"><div class="empty">Your saved documents will appear here.</div></div>
 </section>
 <section id="tools" class="page">
-<h1 style="margin-top:8px">Tools</h1><p class="sub">Quick tools for your everyday documents.</p>
-<div class="actions">
-<button class="action" onclick="openQR()"><span class="ic">▦</span><strong>QR & Barcode Scanner</strong><small>Scan using your camera</small></button>
-<button class="action" onclick="document.getElementById('imageInput').click()"><span class="ic">▧</span><strong>Image to PDF</strong><small>Combine multiple images</small></button>
-<button class="action" onclick="document.getElementById('pdfInput').click()"><span class="ic">▤</span><strong>PDF Viewer</strong><small>Open a PDF file</small></button>
-<button class="action" onclick="openCamera()"><span class="ic">⌗</span><strong>Camera Scanner</strong><small>Capture a new page</small></button>
-</div><div id="toolResult" class="empty" style="display:none"></div>
+<h1 style="margin-top:8px">All Tools</h1><p class="sub">Your everyday document tools, ready when you need them.</p>
+<div class="sectionhead"><h2>Scan & Import</h2></div>
+<div class="toolgrid">
+<button class="tooltile" onclick="openCamera()"><span class="toolico">⌗</span><strong>Scan Document</strong></button>
+<button class="tooltile" onclick="document.getElementById('imageInput').click()"><span class="toolico">▧</span><strong>Gallery Import</strong></button>
+<button class="tooltile" onclick="document.getElementById('pdfInput').click()"><span class="toolico">▤</span><strong>Open PDF</strong></button>
+</div>
+<div class="sectionhead"><h2>PDF & Page Tools</h2></div>
+<div class="toolgrid">
+<button class="tooltile" onclick="document.getElementById('imageInput').click()"><span class="toolico">＋</span><strong>Create PDF</strong></button>
+<button class="tooltile" onclick="openCamera()"><span class="toolico">↻</span><strong>Add Scan Pages</strong></button>
+<button class="tooltile" onclick="showPage('documents')"><span class="toolico">⬇</span><strong>Saved PDFs</strong></button>
+</div>
+<div class="sectionhead"><h2>QR & Barcode</h2></div>
+<div class="toolgrid">
+<button class="tooltile" onclick="openQR()"><span class="toolico">▦</span><strong>QR Scanner</strong></button>
+</div>
+<p class="muted" style="font-size:12px;line-height:1.6">More PDF editing tools such as merge, split, compress, signature and QR generation can be added as working modules in the next build. They are not presented as active tools yet.</p>
 </section>
 <section id="settings" class="page">
 <h1 style="margin-top:8px">Settings</h1><p class="sub">Manage your MakeScan experience.</p>
@@ -100,6 +139,28 @@ video{width:100%;max-height:60vh;object-fit:contain}.camera-placeholder{color:#f
 <div class="modal" id="cropModal"><div class="sheet"><div class="sheethead"><h2>Crop page</h2><button class="iconbtn" onclick="closeCrop()">✕</button></div><img id="cropImage" class="previewimg"><p class="muted" style="font-size:12px">Drag the crop box on the image to select the area.</p><div class="toolbar"><button class="secondary" onclick="resetCrop()">Reset</button><button class="primary" onclick="applyCrop()">Apply crop</button></div></div></div>
 <div class="modal" id="previewModal"><div class="sheet"><div class="sheethead"><h2 id="previewTitle">Preview</h2><button class="iconbtn" onclick="closePreview()">✕</button></div><div id="previewContent"></div><div class="toolbar" id="previewActions"></div></div></div>
 <div class="modal" id="qrModal"><div class="sheet"><div class="sheethead"><h2>QR & Barcode Scanner</h2><button class="iconbtn" onclick="closeQR()">✕</button></div><div id="qr-reader"></div><p id="qrResult" class="empty" style="margin-top:12px">Point your camera at a QR code or barcode.</p></div></div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()">
+ <aside class="drawer" onclick="event.stopPropagation()">
+  <div class="drawer-head"><div class="brand"><span class="brandmark">▤</span>MakeScan</div><button class="iconbtn" onclick="closeDrawer()">✕</button></div>
+  <div class="drawer-group"><div class="drawer-label">General</div>
+   <button class="drawer-item" onclick="showPage('documents');closeDrawer()"><span class="drawer-ico">♡</span>Documents & Favourites</button>
+   <button class="drawer-item" onclick="showPage('documents');closeDrawer()"><span class="drawer-ico">▦</span>Folders</button>
+   <button class="drawer-item" onclick="showPage('settings');closeDrawer()"><span class="drawer-ico">⚙</span>Settings</button>
+  </div>
+  <div class="drawer-group"><div class="drawer-label">Tools</div>
+   <button class="drawer-item" onclick="openCamera();closeDrawer()"><span class="drawer-ico">⌗</span>Scan Document</button>
+   <button class="drawer-item" onclick="document.getElementById('imageInput').click();closeDrawer()"><span class="drawer-ico">▧</span>Image to PDF</button>
+   <button class="drawer-item" onclick="document.getElementById('pdfInput').click();closeDrawer()"><span class="drawer-ico">▤</span>PDF Viewer</button>
+   <button class="drawer-item" onclick="openQR();closeDrawer()"><span class="drawer-ico">▦</span>QR Scanner</button>
+  </div>
+  <div class="drawer-group"><div class="drawer-label">Other</div>
+   <button class="drawer-item" onclick="showPage('tools');closeDrawer()"><span class="drawer-ico">☷</span>All Tools</button>
+   <button class="drawer-item" onclick="showPage('settings');closeDrawer()"><span class="drawer-ico">?</span>Help & Settings</button>
+  </div>
+ </aside>
+</div>
+
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -119,7 +180,7 @@ async function getAll(name){return reqPromise(store(name).getAll())}
 async function saveDoc(doc){return reqPromise(store('documents','readwrite').put(doc))}
 async function deleteDoc(id){return reqPromise(store('documents','readwrite').delete(id))}
 async function refreshAll(){try{const docs=await getAll('documents');renderDocs(docs);renderFolders(await getAll('folders'));$('docCount').textContent=docs.length+' items';$('settingsCount').textContent=docs.length;$('storageInfo').textContent='On this device';}catch(e){toast('Could not load local documents: '+e.message)}}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='documents'||id==='settings')refreshAll()}
+function openDrawer(){ $('drawerBackdrop').classList.add('show') }\nfunction closeDrawer(){ $('drawerBackdrop').classList.remove('show') }\nfunction showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='documents'||id==='settings')refreshAll()}
 function dataURL(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
 function loadImage(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})}
 function canvasData(src,filter='original',rotation=0){return loadImage(src).then(im=>{const c=document.createElement('canvas'),ctx=c.getContext('2d');const swap=Math.abs(rotation)%180===90;c.width=swap?im.height:im.width;c.height=swap?im.width:im.height;ctx.translate(c.width/2,c.height/2);ctx.rotate(rotation*Math.PI/180);ctx.filter=filter==='gray'?'grayscale(1)':filter==='bw'?'grayscale(1) contrast(1.8) brightness(1.08)':'none';ctx.drawImage(im,-im.width/2,-im.height/2);return c.toDataURL('image/jpeg',.9)})}
