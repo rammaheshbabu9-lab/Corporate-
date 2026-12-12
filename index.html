@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,10 +11,12 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:#f7faf7}
 header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000c;padding:13px 5%}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1200px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1200px;margin:auto}
 .logo{font-size:23px;font-weight:900;color:var(--green);letter-spacing:-1px}
 .tagline{font-size:10px;color:#777;margin-top:3px}
-.cart-button{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.header-actions{display:flex;gap:7px;align-items:center}
+.cart-button{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 13px;font-weight:bold;cursor:pointer}
+.track-button{background:#eaf8ef;color:var(--dark);border:1px solid #ccebd7;border-radius:10px;padding:11px 13px;font-weight:bold;cursor:pointer}
 .hero{max-width:1200px;margin:18px auto;padding:25px;border-radius:18px;background:linear-gradient(110deg,#087a43,#17b66b);color:white}
 .hero h1{font-size:27px;margin:0 0 8px}
 .hero p{margin:0;font-size:14px}
@@ -57,10 +58,16 @@ header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #
 .success.show{display:flex}
 .success-card{background:white;padding:28px;border-radius:18px;text-align:center;width:min(380px,100%)}
 .success-icon{font-size:48px}
+.order-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.order-item img{width:65px;height:65px;object-fit:contain;border:1px solid var(--border);border-radius:9px}
+.status{display:inline-block;background:#eaf8ef;color:#087a43;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}
 footer{text-align:center;padding:25px;color:#777;font-size:12px}
 @media(max-width:900px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){
-header{padding:12px}
+header{padding:12px 9px}
+.logo{font-size:20px}
+.tagline{font-size:9px}
+.cart-button,.track-button{padding:10px 9px;font-size:12px}
 .hero{margin:12px;padding:20px}
 .hero h1{font-size:22px}
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -77,7 +84,10 @@ header{padding:12px}
 <div class="logo">MINUTEDOOR</div>
 <div class="tagline">EVERY MINUTE. EVERY DOOR.</div>
 </div>
+<div class="header-actions">
+<button class="track-button" onclick="openTracking()">📦 Track Order</button>
 <button class="cart-button" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+</div>
 </div>
 </header>
 
@@ -102,6 +112,7 @@ header{padding:12px}
 
 <footer>MINUTEDOOR · EVERY MINUTE. EVERY DOOR.</footer>
 
+<!-- CART -->
 <div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
 <div class="panel">
 <div class="panel-head">Your Cart <button class="close" onclick="closePanel('cartOverlay')">✕</button></div>
@@ -111,6 +122,7 @@ header{padding:12px}
 </div>
 </div>
 
+<!-- CHECKOUT -->
 <div class="overlay" id="checkoutOverlay" onclick="outsideClose(event,'checkoutOverlay')">
 <div class="panel">
 <div class="panel-head">Delivery Details <button class="close" onclick="closePanel('checkoutOverlay')">✕</button></div>
@@ -146,6 +158,25 @@ header{padding:12px}
 </div>
 </div>
 
+<!-- CUSTOMER TRACKING -->
+<div class="overlay" id="trackingOverlay" onclick="outsideClose(event,'trackingOverlay')">
+<div class="panel">
+<div class="panel-head">My Orders / Track Order <button class="close" onclick="closePanel('trackingOverlay')">✕</button></div>
+<p style="font-size:13px;color:#778078">Enter your Order ID and registered mobile number to view your order.</p>
+<div class="form-group">
+<label>Order ID *</label>
+<input id="trackId" type="number" min="1" placeholder="Enter Order ID">
+</div>
+<div class="form-group">
+<label>Registered Mobile Number *</label>
+<input id="trackMobile" type="tel" maxlength="10" placeholder="10-digit mobile number">
+</div>
+<button class="primary" id="trackButton" onclick="trackOrder()">Track Order</button>
+<div id="trackingResult"></div>
+</div>
+</div>
+
+<!-- ORDER SUCCESS -->
 <div class="success" id="successBox">
 <div class="success-card">
 <div class="success-icon">✅</div>
@@ -153,7 +184,8 @@ header{padding:12px}
 <p>Your MINUTEDOOR order has been received.</p>
 <h3 id="orderNumber"></h3>
 <p>Payment: Cash on Delivery</p>
-<button class="primary" onclick="finishOrder()">Continue Shopping</button>
+<button class="primary" onclick="trackPlacedOrder()">Track This Order</button>
+<button class="track-button" style="width:100%;margin-top:10px" onclick="finishOrder()">Continue Shopping</button>
 </div>
 </div>
 
@@ -166,6 +198,8 @@ let products=[];
 let cart={};
 let selectedCategory="All";
 let submitting=false;
+let lastOrderId=null;
+let lastMobile="";
 
 const categories=[
 "All","Groceries","Food","Medicines","Fruits","Dairy",
@@ -299,6 +333,11 @@ updateCart();
 document.getElementById("cartOverlay").classList.add("show");
 }
 
+function openTracking(){
+document.getElementById("trackingResult").innerHTML="";
+document.getElementById("trackingOverlay").classList.add("show");
+}
+
 function closePanel(id){
 document.getElementById(id).classList.remove("show");
 }
@@ -317,7 +356,7 @@ updateCart();
 document.getElementById("checkoutOverlay").classList.add("show");
 }
 
-/* MINUTEDOOR ONLY - ORDER SUBMISSION */
+/* PLACE ORDER */
 document.getElementById("checkoutForm").addEventListener("submit",async function(e){
 e.preventDefault();
 
@@ -343,6 +382,7 @@ product_id:item.product.id,
 name:item.product.name,
 category:item.product.category,
 unit:item.product.unit,
+image_url:item.product.image_url||null,
 price:Number(item.product.price),
 quantity:item.qty,
 subtotal:Number((Number(item.product.price)*item.qty).toFixed(2))
@@ -354,13 +394,10 @@ const order={
 customer_name:name,
 mobile_number:mobile,
 delivery_address:address,
-village_area:village||null,
-district:district||null,
+village_area:village,
+district:district,
 items:items,
-total_amount:total,
-payment_method:"Cash on Delivery",
-payment_status:"Pending",
-order_status:"Pending"
+total_amount:total
 };
 
 const button=document.getElementById("placeOrder");
@@ -369,20 +406,23 @@ button.disabled=true;
 button.textContent="Placing Order...";
 
 try{
-const {data,error}=await db
-.from("minutedoor_orders")
-.insert(order)
-.select("id")
-.single();
+const {data:orderId,error}=await db.rpc(
+"place_minutedoor_order",
+{p_order:order}
+);
 
 if(error)throw error;
+if(!orderId)throw new Error("Order ID was not returned.");
+
+lastOrderId=orderId;
+lastMobile=mobile;
 
 cart={};
 updateCart();
 renderProducts();
 closePanel("checkoutOverlay");
 
-document.getElementById("orderNumber").textContent="Order ID: "+data.id;
+document.getElementById("orderNumber").textContent="Order ID: "+orderId;
 document.getElementById("successBox").classList.add("show");
 document.getElementById("checkoutForm").reset();
 
@@ -395,6 +435,84 @@ button.disabled=false;
 button.textContent="Confirm Order";
 }
 });
+
+/* TRACK ORDER */
+async function trackOrder(){
+const id=document.getElementById("trackId").value.trim();
+const mobile=document.getElementById("trackMobile").value.trim();
+const result=document.getElementById("trackingResult");
+const button=document.getElementById("trackButton");
+
+if(!id || Number(id)<1 || !/^[6-9][0-9]{9}$/.test(mobile)){
+alert("Enter valid Order ID and mobile number.");
+return;
+}
+
+button.disabled=true;
+button.textContent="Checking...";
+result.innerHTML='<div class="empty">Loading order details...</div>';
+
+try{
+const {data,error}=await db.rpc("track_minutedoor_order",{
+p_order_id:Number(id),
+p_mobile:mobile
+});
+
+if(error)throw error;
+
+if(!data){
+result.innerHTML='<div class="empty">Order not found. Please check Order ID and mobile number.</div>';
+return;
+}
+
+const items=Array.isArray(data.items)?data.items:[];
+
+result.innerHTML=`
+<div style="margin-top:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<h3>Order #${escapeHTML(data.id)}</h3>
+<span class="status">${escapeHTML(data.order_status)}</span>
+</div>
+<p style="font-size:12px;color:#778078">
+Placed: ${escapeHTML(new Date(data.created_at).toLocaleString("en-IN"))}
+</p>
+<h3>View Items (${items.length})</h3>
+${items.map(item=>`
+<div class="order-item">
+<img src="${escapeHTML(item.image_url||"https://placehold.co/100x100?text=Product")}"
+onerror="this.onerror=null;this.src='https://placehold.co/100x100?text=Product'">
+<div style="flex:1;min-width:0">
+<b>${escapeHTML(item.name)}</b>
+<div class="cart-sub">${escapeHTML(item.quantity)} ${escapeHTML(item.unit||"")} × ${money(item.price)}</div>
+<div class="cart-sub">Subtotal: ${money(item.subtotal)}</div>
+</div>
+</div>
+`).join("")}
+<div class="cart-total">
+<span>Total Amount</span>
+<span>${money(data.total_amount)}</span>
+</div>
+<p>Payment: ${escapeHTML(data.payment_method)}</p>
+<p style="font-size:12px;color:#778078">To check the latest status, tap Track Order again.</p>
+</div>
+`;
+
+}catch(error){
+console.error(error);
+result.innerHTML='<div class="empty">Unable to track order: '+escapeHTML(error.message)+'</div>';
+}finally{
+button.disabled=false;
+button.textContent="Track Order";
+}
+}
+
+function trackPlacedOrder(){
+document.getElementById("successBox").classList.remove("show");
+document.getElementById("trackId").value=lastOrderId||"";
+document.getElementById("trackMobile").value=lastMobile||"";
+openTracking();
+if(lastOrderId)trackOrder();
+}
 
 function finishOrder(){
 document.getElementById("successBox").classList.remove("show");
