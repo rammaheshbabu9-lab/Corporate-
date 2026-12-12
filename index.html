@@ -7,16 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MINUTEDOOR | Every Minute. Every Door.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --green:#0c9b55;
- --dark:#087a43;
- --light:#effaf3;
- --text:#202820;
- --muted:#778078;
- --border:#e7eee8;
-}
+:root{--green:#0c9b55;--dark:#087a43;--light:#effaf3;--text:#202820;--muted:#778078;--border:#e7eee8}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:#f7faf7}
 header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000c;padding:13px 5%}
@@ -68,410 +60,348 @@ header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #
 footer{text-align:center;padding:25px;color:#777;font-size:12px}
 @media(max-width:900px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){
- header{padding:12px}
- .hero{margin:12px;padding:20px}
- .hero h1{font-size:22px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product img{height:115px}
- .section{margin:19px auto}
+header{padding:12px}
+.hero{margin:12px;padding:20px}
+.hero h1{font-size:22px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product img{height:115px}
+.section{margin:19px auto}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="top">
-  <div>
-   <div class="logo">MINUTEDOOR</div>
-   <div class="tagline">EVERY MINUTE. EVERY DOOR.</div>
-  </div>
-  <button class="cart-button" onclick="openCart()">
-   🛒 Cart <span id="cartCount">0</span>
-  </button>
- </div>
+<div class="top">
+<div>
+<div class="logo">MINUTEDOOR</div>
+<div class="tagline">EVERY MINUTE. EVERY DOOR.</div>
+</div>
+<button class="cart-button" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+</div>
 </header>
 
 <section class="hero">
- <h1>Everything you need, at your doorstep.</h1>
- <p>Daily essentials delivered to your door.</p>
+<h1>Everything you need, at your doorstep.</h1>
+<p>Daily essentials delivered to your door.</p>
 </section>
 
 <div class="search-wrap">
- <input class="search" id="search" placeholder="🔍 Search products..." oninput="renderProducts()">
+<input class="search" id="search" placeholder="🔍 Search products..." oninput="renderProducts()">
 </div>
 
 <section class="section">
- <div class="section-title">Shop by Category</div>
- <div class="categories" id="categories">
-  <div class="empty">Loading categories...</div>
- </div>
+<div class="section-title">Shop by Category</div>
+<div class="categories" id="categories"><div class="empty">Loading categories...</div></div>
 </section>
 
 <section class="section">
- <div class="section-title" id="productHeading">All Products</div>
- <div class="products" id="products">
-  <div class="empty">Loading products...</div>
- </div>
+<div class="section-title" id="productHeading">All Products</div>
+<div class="products" id="products"><div class="empty">Loading products...</div></div>
 </section>
 
 <footer>MINUTEDOOR · EVERY MINUTE. EVERY DOOR.</footer>
 
-<!-- CART -->
 <div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
- <div class="panel">
-  <div class="panel-head">
-   Your Cart
-   <button class="close" onclick="closePanel('cartOverlay')">✕</button>
-  </div>
-  <div id="cartItems"></div>
-  <div class="cart-total">
-   <span>Total</span><span id="cartTotal">₹0.00</span>
-  </div>
-  <button class="primary" onclick="goCheckout()">Proceed to Checkout</button>
- </div>
+<div class="panel">
+<div class="panel-head">Your Cart <button class="close" onclick="closePanel('cartOverlay')">✕</button></div>
+<div id="cartItems"></div>
+<div class="cart-total"><span>Total</span><span id="cartTotal">₹0.00</span></div>
+<button class="primary" onclick="goCheckout()">Proceed to Checkout</button>
+</div>
 </div>
 
-<!-- CHECKOUT -->
 <div class="overlay" id="checkoutOverlay" onclick="outsideClose(event,'checkoutOverlay')">
- <div class="panel">
-  <div class="panel-head">
-   Delivery Details
-   <button class="close" onclick="closePanel('checkoutOverlay')">✕</button>
-  </div>
-
-  <form id="checkoutForm">
-   <div class="form-group">
-    <label>Customer Name *</label>
-    <input id="customerName" required maxlength="100" placeholder="Enter your name">
-   </div>
-
-   <div class="form-group">
-    <label>Mobile Number *</label>
-    <input id="mobile" type="tel" required maxlength="10"
-     pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
-   </div>
-
-   <div class="form-group">
-    <label>Full Delivery Address *</label>
-    <textarea id="address" required maxlength="500"
-     placeholder="House number, street, landmark..."></textarea>
-   </div>
-
-   <div class="form-group">
-    <label>Village / Area</label>
-    <input id="village" maxlength="100" placeholder="Village or area">
-   </div>
-
-   <div class="form-group">
-    <label>District</label>
-    <input id="district" maxlength="100" placeholder="District">
-   </div>
-
-   <div class="payment">
-    <strong>💵 Payment Method</strong>
-    <p>Cash on Delivery (COD)</p>
-    <small>Pay cash when your order is delivered.</small>
-   </div>
-
-   <div class="cart-total">
-    <span>Order Total</span><span id="checkoutTotal">₹0.00</span>
-   </div>
-
-   <button class="primary" id="placeOrder" type="submit">
-    Confirm Order
-   </button>
-  </form>
- </div>
+<div class="panel">
+<div class="panel-head">Delivery Details <button class="close" onclick="closePanel('checkoutOverlay')">✕</button></div>
+<form id="checkoutForm">
+<div class="form-group">
+<label>Customer Name *</label>
+<input id="customerName" required maxlength="100" placeholder="Enter your name">
+</div>
+<div class="form-group">
+<label>Mobile Number *</label>
+<input id="mobile" type="tel" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+</div>
+<div class="form-group">
+<label>Full Delivery Address *</label>
+<textarea id="address" required maxlength="500" placeholder="House number, street, landmark..."></textarea>
+</div>
+<div class="form-group">
+<label>Village / Area</label>
+<input id="village" maxlength="100" placeholder="Village or area">
+</div>
+<div class="form-group">
+<label>District</label>
+<input id="district" maxlength="100" placeholder="District">
+</div>
+<div class="payment">
+<strong>💵 Payment Method</strong>
+<p>Cash on Delivery (COD)</p>
+<small>Pay cash when your order is delivered.</small>
+</div>
+<div class="cart-total"><span>Order Total</span><span id="checkoutTotal">₹0.00</span></div>
+<button class="primary" id="placeOrder" type="submit">Confirm Order</button>
+</form>
+</div>
 </div>
 
-<!-- SUCCESS -->
 <div class="success" id="successBox">
- <div class="success-card">
-  <div class="success-icon">✅</div>
-  <h2>Order Placed!</h2>
-  <p>Your MINUTEDOOR order has been received.</p>
-  <h3 id="orderNumber">Order confirmed</h3>
-  <p>Payment: Cash on Delivery</p>
-  <button class="primary" onclick="finishOrder()">Continue Shopping</button>
- </div>
+<div class="success-card">
+<div class="success-icon">✅</div>
+<h2>Order Placed!</h2>
+<p>Your MINUTEDOOR order has been received.</p>
+<h3 id="orderNumber"></h3>
+<p>Payment: Cash on Delivery</p>
+<button class="primary" onclick="finishOrder()">Continue Shopping</button>
+</div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://eaowxilhfzyukzetgqxo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
+const SUPABASE_URL="https://eaowxilhfzyukzetgqxo.supabase.co";
+const SUPABASE_KEY="sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let products=[];
+let cart={};
+let selectedCategory="All";
+let submitting=false;
 
-let products = [];
-let cart = {};
-let selectedCategory = "All";
-
-const categories = [
- "All","Groceries","Food","Medicines","Fruits","Dairy",
- "Bakery","Stationery","Electronics","Home Needs",
- "Gifts","Pooja Swamulu","Baby Care & Diapers"
+const categories=[
+"All","Groceries","Food","Medicines","Fruits","Dairy",
+"Bakery","Stationery","Electronics","Home Needs",
+"Gifts","Pooja Swamulu","Baby Care & Diapers"
 ];
 
-function money(n){
- return "₹" + Number(n || 0).toFixed(2);
-}
+function money(n){return "₹"+Number(n||0).toFixed(2)}
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
 async function loadProducts(){
- const box = document.getElementById("products");
- box.innerHTML = '<div class="empty">Loading products...</div>';
+const box=document.getElementById("products");
+box.innerHTML='<div class="empty">Loading products...</div>';
 
- const {data,error} = await db
-  .from("products")
-  .select("id,name,category,unit,price,image_url,active,sort_order")
-  .eq("active",true)
-  .order("sort_order",{ascending:true});
+const {data,error}=await db.from("products")
+.select("id,name,category,unit,price,image_url,active,sort_order")
+.eq("active",true)
+.order("sort_order",{ascending:true});
 
- if(error){
-  box.innerHTML = '<div class="empty">Products load avvaledu: '+escapeHTML(error.message)+'</div>';
-  return;
- }
-
- products = data || [];
- renderCategories();
- renderProducts();
+if(error){
+box.innerHTML='<div class="empty">Products load avvaledu: '+escapeHTML(error.message)+'</div>';
+return;
+}
+products=data||[];
+renderCategories();
+renderProducts();
 }
 
 function renderCategories(){
- const box = document.getElementById("categories");
- box.innerHTML = categories.map(c=>`
-  <button class="cat ${selectedCategory===c?'active':''}"
-   onclick="selectCategory('${c.replace(/'/g,"\\'")}')">
-   ${escapeHTML(c)}
-  </button>
- `).join("");
+document.getElementById("categories").innerHTML=categories.map(c=>`
+<button class="cat ${selectedCategory===c?'active':''}" onclick="selectCategory('${c.replace(/'/g,"\\'")}')">${escapeHTML(c)}</button>
+`).join("");
 }
 
-function selectCategory(category){
- selectedCategory = category;
- renderCategories();
- renderProducts();
+function selectCategory(c){
+selectedCategory=c;
+renderCategories();
+renderProducts();
 }
 
 function renderProducts(){
- const query = document.getElementById("search").value.trim().toLowerCase();
+const query=document.getElementById("search").value.trim().toLowerCase();
+const filtered=products.filter(p=>{
+const matchCategory=selectedCategory==="All"||p.category===selectedCategory;
+const matchSearch=(p.name||"").toLowerCase().includes(query)||(p.category||"").toLowerCase().includes(query);
+return matchCategory&&matchSearch;
+});
 
- const filtered = products.filter(p=>{
-  const matchCategory = selectedCategory==="All" || p.category===selectedCategory;
-  const matchSearch = (p.name||"").toLowerCase().includes(query) ||
-   (p.category||"").toLowerCase().includes(query);
-  return matchCategory && matchSearch;
- });
+document.getElementById("productHeading").textContent=selectedCategory==="All"?"All Products":selectedCategory;
+const box=document.getElementById("products");
 
- document.getElementById("productHeading").textContent =
-  selectedCategory==="All" ? "All Products" : selectedCategory;
+if(!filtered.length){
+box.innerHTML='<div class="empty">No products found.</div>';
+return;
+}
 
- const box = document.getElementById("products");
-
- if(!filtered.length){
-  box.innerHTML = '<div class="empty">No products found.</div>';
-  return;
- }
-
- box.innerHTML = filtered.map(p=>{
-  const qty = cart[p.id]?.qty || 0;
-  const image = p.image_url || "";
-
-  return `
-   <div class="product">
-    <img src="${escapeHTML(image)}"
-     alt="${escapeHTML(p.name)}"
-     loading="lazy"
-     onerror="this.onerror=null;this.src='https://placehold.co/300x220/f4f7f4/777?text=Product'">
-    <div class="pname">${escapeHTML(p.name)}</div>
-    <div class="unit">${escapeHTML(p.unit || "piece")}</div>
-    <div class="price">${money(p.price)}</div>
-    ${qty===0 ? `
-     <button class="add" onclick="changeQty(${Number(p.id)},1)">ADD +</button>
-    ` : `
-     <div class="qty">
-      <button onclick="changeQty(${Number(p.id)},-1)">−</button>
-      <span>${qty}</span>
-      <button onclick="changeQty(${Number(p.id)},1)">+</button>
-     </div>
-    `}
-   </div>
-  `;
- }).join("");
+box.innerHTML=filtered.map(p=>{
+const qty=cart[p.id]?.qty||0;
+return `
+<div class="product">
+<img src="${escapeHTML(p.image_url||"")}" alt="${escapeHTML(p.name)}" loading="lazy"
+onerror="this.onerror=null;this.src='https://placehold.co/300x220/f4f7f4/777?text=Product'">
+<div class="pname">${escapeHTML(p.name)}</div>
+<div class="unit">${escapeHTML(p.unit||"piece")}</div>
+<div class="price">${money(p.price)}</div>
+${qty===0?`<button class="add" onclick="changeQty(${Number(p.id)},1)">ADD +</button>`:`
+<div class="qty">
+<button onclick="changeQty(${Number(p.id)},-1)">−</button>
+<span>${qty}</span>
+<button onclick="changeQty(${Number(p.id)},1)">+</button>
+</div>`}
+</div>`;
+}).join("");
 }
 
 function quantityStep(unit){
- const u = String(unit||"").toLowerCase();
- if(u.includes("kg") || u.includes("litre") || u==="l" || u.includes("liter")){
-  return 0.5;
- }
- return 1;
+const u=String(unit||"").toLowerCase();
+if(u.includes("kg")||u.includes("litre")||u==="l"||u.includes("liter"))return 0.5;
+return 1;
 }
 
 function changeQty(id,direction){
- const p = products.find(x=>Number(x.id)===Number(id));
- if(!p) return;
-
- const step = quantityStep(p.unit);
- const current = cart[id]?.qty || 0;
- const next = Math.max(0,Number((current+direction*step).toFixed(2)));
-
- if(next===0){
-  delete cart[id];
- }else{
-  cart[id] = {product:p,qty:next};
- }
-
- updateCart();
- renderProducts();
+const p=products.find(x=>Number(x.id)===Number(id));
+if(!p)return;
+const step=quantityStep(p.unit);
+const current=cart[id]?.qty||0;
+const next=Math.max(0,Number((current+direction*step).toFixed(2)));
+if(next===0)delete cart[id];
+else cart[id]={product:p,qty:next};
+updateCart();
+renderProducts();
 }
 
 function cartTotal(){
- return Object.values(cart).reduce((sum,item)=>
-  sum+Number(item.product.price)*item.qty,0);
+return Object.values(cart).reduce((sum,item)=>sum+Number(item.product.price)*item.qty,0);
 }
 
 function cartCount(){
- return Object.values(cart).reduce((sum,item)=>sum+item.qty,0);
+return Object.values(cart).reduce((sum,item)=>sum+item.qty,0);
 }
 
 function updateCart(){
- document.getElementById("cartCount").textContent = cartCount();
- document.getElementById("cartTotal").textContent = money(cartTotal());
- document.getElementById("checkoutTotal").textContent = money(cartTotal());
+document.getElementById("cartCount").textContent=cartCount();
+document.getElementById("cartTotal").textContent=money(cartTotal());
+document.getElementById("checkoutTotal").textContent=money(cartTotal());
+const entries=Object.values(cart);
+const box=document.getElementById("cartItems");
 
- const box = document.getElementById("cartItems");
- const entries = Object.values(cart);
+if(!entries.length){
+box.innerHTML='<div class="empty">Your cart is empty.</div>';
+return;
+}
 
- if(!entries.length){
-  box.innerHTML = '<div class="empty">Your cart is empty.</div>';
-  return;
- }
-
- box.innerHTML = entries.map(item=>`
-  <div class="cart-row">
-   <div>
-    <div class="cart-name">${escapeHTML(item.product.name)}</div>
-    <div class="cart-sub">${item.qty} × ${money(item.product.price)}</div>
-   </div>
-   <strong>${money(item.qty*Number(item.product.price))}</strong>
-  </div>
- `).join("");
+box.innerHTML=entries.map(item=>`
+<div class="cart-row">
+<div>
+<div class="cart-name">${escapeHTML(item.product.name)}</div>
+<div class="cart-sub">${item.qty} × ${money(item.product.price)}</div>
+</div>
+<strong>${money(item.qty*Number(item.product.price))}</strong>
+</div>`).join("");
 }
 
 function openCart(){
- updateCart();
- document.getElementById("cartOverlay").classList.add("show");
+updateCart();
+document.getElementById("cartOverlay").classList.add("show");
 }
 
 function closePanel(id){
- document.getElementById(id).classList.remove("show");
+document.getElementById(id).classList.remove("show");
 }
 
 function outsideClose(event,id){
- if(event.target.id===id) closePanel(id);
+if(event.target.id===id)closePanel(id);
 }
 
 function goCheckout(){
- if(!Object.keys(cart).length){
-  alert("Please add products to your cart.");
-  return;
- }
- closePanel("cartOverlay");
- updateCart();
- document.getElementById("checkoutOverlay").classList.add("show");
+if(!Object.keys(cart).length){
+alert("Please add products to your cart.");
+return;
+}
+closePanel("cartOverlay");
+updateCart();
+document.getElementById("checkoutOverlay").classList.add("show");
 }
 
-/* FINAL COD ORDER SUBMISSION */
+/* MINUTEDOOR ONLY - ORDER SUBMISSION */
 document.getElementById("checkoutForm").addEventListener("submit",async function(e){
- e.preventDefault();
+e.preventDefault();
 
- if(!Object.keys(cart).length){
-  alert("Your cart is empty.");
-  return;
- }
+if(submitting)return;
+if(!Object.keys(cart).length){
+alert("Your cart is empty.");
+return;
+}
 
- const name = document.getElementById("customerName").value.trim();
- const mobile = document.getElementById("mobile").value.trim();
- const address = document.getElementById("address").value.trim();
- const village = document.getElementById("village").value.trim();
- const district = document.getElementById("district").value.trim();
+const name=document.getElementById("customerName").value.trim();
+const mobile=document.getElementById("mobile").value.trim();
+const address=document.getElementById("address").value.trim();
+const village=document.getElementById("village").value.trim();
+const district=document.getElementById("district").value.trim();
 
- if(!/^[6-9][0-9]{9}$/.test(mobile)){
-  alert("Please enter a valid 10-digit Indian mobile number.");
-  return;
- }
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+alert("Please enter a valid 10-digit Indian mobile number.");
+return;
+}
 
- const items = Object.values(cart).map(item=>({
-  product_id:item.product.id,
-  name:item.product.name,
-  category:item.product.category,
-  unit:item.product.unit,
-  price:Number(item.product.price),
-  quantity:item.qty,
-  subtotal:Number((Number(item.product.price)*item.qty).toFixed(2))
- }));
+const items=Object.values(cart).map(item=>({
+product_id:item.product.id,
+name:item.product.name,
+category:item.product.category,
+unit:item.product.unit,
+price:Number(item.product.price),
+quantity:item.qty,
+subtotal:Number((Number(item.product.price)*item.qty).toFixed(2))
+}));
 
- const total = Number(cartTotal().toFixed(2));
+const total=Number(cartTotal().toFixed(2));
 
- const order = {
-  customer_name:name,
-  mobile_number:mobile,
-  delivery_address:address,
-  village_area:village || null,
-  district:district || null,
-  items:items,
-  total_amount:total,
-  payment_method:"Cash on Delivery",
-  payment_status:"Pending",
-  order_status:"Pending"
- };
+const order={
+customer_name:name,
+mobile_number:mobile,
+delivery_address:address,
+village_area:village||null,
+district:district||null,
+items:items,
+total_amount:total,
+payment_method:"Cash on Delivery",
+payment_status:"Pending",
+order_status:"Pending"
+};
 
- const button = document.getElementById("placeOrder");
- button.disabled = true;
- button.textContent = "Placing Order...";
+const button=document.getElementById("placeOrder");
+submitting=true;
+button.disabled=true;
+button.textContent="Placing Order...";
 
- try{
-  const {error} = await db
-   .from("minutedoor_orders")
-   .insert(order);
+try{
+const {data,error}=await db
+.from("minutedoor_orders")
+.insert(order)
+.select("id")
+.single();
 
-  if(error) throw error;
+if(error)throw error;
 
-  cart = {};
-  updateCart();
-  renderProducts();
+cart={};
+updateCart();
+renderProducts();
+closePanel("checkoutOverlay");
 
-  closePanel("checkoutOverlay");
+document.getElementById("orderNumber").textContent="Order ID: "+data.id;
+document.getElementById("successBox").classList.add("show");
+document.getElementById("checkoutForm").reset();
 
-  document.getElementById("orderNumber").textContent =
-   "Your order is confirmed!";
-
-  document.getElementById("successBox").classList.add("show");
-  document.getElementById("checkoutForm").reset();
-
- }catch(error){
-  console.error("Order error:",error);
-  alert("Order place avvaledu: "+error.message);
- }finally{
-  button.disabled = false;
-  button.textContent = "Confirm Order";
- }
+}catch(error){
+console.error("MINUTEDOOR order error:",error);
+alert("Order place avvaledu: "+error.message);
+}finally{
+submitting=false;
+button.disabled=false;
+button.textContent="Confirm Order";
+}
 });
 
 function finishOrder(){
- document.getElementById("successBox").classList.remove("show");
+document.getElementById("successBox").classList.remove("show");
 }
 
 updateCart();
 loadProducts();
 </script>
-
 </body>
 </html>
