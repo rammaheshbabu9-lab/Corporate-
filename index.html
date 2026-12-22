@@ -1,97 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NTITY — One Identity. Every Opportunity.</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTITY - One Identity. Every Opportunity.</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
-:root{--ink:#172033;--muted:#697386;--line:#e7eaf0;--blue:#315efb;--bg:#f6f8fc;--green:#12805c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#edf1ff;color:#244bd2}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fff0f0;color:#b42318}.wrap{max-width:1060px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--blue)}.tag{color:var(--muted);font-size:12px;margin-top:2px}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 30px #18264b08;margin-bottom:16px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-1.7px;margin:12px 0}.muted{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue)}.field textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#f0f4ff;color:#2948a5;margin:12px 0;font-size:13px}.error{background:#fff0f0;color:#b42318}.success{background:#eaf8f1;color:#126344}.profile-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#edf1f8}.profile-name{font-size:28px;font-weight:800;letter-spacing:-.8px}.pill{display:inline-block;background:#eef2ff;color:#3152c8;border-radius:99px;padding:6px 10px;font-size:12px;margin:4px 4px 0 0}.section-title{font-size:17px;font-weight:800;margin:0 0 12px}.link{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.split{display:flex;justify-content:space-between;gap:10px;align-items:center}.small{font-size:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{padding:9px 13px}.tabs button.active{background:#172033}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}.fileline{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.modal{position:fixed;inset:0;background:#10182899;display:grid;place-items:center;padding:16px;z-index:5}.modal>div{background:#fff;border-radius:20px;padding:22px;max-width:440px;width:100%;max-height:90vh;overflow:auto}#qrcode{padding:10px;background:#fff;display:inline-block}#reader{max-width:360px}.actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:700px){.wrap{padding:14px}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panel{padding:17px}.top{align-items:flex-start}.profile-name{font-size:23px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{height:65px;background:white;border-bottom:1px solid #e8ebf2;
+display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#2457e6}
+.logo span{color:#172033}
+.tagline{font-size:11px;color:#718096;margin-top:3px}
+.container{max-width:850px;margin:35px auto;padding:0 16px}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero p{color:#718096;font-size:14px}
+.card{background:white;border:1px solid #e8ebf2;border-radius:18px;
+padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #17203308}
+.section-title{font-size:17px;font-weight:700;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin:13px 0 7px}
+input,textarea{width:100%;padding:13px;border:1px solid #dce2ed;
+border-radius:10px;font-size:14px;outline:none;background:#fff}
+input:focus,textarea:focus{border-color:#2457e6}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 17px;
+font-size:14px;font-weight:700;cursor:pointer}
+.primary{background:#2457e6;color:white}
+.secondary{background:#edf2ff;color:#2457e6}
+.danger{background:#fff0f0;color:#d33}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.profile-head{display:flex;align-items:center;gap:18px}
+.avatar{width:95px;height:95px;border-radius:50%;object-fit:cover;
+background:#edf2ff;border:3px solid #e5ebff}
+.item{padding:13px;background:#f7f9fc;border-radius:10px;
+margin:9px 0;display:flex;justify-content:space-between;gap:10px}
+.item button{padding:7px 10px}
+.hidden{display:none!important}
+#qrcode{margin:15px auto;display:flex;justify-content:center}
+.center{text-align:center}
+.muted{color:#718096;font-size:13px}
+.pill{display:inline-block;background:#edf2ff;color:#2457e6;
+padding:6px 11px;border-radius:20px;font-size:12px;margin:4px}
+footer{text-align:center;padding:25px;color:#8993a5;font-size:12px}
+@media(max-width:600px){
+ header{padding:0 16px}
+ .container{margin:22px auto}
+ .hero h1{font-size:26px}
+ .card{padding:17px}
+ .profile-head{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<header class="top"><div><div class="brand">N<span>TITY</span></div><div class="tag">One Identity. Every Opportunity.</div></div><div class="row" id="topActions"><button class="ghost" onclick="showAuth('login')">Log in</button><button onclick="showAuth('signup')">Create account</button></div></header>
-<div id="message" class="notice hidden"></div>
-<section id="welcome" class="hero">
- <div class="panel"><span class="pill">YOUR DIGITAL PROFESSIONAL IDENTITY</span><h1>One profile.<br>Every opportunity.</h1><p class="muted">Create a professional identity you can share with one link or QR code. Keep your profile public or protect it with your own private-profile password.</p><div class="actions"><button onclick="showAuth('signup')">Create your profile</button><button class="secondary" onclick="showAuth('login')">Log in</button></div></div>
- <div class="panel"><h2 class="section-title">What you can add</h2><p>✓ Professional details and profile photo</p><p>✓ Skills, education and projects</p><p>✓ LinkedIn, GitHub and portfolio links</p><p>✓ Resume PDF with View and Download</p><p>✓ Shareable profile link and QR code</p><p class="muted small">Public profiles are viewable by anyone. Private profiles require the separate password set by the profile owner.</p></div>
-</section>
-<section id="authPanel" class="panel hidden"><div class="split"><h2 id="authTitle" class="section-title">Log in</h2><button class="ghost" onclick="hideAuth()">Close</button></div>
- <div id="signupFields" class="hidden"><div class="field"><label>Full name</label><input id="signupName" autocomplete="name"></div></div>
- <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email"></div><div class="field"><label>Login password</label><input id="authPassword" type="password" autocomplete="current-password"></div>
- <div class="actions"><button id="authSubmit" onclick="submitAuth()">Log in</button><button class="ghost" onclick="resetPassword()">Forgot password?</button></div><p class="muted small" id="authHint">Your login password is separate from your private-profile password.</p>
-</section>
-<section id="dashboard" class="hidden">
- <div class="panel"><div class="split"><div><div class="section-title">Your workspace</div><div class="muted small" id="signedInAs"></div></div><div class="actions"><button class="ghost" onclick="signOut()">Log out</button></div></div>
- <div class="tabs"><button class="active" id="tabEdit" onclick="tab('edit')">Edit profile</button><button class="ghost" id="tabPreview" onclick="tab('preview')">Preview</button><button class="ghost" id="tabShare" onclick="tab('share')">Share / QR</button></div></div>
- <div id="editView" class="panel"><h2 class="section-title">Professional profile</h2>
- <div class="grid">
- <div class="field"><label>Full name *</label><input id="f_name" placeholder="Your name"></div><div class="field"><label>Professional headline / Designation</label><input id="f_headline" placeholder="e.g. Java Developer"></div>
- <div class="field"><label>Role</label><input id="f_role" placeholder="e.g. Software Engineer"></div><div class="field"><label>Location</label><input id="f_location" placeholder="City, State"></div>
- <div class="field"><label>Phone (optional)</label><input id="f_phone"></div><div class="field"><label>Profile photo</label><input id="f_avatar" type="file" accept="image/*"></div>
- <div class="field"><label>Open to work</label><select id="f_open"><option value="false">Not displaying</option><option value="true">Open to work</option></select></div><div class="field"><label>Profile visibility</label><select id="f_visibility"><option value="public">Public</option><option value="private">Private — password required</option></select></div>
+
+<header>
+ <div>
+  <div class="logo">NTITY<span>.</span></div>
+  <div class="tagline">ONE IDENTITY. EVERY OPPORTUNITY.</div>
  </div>
- <div class="field"><label>About</label><textarea id="f_about" placeholder="Write a short professional introduction"></textarea></div>
- <div class="field"><label>Skills (comma separated)</label><input id="f_skills" placeholder="Java, Spring Boot, SQL"></div>
- <h3 class="section-title">Professional links</h3><div class="grid"><div class="field"><label>LinkedIn URL</label><input id="f_linkedin" placeholder="https://linkedin.com/in/..."></div><div class="field"><label>GitHub URL</label><input id="f_github" placeholder="https://github.com/..."></div><div class="field"><label>Portfolio URL</label><input id="f_portfolio" placeholder="https://..."></div></div>
- <h3 class="section-title">Education & projects</h3><div class="field"><label>Education</label><textarea id="f_education" placeholder="Degree, institution, year"></textarea></div><div class="field"><label>Projects</label><textarea id="f_projects" placeholder="Project name — short description"></textarea></div>
- <h3 class="section-title">Resume PDF</h3><div class="field"><label>Upload or replace resume (PDF only, max 10 MB)</label><input id="f_resume" type="file" accept="application/pdf"></div><div id="resumeStatus" class="muted small"></div>
- <div class="actions"><button onclick="saveProfile()">Save profile</button><button class="secondary" onclick="setPrivatePassword()">Set / change private-profile password</button><button class="danger" onclick="deleteAccount()">Delete account</button></div>
- <p class="muted small">The private-profile password is different from your NTITY login password. Never share your login password.</p>
- </div>
- <div id="previewView" class="panel hidden"></div>
- <div id="shareView" class="panel hidden"><h2 class="section-title">Share your identity</h2><p class="muted">Your profile link:</p><div class="fileline" id="shareUrl"></div><div class="actions"><button onclick="copyProfile()">Copy link</button><button class="secondary" onclick="downloadQR()">Download QR</button><button class="ghost" onclick="openScanner()">Scan QR</button></div><div style="margin-top:16px" id="qrcode"></div><div id="scanner" class="hidden"><div id="reader"></div><button class="ghost" onclick="closeScanner()">Close scanner</button></div></div>
+ <button class="secondary" onclick="newProfile()">New Profile</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+ <h1>One profile. Every opportunity.</h1>
+ <p>Create your professional identity and share it with one QR code.</p>
 </section>
-<section id="publicProfile" class="hidden"></section>
+
+<div id="builder">
+
+ <div class="card">
+  <div class="section-title">Your Profile</div>
+
+  <div class="profile-head">
+   <img id="photoPreview" class="avatar"
+   src="https://via.placeholder.com/100" alt="Profile photo">
+   <div>
+    <label>Profile Photo</label>
+    <input type="file" id="photo" accept="image/*">
+   </div>
+  </div>
+
+  <label>Full Name *</label>
+  <input id="fullName" placeholder="Enter your full name">
+
+  <label>Professional Title</label>
+  <input id="jobTitle" placeholder="Example: Java Developer">
+
+  <label>Location</label>
+  <input id="profileLocation" placeholder="City, State">
+
+  <label>About Me</label>
+  <textarea id="about" placeholder="Write something about yourself..."></textarea>
+
+  <label>Availability</label>
+  <input id="availability" placeholder="Example: Open to Work">
+ </div>
+
+ <div class="card">
+  <div class="section-title">Skills</div>
+  <div id="skillsList"></div>
+  <div class="actions">
+   <input id="skillInput" placeholder="Enter a skill">
+   <button class="secondary" onclick="addItem('skills','skillInput')">+ Add Skill</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">Projects</div>
+  <div id="projectsList"></div>
+  <label>Project Name</label>
+  <input id="projectInput" placeholder="Project name">
+  <label>Project Description</label>
+  <input id="projectDesc" placeholder="Short description">
+  <div class="actions">
+   <button class="secondary" onclick="addProject()">+ Add Project</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">Education</div>
+  <div id="educationList"></div>
+  <label>Qualification / Course</label>
+  <input id="educationInput" placeholder="Example: B.Tech">
+  <label>College / Institution</label>
+  <input id="collegeInput" placeholder="Institution name">
+  <div class="actions">
+   <button class="secondary" onclick="addEducation()">+ Add Education</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">Professional Links</div>
+  <label>LinkedIn</label>
+  <input id="linkedin" placeholder="https://linkedin.com/in/username">
+  <label>GitHub</label>
+  <input id="github" placeholder="https://github.com/username">
+  <label>Portfolio / Website</label>
+  <input id="website" placeholder="https://yourwebsite.com">
+ </div>
+
+ <div class="card">
+  <div class="section-title">Resume</div>
+  <p class="muted">Upload your resume in PDF format.</p>
+  <label>Resume PDF</label>
+  <input type="file" id="resume" accept="application/pdf">
+  <label>Resume Download Password (Optional)</label>
+  <input type="password" id="resumePassword"
+  placeholder="Set a password for this device's demo">
+  <p class="muted">Password protection here is only a local demo. Secure PDF protection needs a server-side setup.</p>
+ </div>
+
+ <div class="card">
+  <button class="primary" style="width:100%" onclick="saveProfile()">
+   Save Profile & Generate QR
+  </button>
+ </div>
+
 </div>
-<div class="footer">NTITY · One Identity. Every Opportunity.</div>
-<div id="authModal" class="modal hidden"><div><div class="split"><h3 id="modalTitle">Private profile</h3><button class="ghost" onclick="closeModal()">✕</button></div><p id="modalText" class="muted">Enter the password provided by the profile owner.</p><div class="field"><label>Password</label><input id="modalPassword" type="password"></div><button onclick="submitPrivatePassword()">Continue</button></div></div>
+
+<div id="result" class="hidden">
+
+ <div class="card">
+  <div class="profile-head">
+   <img id="viewPhoto" class="avatar" alt="Profile photo">
+   <div>
+    <h2 id="viewName"></h2>
+    <p id="viewTitle" class="muted"></p>
+    <p id="viewLocation" class="muted"></p>
+    <span id="viewAvailability" class="pill"></span>
+   </div>
+  </div>
+  <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <h3 class="section-title">About</h3>
+  <p id="viewAbout" style="line-height:1.6"></p>
+ </div>
+
+ <div class="card">
+  <h3 class="section-title">Skills</h3>
+  <div id="viewSkills"></div>
+ </div>
+
+ <div class="card">
+  <h3 class="section-title">Projects</h3>
+  <div id="viewProjects"></div>
+ </div>
+
+ <div class="card">
+  <h3 class="section-title">Education</h3>
+  <div id="viewEducation"></div>
+ </div>
+
+ <div class="card">
+  <h3 class="section-title">Professional Links</h3>
+  <div id="viewLinks"></div>
+ </div>
+
+ <div class="card" id="resumeCard">
+  <h3 class="section-title">Resume</h3>
+  <button class="primary" onclick="downloadResume()">Download Resume PDF</button>
+ </div>
+
+ <div class="card center">
+  <h3 class="section-title">Your Profile QR Code</h3>
+  <p class="muted">Scan this QR code to open your profile link.</p>
+  <div id="qrcode"></div>
+  <div class="actions" style="justify-content:center">
+   <button class="secondary" onclick="downloadQR()">Download QR</button>
+   <button class="secondary" onclick="copyProfileLink()">Copy Profile Link</button>
+   <button class="primary" onclick="editProfile()">Edit Profile</button>
+  </div>
+ </div>
+
+</div>
+
+</main>
+
+<footer>© 2026 NTITY. All rights reserved.</footer>
+
 <script>
-/* CONFIG: Supabase Dashboard → Project Settings → API. Use only the publishable/anon key here. */
-const SUPABASE_URL = "https://eaowxilhfzyukzetgqxo.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
-const {createClient}=supabase;
-const db=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null, profile=null, targetProfileId=null, pendingPrivateId=null, scanner=null, authMode='login';
-const $=id=>document.getElementById(id);
-function msg(t,kind='notice'){const e=$('message');e.textContent=t;e.className='notice '+(kind==='error'?'error':kind==='success'?'success':'');e.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-function clearMsg(){$('message').classList.add('hidden')}
-function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
-function showAuth(mode){authMode=mode;$('authTitle').textContent=mode==='signup'?'Create account':'Log in';$('authSubmit').textContent=mode==='signup'?'Create account':'Log in';$('signupFields').classList.toggle('hidden',mode!=='signup');show('authPanel');$('authPanel').scrollIntoView({behavior:'smooth'});}
-function hideAuth(){hide('authPanel')}
-function tab(which){['edit','preview','share'].forEach(x=>{hide(x+'View');$('tab'+x[0].toUpperCase()+x.slice(1)).className=x===which?'active':'ghost'});show(which+'View');if(which==='preview')renderOwnPreview();if(which==='share')renderShare();}
-async function submitAuth(){clearMsg();const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password)return msg('Enter email and password.','error');let r;if(authMode==='signup'){const name=$('signupName').value.trim();if(!name)return msg('Enter your full name.','error');r=await db.auth.signUp({email,password,options:{data:{full_name:name}}});}else r=await db.auth.signInWithPassword({email,password});if(r.error)return msg(r.error.message,'error');if(authMode==='signup'&&!r.data.session){msg('Account created. Check your email to verify it, then log in.','success');return;}currentUser=r.data.user;await loadOwnProfile();}
-async function resetPassword(){const email=$('authEmail').value.trim();if(!email)return msg('Enter your email first.','error');const r=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(r.error)return msg(r.error.message,'error');msg('Password reset email sent.','success');}
-async function signOut(){await db.auth.signOut();currentUser=null;profile=null;location.hash='';hide('dashboard');show('welcome');$('topActions').innerHTML='<button class="ghost" onclick="showAuth(\\'login\\')">Log in</button><button onclick="showAuth(\\'signup\\')">Create account</button>';}
-async function loadOwnProfile(){hide('welcome');hide('authPanel');hide('publicProfile');show('dashboard');$('topActions').innerHTML='';$('signedInAs').textContent=currentUser.email;const r=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(r.error)return msg(r.error.message,'error');profile=r.data||{id:currentUser.id};fillForm();tab('edit');}
-function fillForm(){const p=profile||{};const map={name:'name',headline:'headline',role:'role',location:'location',phone:'phone',about:'about',skills:'skills',linkedin:'linkedin',github:'github',portfolio:'portfolio',education:'education',projects:'projects',visibility:'visibility'};Object.entries(map).forEach(([k,v])=>{const el=$('f_'+k);if(el)el.value=p[v]??(k==='visibility'?'public':'')});$('f_open').value=String(!!p.open_to_work);$('resumeStatus').textContent=p.resume_path?'A resume is saved. Upload a new PDF to replace it.':'No resume uploaded yet.';}
-function getForm(){return {id:currentUser.id,name:$('f_name').value.trim(),headline:$('f_headline').value.trim(),role:$('f_role').value.trim(),location:$('f_location').value.trim(),phone:$('f_phone').value.trim(),about:$('f_about').value.trim(),skills:$('f_skills').value.split(',').map(x=>x.trim()).filter(Boolean),linkedin:$('f_linkedin').value.trim(),github:$('f_github').value.trim(),portfolio:$('f_portfolio').value.trim(),education:$('f_education').value.trim(),projects:$('f_projects').value.trim(),open_to_work:$('f_open').value==='true',visibility:$('f_visibility').value,updated_at:new Date().toISOString()};}
-async function saveProfile(){clearMsg();if(!$('f_name').value.trim())return msg('Full name is required.','error');const p=getForm();const avatar=$('f_avatar').files[0];if(avatar){if(!avatar.type.startsWith('image/'))return msg('Choose an image file.','error');if(avatar.size>5*1024*1024)return msg('Profile photo must be under 5 MB.','error');const ext=(avatar.name.split('.').pop()||'jpg').toLowerCase();const path=currentUser.id+'/avatar.'+ext;const up=await db.storage.from('avatars').upload(path,avatar,{upsert:true,contentType:avatar.type});if(up.error)return msg('Photo upload: '+up.error.message,'error');p.avatar_path=path;}
-const resume=$('f_resume').files[0];if(resume){if(resume.type!=='application/pdf'||resume.size>10*1024*1024)return msg('Resume must be a PDF under 10 MB.','error');const path=currentUser.id+'/resume.pdf';const up=await db.storage.from('resumes').upload(path,resume,{upsert:true,contentType:'application/pdf'});if(up.error)return msg('Resume upload: '+up.error.message,'error');p.resume_path=path;}
-const r=await db.from('profiles').upsert(p,{onConflict:'id'}).select().single();if(r.error)return msg('Save failed: '+r.error.message,'error');profile=r.data;fillForm();msg('Profile saved successfully.','success');}
-async function setPrivatePassword(){const pw=prompt('Create a separate password for your private profile (at least 8 characters):');if(pw===null)return;if(pw.length<8)return msg('Use at least 8 characters.','error');const r=await db.functions.invoke('resume-access',{body:{action:'set_profile_password',password:pw}});if(r.error)return msg('Password setup service is not deployed yet: '+r.error.message,'error');msg('Private-profile password saved.','success');}
-function publicUrl(id){return location.origin+location.pathname+'?profile='+encodeURIComponent(id)}
-function renderShare(){if(!profile?.id)return;const url=publicUrl(profile.id);$('shareUrl').textContent=url;$('qrcode').innerHTML='';new QRCode($('qrcode'),{text:url,width:190,height:190});}
-async function copyProfile(){await navigator.clipboard.writeText(publicUrl(profile.id));msg('Profile link copied.','success')}
-function downloadQR(){const c=$('qrcode').querySelector('canvas');if(!c)return;const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='NTITY-QR.png';a.click();}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function avatarUrl(path){if(!path)return '';const r=await db.storage.from('avatars').createSignedUrl(path,3600);return r.data?.signedUrl||''}
-async function resumeActions(p,owner=false){if(!p.resume_path)return '<p class="muted">No resume shared.</p>';return `<div class="fileline"><b>Resume.pdf</b><div class="actions" style="margin-top:8px"><button class="secondary" onclick="getResume('${esc(p.id)}','view')">View PDF</button><button onclick="getResume('${esc(p.id)}','download')">Download PDF</button></div></div>`;}
-async function profileMarkup(p,owner=false){const av=await avatarUrl(p.avatar_path);const skills=Array.isArray(p.skills)?p.skills:[];return `<div class="panel"><div class="profile-head"><img class="avatar" src="${av||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2292%22 height=%2292%22%3E%3Crect width=%2292%22 height=%2292%22 rx=%2246%22 fill=%22%23edf1f8%22/%3E%3Ctext x=%2246%22 y=%2257%22 text-anchor=%22middle%22 font-size=%2236%22 fill=%22%239aa4b2%22%3E+%3C/text%3E%3C/svg%3E'}"><div><div class="profile-name">${esc(p.name||'')}</div><div>${esc(p.headline||p.role||'')}</div><div class="muted small">${esc(p.location||'')}</div>${p.open_to_work?'<span class="pill">OPEN TO WORK</span>':''}</div></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3 class="section-title">About</h3><p>${esc(p.about||'Not added yet.')}</p><h3 class="section-title">Skills</h3><div>${skills.map(s=>`<span class="pill">${esc(s)}</span>`).join('')||'<span class="muted">Not added yet.</span>'}</div><h3 class="section-title" style="margin-top:20px">Links</h3><p>${linkHtml('LinkedIn',p.linkedin)} ${linkHtml('GitHub',p.github)} ${linkHtml('Portfolio',p.portfolio)}</p><h3 class="section-title">Education</h3><p>${esc(p.education||'Not added yet.')}</p><h3 class="section-title">Projects</h3><p>${esc(p.projects||'Not added yet.')}</p><h3 class="section-title">Resume</h3>${await resumeActions(p,owner)}</div>`;}
-function linkHtml(label,url){if(!url)return '';try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return '';return `<a class="link" target="_blank" rel="noopener" href="${esc(u.href)}">${label}</a> · `}catch{return ''}}
-async function renderOwnPreview(){$('previewView').innerHTML=await profileMarkup(profile,true)}
-async function getResume(id,mode){const own=currentUser?.id===id;let url;if(own){const p=profile;}const r=await db.functions.invoke('resume-access',{body:{action:'get_resume_url',profile_id:id,mode}});if(r.error)return msg('Resume access failed. The secure resume-access Edge Function must be deployed.','error');url=r.data?.url;if(!url)return msg('No resume is available.','error');window.open(url,'_blank','noopener');}
-async function loadPublic(id){hide('welcome');hide('authPanel');hide('dashboard');show('publicProfile');const r=await db.from('profiles').select('id,name,headline,role,location,about,skills,linkedin,github,portfolio,education,projects,open_to_work,visibility,avatar_path,resume_path').eq('id',id).maybeSingle();if(r.error||!r.data){$('publicProfile').innerHTML='<div class="panel">Profile not found.</div>';return;}targetProfileId=id;const p=r.data;if(p.visibility==='private'){pendingPrivateId=id;show('authModal');return;}profile=p;$('publicProfile').innerHTML='<button class="ghost" onclick="location.href=location.pathname">NTITY home</button>'+await profileMarkup(p,false);}
-async function submitPrivatePassword(){const pw=$('modalPassword').value;if(!pw)return msg('Enter the private-profile password.','error');const r=await db.functions.invoke('resume-access',{body:{action:'verify_profile_password',profile_id:pendingPrivateId,password:pw}});if(r.error||!r.data?.access_token)return msg('Incorrect password or access service unavailable.','error');sessionStorage.setItem('ntity_access_'+pendingPrivateId,r.data.access_token);closeModal();const q=await db.from('profiles').select('id,name,headline,role,location,about,skills,linkedin,github,portfolio,education,projects,open_to_work,visibility,avatar_path,resume_path').eq('id',pendingPrivateId).single();if(q.error)return msg('Could not load profile.','error');profile=q.data;$('publicProfile').innerHTML='<button class="ghost" onclick="location.href=location.pathname">NTITY home</button>'+await profileMarkup(profile,false);}
-function closeModal(){hide('authModal')}
-async function openScanner(){show('scanner');scanner=new Html5Qrcode('reader');try{await scanner.start({facingMode:'environment'},{fps:10,qrbox:230},async text=>{await scanner.stop();location.href=text;},()=>{});}catch(e){msg('Camera unavailable. Allow camera permission or use the profile link.','error');}}
-async function closeScanner(){if(scanner){try{await scanner.stop()}catch{}scanner=null;}hide('scanner')}
-async function deleteAccount(){if(!confirm('Delete your NTITY profile and account? This cannot be undone.'))return;const r=await db.functions.invoke('resume-access',{body:{action:'delete_my_account'}});if(r.error)return msg('Account deletion requires the secure account-delete function. Contact support or deploy the required server function.','error');await signOut();}
-async function boot(){const {data}=await db.auth.getSession();if(data.session){currentUser=data.session.user;const q=new URLSearchParams(location.search).get('profile');if(q){await loadPublic(q);return;}await loadOwnProfile();}else{const q=new URLSearchParams(location.search).get('profile');if(q){await loadPublic(q);return;}}}
-db.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){currentUser=session.user;loadOwnProfile();}});
-boot();
+let profile = {
+ name:"", title:"", location:"", about:"", availability:"",
+ photo:"", skills:[], projects:[], education:[],
+ linkedin:"", github:"", website:"", resume:"", resumeName:""
+};
+
+let resumePassword = "";
+let profileLink = "";
+
+const $ = id => document.getElementById(id);
+
+$("photo").addEventListener("change", function(){
+ const file = this.files[0];
+ if(!file) return;
+ const reader = new FileReader();
+ reader.onload = e => $("photoPreview").src = e.target.result;
+ reader.readAsDataURL(file);
+});
+
+function addItem(type,inputId){
+ const value = $(inputId).value.trim();
+ if(!value) return;
+ profile[type].push(value);
+ $(inputId).value = "";
+ renderBuilderLists();
+}
+
+function addProject(){
+ const name = $("projectInput").value.trim();
+ const desc = $("projectDesc").value.trim();
+ if(!name) return alert("Enter project name");
+ profile.projects.push({name,desc});
+ $("projectInput").value = "";
+ $("projectDesc").value = "";
+ renderBuilderLists();
+}
+
+function addEducation(){
+ const name = $("educationInput").value.trim();
+ const college = $("collegeInput").value.trim();
+ if(!name) return alert("Enter qualification");
+ profile.education.push({name,college});
+ $("educationInput").value = "";
+ $("collegeInput").value = "";
+ renderBuilderLists();
+}
+
+function removeItem(type,index){
+ profile[type].splice(index,1);
+ renderBuilderLists();
+}
+
+function renderBuilderLists(){
+ $("skillsList").innerHTML = profile.skills.map((v,i)=>`
+  <div class="item"><span>${escapeHTML(v)}</span>
+  <button class="danger" onclick="removeItem('skills',${i})">Delete</button></div>
+ `).join("");
+
+ $("projectsList").innerHTML = profile.projects.map((v,i)=>`
+  <div class="item"><div><b>${escapeHTML(v.name)}</b><p class="muted">${escapeHTML(v.desc)}</p></div>
+  <button class="danger" onclick="removeItem('projects',${i})">Delete</button></div>
+ `).join("");
+
+ $("educationList").innerHTML = profile.education.map((v,i)=>`
+  <div class="item"><div><b>${escapeHTML(v.name)}</b><p class="muted">${escapeHTML(v.college)}</p></div>
+  <button class="danger" onclick="removeItem('education',${i})">Delete</button></div>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value || "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function saveProfile(){
+ profile.name = $("fullName").value.trim();
+ profile.title = $("jobTitle").value.trim();
+ profile.location = $("profileLocation").value.trim();
+ profile.about = $("about").value.trim();
+ profile.availability = $("availability").value.trim();
+ profile.linkedin = $("linkedin").value.trim();
+ profile.github = $("github").value.trim();
+ profile.website = $("website").value.trim();
+ resumePassword = $("resumePassword").value;
+
+ if(!profile.name) return alert("Please enter your full name.");
+
+ const photoFile = $("photo").files[0];
+ const resumeFile = $("resume").files[0];
+
+ const readFile = file => new Promise((resolve,reject)=>{
+  if(!file) return resolve(null);
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = reject;
+  reader.readAsDataURL(file);
+ });
+
+ Promise.all([readFile(photoFile),readFile(resumeFile)]).then(values=>{
+  if(values[0]) profile.photo = values[0];
+  if(values[1]){
+   profile.resume = values[1];
+   profile.resumeName = resumeFile.name;
+  }
+
+  try{
+   localStorage.setItem("ntity_profile",JSON.stringify(profile));
+   localStorage.setItem("ntity_resume_password",resumePassword);
+  }catch(e){
+   alert("Storage is full. Try a smaller photo or PDF.");
+   return;
+  }
+
+  showProfile();
+ });
+}
+
+function showProfile(){
+ $("builder").classList.add("hidden");
+ $("result").classList.remove("hidden");
+
+ $("viewPhoto").src = profile.photo || "https://via.placeholder.com/100";
+ $("viewName").textContent = profile.name;
+ $("viewTitle").textContent = profile.title;
+ $("viewLocation").textContent = profile.location;
+ $("viewAbout").textContent = profile.about;
+ $("viewAvailability").textContent = profile.availability;
+
+ $("viewSkills").innerHTML = profile.skills.map(v=>
+  `<span class="pill">${escapeHTML(v)}</span>`).join("");
+
+ $("viewProjects").innerHTML = profile.projects.map(v=>
+  `<div class="item"><div><b>${escapeHTML(v.name)}</b><p class="muted">${escapeHTML(v.desc)}</p></div></div>`).join("");
+
+ $("viewEducation").innerHTML = profile.education.map(v=>
+  `<div class="item"><div><b>${escapeHTML(v.name)}</b><p class="muted">${escapeHTML(v.college)}</p></div></div>`).join("");
+
+ const links = [
+  ["LinkedIn",profile.linkedin],
+  ["GitHub",profile.github],
+  ["Portfolio",profile.website]
+ ];
+ $("viewLinks").innerHTML = links.filter(v=>v[1]).map(v=>
+  `<p style="margin:10px 0"><b>${v[0]}:</b> <a href="${escapeHTML(v[1])}" target="_blank" rel="noopener">${escapeHTML(v[1])}</a></p>`
+ ).join("");
+
+ $("resumeCard").classList.toggle("hidden",!profile.resume);
+
+ createQR();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function createQR(){
+ $("qrcode").innerHTML = "";
+
+ // Demo sharing: profile data is placed in the URL.
+ // Do not put private information in this demo QR.
+ const publicProfile = {...profile};
+ delete publicProfile.resume;
+ const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(publicProfile))));
+ profileLink = location.origin + location.pathname + "#profile=" + encoded;
+
+ if(typeof QRCode === "undefined"){
+  $("qrcode").textContent = "QR library could not load. Connect to the internet and refresh.";
+  return;
+ }
+
+ new QRCode($("qrcode"),{
+  text:profileLink,
+  width:190,
+  height:190,
+  correctLevel:QRCode.CorrectLevel.L
+ });
+}
+
+function downloadQR(){
+ const img = $("qrcode").querySelector("img");
+ const canvas = $("qrcode").querySelector("canvas");
+ let url = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+ if(!url) return alert("QR code not available.");
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = "NTITY-QR.png";
+ a.click();
+}
+
+async function copyProfileLink(){
+ try{
+  await navigator.clipboard.writeText(profileLink);
+  alert("Profile link copied.");
+ }catch(e){
+  prompt("Copy your profile link:",profileLink);
+ }
+}
+
+function downloadResume(){
+ if(!profile.resume) return alert("No resume uploaded.");
+
+ const savedPassword = localStorage.getItem("ntity_resume_password") || "";
+ if(savedPassword){
+  const entered = prompt("Enter resume download password:");
+  if(entered === null) return;
+  if(entered !== savedPassword) return alert("Incorrect password.");
+ }
+
+ const a = document.createElement("a");
+ a.href = profile.resume;
+ a.download = profile.resumeName || "NTITY-Resume.pdf";
+ a.click();
+}
+
+function editProfile(){
+ $("result").classList.add("hidden");
+ $("builder").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function newProfile(){
+ if(!confirm("Start a new profile? Current profile data on this device will be cleared.")) return;
+ localStorage.removeItem("ntity_profile");
+ localStorage.removeItem("ntity_resume_password");
+ location.hash = "";
+ location.reload();
+}
+
+function loadSavedProfile(){
+ const saved = localStorage.getItem("ntity_profile");
+ if(saved){
+  try{
+   profile = JSON.parse(saved);
+   $("fullName").value = profile.name || "";
+   $("jobTitle").value = profile.title || "";
+   $("profileLocation").value = profile.location || "";
+   $("about").value = profile.about || "";
+   $("availability").value = profile.availability || "";
+   $("linkedin").value = profile.linkedin || "";
+   $("github").value = profile.github || "";
+   $("website").value = profile.website || "";
+   $("photoPreview").src = profile.photo || "https://via.placeholder.com/100";
+   $("resumePassword").value = localStorage.getItem("ntity_resume_password") || "";
+   renderBuilderLists();
+  }catch(e){}
+ }
+
+ // QR link viewer
+ if(location.hash.startsWith("#profile=")){
+  try{
+   const encoded = location.hash.substring(9);
+   profile = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+   profile.resume = "";
+   showProfile();
+   $("resumeCard").classList.add("hidden");
+  }catch(e){
+   alert("Invalid profile link.");
+  }
+ }
+}
+
+loadSavedProfile();
 </script>
-</body></html>
+
+</body>
+</html>
