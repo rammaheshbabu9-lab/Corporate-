@@ -3,384 +3,304 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NTITY — Digital Identity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTITY | One Identity</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{
-  --red:#d7192d;
-  --red2:#f04452;
-  --navy:#17233d;
-  --muted:#778197;
-  --bg:#f5f6fa;
-  --white:#fff;
-  --border:#e9ebf1;
-  --green:#159b62;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--navy);
-  font-family:Arial,Helvetica,sans-serif;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{max-width:480px;min-height:100vh;margin:auto;background:#fff;position:relative;padding-bottom:82px;box-shadow:0 0 30px #15213b12}
-header{
-  height:70px;background:white;display:flex;align-items:center;
-  justify-content:space-between;padding:0 18px;
-  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;
-}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{
-  width:43px;height:43px;border-radius:50%;
-  background:linear-gradient(145deg,#ff4b56,#c90020);
-  color:white;display:grid;place-items:center;font-size:26px;
-  font-weight:900;box-shadow:0 4px 12px #d7192d40;
-}
-.brand-name{font-size:23px;font-weight:900;letter-spacing:-1px}
-.tagline{font-size:9px;color:var(--muted);margin-top:2px}
-.icon-btn{border:0;background:#fff;font-size:22px;color:var(--navy)}
-main{padding:18px}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:22px;margin:5px 0 7px}
-h3{font-size:16px;margin:0}
-.sub{color:var(--muted);font-size:13px;line-height:1.5}
-.welcome{
-  padding:20px;border-radius:20px;color:white;
-  background:linear-gradient(120deg,#c90020,#f04452);
-  position:relative;overflow:hidden;
-}
-.welcome:after{
-  content:"N";position:absolute;right:12px;top:-27px;
-  font-size:130px;font-weight:900;color:#ffffff16;
-}
-.welcome h2{font-size:21px}
-.welcome p{font-size:13px;color:#ffe5e8;margin:7px 0 0}
-.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
-.quick{
-  padding:17px 14px;border:1px solid var(--border);
-  border-radius:17px;background:#fff;text-align:left;
-}
-.quick .ico{font-size:27px;color:var(--red)}
-.quick strong{display:block;margin-top:9px;font-size:14px}
-.quick small{color:var(--muted);display:block;margin-top:4px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}
-.section-head button{border:0;background:none;color:var(--red);font-weight:700}
-.categories{display:grid;gap:10px}
-.category{
-  width:100%;display:flex;align-items:center;gap:13px;
-  padding:14px;border:1px solid var(--border);border-radius:15px;
-  background:#fff;text-align:left;color:var(--navy);
-}
-.cat-icon{
-  width:45px;height:45px;border-radius:13px;
-  background:#fff0f1;display:grid;place-items:center;
-  font-size:22px;color:var(--red);flex-shrink:0;
-}
-.cat-info{flex:1}
-.cat-info strong{display:block;font-size:14px}
-.cat-info small{display:block;color:var(--muted);margin-top:4px}
-.arrow{font-size:21px;color:#9aa2b1}
-.card{
-  background:white;border:1px solid var(--border);
-  border-radius:18px;padding:17px;margin-top:14px;
-}
-.primary{
-  background:var(--red);color:white;border:0;border-radius:13px;
-  padding:14px 18px;font-weight:700;width:100%;
-  box-shadow:0 5px 13px #d7192d25;
-}
-.secondary{
-  background:#fff0f1;color:var(--red);border:1px solid #ffd5d9;
-  border-radius:12px;padding:11px 14px;font-weight:700;
-}
-.doc{
-  display:flex;align-items:center;gap:11px;padding:13px 0;
-  border-bottom:1px solid var(--border);
-}
-.doc:last-child{border-bottom:0}
-.doc-icon{
-  width:42px;height:42px;border-radius:12px;background:#fff0f1;
-  display:grid;place-items:center;color:var(--red);font-size:20px;
-}
-.doc-info{flex:1;min-width:0}
-.doc-info strong{font-size:13px;display:block}
-.doc-info small{font-size:11px;color:var(--muted);display:block;margin-top:5px}
-.doc-actions{display:flex;gap:6px}
-.doc-actions button{
-  border:0;background:#f3f4f8;border-radius:9px;padding:8px;
-}
-label{font-size:13px;font-weight:700;display:block;margin:14px 0 7px}
-input,select,textarea{
-  width:100%;padding:13px;border:1px solid #dfe3eb;
-  border-radius:11px;outline:none;background:white;color:var(--navy);
-}
-input:focus,select:focus,textarea:focus{border-color:var(--red)}
-textarea{min-height:85px;resize:vertical}
-.upload{
-  border:1.5px dashed #f08b95;background:#fff8f8;
-  border-radius:14px;padding:24px 12px;text-align:center;
-  color:var(--red);font-size:14px;
-}
-.upload input{border:0;padding:10px 0}
-.profile{text-align:center}
-.avatar{
-  width:82px;height:82px;border-radius:50%;
-  background:#fff0f1;color:var(--red);display:grid;
-  place-items:center;font-size:35px;margin:8px auto 12px;
-}
-.qr{
-  width:180px;height:180px;margin:15px auto;
-  border:1px solid var(--border);border-radius:15px;
-  display:grid;place-items:center;background:#fafafa;
-  color:var(--muted);font-size:13px;padding:15px;text-align:center;
-}
-.notice{
-  padding:13px;border-radius:12px;background:#f0faf5;
-  color:#168653;font-size:12px;line-height:1.5;margin-top:15px;
-}
-.bottom{
-  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:min(480px,100%);height:70px;background:#fff;
-  border-top:1px solid var(--border);display:flex;
-  justify-content:space-around;align-items:center;z-index:8;
-}
-.bottom button{
-  border:0;background:none;color:#8991a2;font-size:11px;
-  display:grid;gap:4px;justify-items:center;min-width:55px;
-}
-.bottom button span{font-size:21px}
-.bottom button.active{color:var(--red);font-weight:700}
-.bottom .upload-nav span{
-  background:var(--red);color:#fff;width:39px;height:39px;
-  border-radius:50%;display:grid;place-items:center;font-size:25px;
-}
-.modal{
-  display:none;position:fixed;inset:0;background:#11182780;
-  z-index:20;align-items:center;justify-content:center;padding:18px;
-}
-.modal.show{display:flex}
-.modal-box{
-  background:#fff;border-radius:20px;padding:22px;
-  width:100%;max-width:420px;max-height:85vh;overflow:auto;
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.close{border:0;background:#f2f3f6;border-radius:50%;width:32px;height:32px}
-.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
-@media(min-width:600px){
-  body{padding:20px 0}
-  .app{border-radius:22px;overflow:hidden}
-  .bottom{bottom:20px;border-radius:0 0 22px 22px}
-}
+body{margin:0;background:#f5f6fa;color:#172033;font-family:Arial,sans-serif}
+header{background:#fff;padding:16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+.logo{width:42px;height:42px;border-radius:50%;background:#d71935;color:white;display:grid;place-items:center;font-size:25px;font-weight:bold}
+.brand{font-size:23px;font-weight:800;letter-spacing:1px}
+.brand small{display:block;font-size:9px;color:#777;letter-spacing:1.4px;margin-top:3px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 3px 15px #15213b0b}
+h2{font-size:18px;margin:0 0 15px}
+input,textarea{width:100%;padding:13px;border:1px solid #e0e3e9;border-radius:10px;margin:6px 0 12px;font-size:14px;background:#fff}
+button{border:0;border-radius:10px;padding:12px 16px;background:#d71935;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#fce9ed;color:#bd1630}
+button.dark{background:#18243b}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.category{border:1px solid #eee;border-radius:13px;padding:15px;cursor:pointer;background:#fff}
+.category b{display:block;margin-bottom:6px}
+.category span{font-size:12px;color:#888}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.muted{font-size:12px;color:#858b98}
+.file{border:1px solid #eee;padding:12px;border-radius:11px;margin:9px 0}
+.file a{color:#d71935;text-decoration:none;font-weight:bold}
+#qrcode{display:flex;justify-content:center;margin:15px}
+.hidden{display:none}
+#status{font-size:13px;color:#d71935;margin:10px 0}
+footer{text-align:center;color:#999;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
-<div class="app">
 <header>
-  <div class="brand">
-    <div class="logo">N</div>
-    <div>
-      <div class="brand-name">NTITY</div>
-      <div class="tagline">ONE IDENTITY. EVERY OPPORTUNITY.</div>
-    </div>
-  </div>
-  <button class="icon-btn" onclick="alert('Notifications')">♧</button>
+ <div class="logo">N</div>
+ <div class="brand">NTITY<small>ONE IDENTITY. EVERY OPPORTUNITY.</small></div>
 </header>
 
 <main>
-<section class="page active" id="home">
-  <div class="welcome">
-    <h2>Welcome to NTITY</h2>
-    <p>Your documents. Your identity. One secure place.</p>
-  </div>
-  <div class="quick-grid">
-    <button class="quick" onclick="showPage('docs')">
-      <div class="ico">▣</div><strong>My Documents</strong>
-      <small>Manage your documents</small>
-    </button>
-    <button class="quick" onclick="showPage('profile')">
-      <div class="ico">▦</div><strong>My QR</strong>
-      <small>Digital identity</small>
-    </button>
-  </div>
-  <div class="section-head">
-    <h3>Your 5 Categories</h3>
-    <span class="sub">Private by default</span>
-  </div>
-  <div class="categories" id="homeCategories"></div>
-  <div class="notice">🔒 Your documents should remain private. Share only what you choose.</div>
-</section>
+ <div id="status">Connecting securely...</div>
 
-<section class="page" id="category">
-  <button class="secondary" onclick="showPage('home')">← Back</button>
-  <div class="card">
-    <div class="cat-icon" id="categoryIcon">▣</div>
-    <h2 id="categoryTitle">Documents</h2>
-    <p class="sub" id="categoryDesc"></p>
-    <button class="primary" onclick="openUpload()">＋ Add Document</button>
+ <section class="card">
+  <div class="row">
+   <h2>My Digital Identity</h2>
+   <span class="muted">NTITY ID</span>
   </div>
-  <div class="section-head"><h3>My Documents</h3></div>
-  <div class="card" id="categoryDocs"></div>
-</section>
+  <input id="name" placeholder="Full Name">
+  <input id="headline" placeholder="Professional Headline">
+  <input id="location" placeholder="Location">
+  <input id="skills" placeholder="Skills (Java, SQL, etc.)">
+  <textarea id="about" placeholder="About me"></textarea>
+  <input id="website" placeholder="Website / Portfolio URL">
+  <input id="linkedin" placeholder="LinkedIn URL">
+  <label class="muted"><input id="publicProfile" type="checkbox" checked style="width:auto"> Allow my basic profile to appear through QR</label>
+  <button onclick="saveProfile()">Save Profile</button>
+ </section>
 
-<section class="page" id="docs">
+ <section class="card">
+  <div class="row">
+   <h2>My Identity QR</h2>
+   <button class="secondary" onclick="makeQR()">Refresh QR</button>
+  </div>
+  <div id="qrcode"></div>
+  <p class="muted" style="text-align:center">QR shares your public profile only. Private documents are never included.</p>
+  <button class="dark" onclick="shareProfile()">Share Profile Link</button>
+ </section>
+
+ <section class="card">
   <h2>My Documents</h2>
-  <p class="sub">All your important documents in one place.</p>
-  <div class="categories" id="allCategories"></div>
-  <div class="notice">🔐 Documents are private in this demo. Real cloud security requires backend access rules.</div>
-</section>
-
-<section class="page" id="upload">
-  <button class="secondary" onclick="showPage('home')">← Back</button>
-  <h2 style="margin-top:20px">Add Document</h2>
-  <p class="sub">Upload your important document.</p>
-  <form id="uploadForm">
-    <label>Document Category *</label>
-    <select id="docCategory" required></select>
-    <label>Document Name *</label>
-    <input id="docName" placeholder="Example: Aadhaar Card" required>
-    <label>Upload File *</label>
-    <div class="upload">
-      <div style="font-size:30px">⇧</div>
-      <strong>Choose your document</strong>
-      <div class="sub">PDF, JPG, PNG</div>
-      <input type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png" required>
-    </div>
-    <label>Description</label>
-    <textarea id="docDescription" placeholder="Enter description (optional)"></textarea>
-    <p class="sub">Demo only: the selected file is not uploaded to secure cloud storage.</p>
-    <button class="primary" type="submit" style="margin-top:15px">Save Document</button>
-  </form>
-</section>
-
-<section class="page" id="profile">
-  <h2>My Profile</h2>
-  <div class="card profile">
-    <div class="avatar">👤</div>
-    <h2 id="profileName">Your Name</h2>
-    <p class="sub">NTITY Digital Identity</p>
-    <label style="text-align:left">Your Name</label>
-    <input id="nameInput" placeholder="Enter your name">
-    <label style="text-align:left">Email</label>
-    <input id="emailInput" type="email" placeholder="Enter email">
-    <button class="primary" style="margin-top:14px" onclick="saveProfile()">Save Profile</button>
-    <div class="section-head"><h3>My QR Code</h3></div>
-    <div class="qr">QR will be generated after public profile setup.</div>
-    <p class="sub">A real QR must point to a secure public profile URL.</p>
+  <div class="grid">
+   <div class="category" onclick="selectCategory('home')"><b>🏠 HOME DOC</b><span>Personal documents</span></div>
+   <div class="category" onclick="selectCategory('study')"><b>🎓 STUDY DOC</b><span>Education records</span></div>
+   <div class="category" onclick="selectCategory('job')"><b>💼 JOB DOC</b><span>Resume and experience</span></div>
+   <div class="category" onclick="selectCategory('business')"><b>🏢 BUSINESS DOC</b><span>Business records</span></div>
+   <div class="category" onclick="selectCategory('main')"><b>📁 MAIN DOC</b><span>Other important files</span></div>
   </div>
-</section>
+ </section>
 
-<section class="page" id="security">
-  <h2>Security</h2>
-  <div class="card">
-    <h3>Resume Password</h3>
-    <p class="sub">Password-protected resume downloads require server-side verification.</p>
-    <button class="primary" onclick="openPassword()">Preview Password Dialog</button>
-  </div>
-  <div class="card">
-    <h3>Privacy</h3>
-    <p class="sub">Keep sensitive documents private. Do not publish Aadhaar, PAN or personal certificates through a public QR code.</p>
-  </div>
-</section>
+ <section class="card">
+  <h2 id="selectedTitle">Select a Document Category</h2>
+  <input id="docName" placeholder="Document Name">
+  <input id="docDescription" placeholder="Description (optional)">
+  <input id="docFile" type="file" accept=".pdf,image/*">
+  <button onclick="uploadDocument()">Upload Document</button>
+  <div id="documents"></div>
+ </section>
+
+ <footer>NTITY • Secure Digital Identity & Document Wallet</footer>
 </main>
 
-<nav class="bottom">
-  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
-  <button data-page="docs" onclick="showPage('docs')"><span>▤</span>Docs</button>
-  <button class="upload-nav" data-page="upload" onclick="openUpload()"><span>＋</span>Upload</button>
-  <button data-page="profile" onclick="showPage('profile')"><span>♙</span>Profile</button>
-  <button data-page="security" onclick="showPage('security')"><span>⚙</span>More</button>
-</nav>
-</div>
-
-<div class="modal" id="passwordModal">
-  <div class="modal-box">
-    <div class="modal-head"><h3>Resume Download</h3><button class="close" onclick="closePassword()">✕</button></div>
-    <p class="sub">Enter your password to continue.</p>
-    <label>Password</label>
-    <input type="password" id="resumePassword" placeholder="Enter password">
-    <button class="primary" style="margin-top:15px" onclick="alert('Connect secure server-side password verification first.')">Continue</button>
-  </div>
-</div>
-
 <script>
-const categories = [
- {id:'home',name:'HOME DOC',icon:'⌂',desc:'Family & Personal Documents'},
- {id:'study',name:'STUDY DOC',icon:'🎓',desc:'Education Certificates'},
- {id:'job',name:'JOB DOC',icon:'▣',desc:'Resume & Job Documents'},
- {id:'business',name:'BUSINESS DOC',icon:'▦',desc:'Business & GST Documents'},
- {id:'main',name:'MAIN DOC',icon:'★',desc:'Other Important Documents'}
-];
+const SUPABASE_URL = "https://eaowxilhfzyukzetgqxo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let documents = [];
-let currentCategory = 'home';
+let user = null;
+let category = "";
+const bucket = "ntity-documents";
 
-function categoryCard(c){
- return `<button class="category" onclick="openCategory('${c.id}')">
-  <div class="cat-icon">${c.icon}</div>
-  <div class="cat-info"><strong>${c.name}</strong><small>${c.desc}</small></div>
-  <span class="arrow">›</span>
- </button>`;
+function message(t){
+ document.getElementById("status").textContent=t;
 }
-function renderCategories(){
- document.getElementById('homeCategories').innerHTML=categories.map(categoryCard).join('');
- document.getElementById('allCategories').innerHTML=categories.map(categoryCard).join('');
- document.getElementById('docCategory').innerHTML=categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+
+async function start(){
+ try{
+  let {data:{session},error} = await db.auth.getSession();
+  if(error) throw error;
+  if(!session){
+   const result = await db.auth.signInAnonymously();
+   if(result.error) throw result.error;
+   session = result.data.session;
+  }
+  user = session.user;
+  message("Secure session connected");
+  await loadProfile();
+  const params = new URLSearchParams(location.search);
+  if(params.get("p")){
+   await showPublicProfile(params.get("p"));
+  }
+ }catch(e){
+  message("Connection error: "+e.message);
+ }
 }
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- window.scrollTo(0,0);
+
+async function loadProfile(){
+ const {data,error} = await db.from("nty_profiles")
+  .select("*").eq("user_id",user.id).maybeSingle();
+ if(error) throw error;
+ if(data){
+  name.value=data.full_name||"";
+  headline.value=data.headline||"";
+  location.value=data.location||"";
+  skills.value=data.skills||"";
+  about.value=data.about||"";
+  website.value=data.website||"";
+  linkedin.value=data.linkedin||"";
+  publicProfile.checked=data.is_public;
+ }
+ makeQR();
 }
-function openCategory(id){
- currentCategory=id;
- const c=categories.find(x=>x.id===id);
- document.getElementById('categoryTitle').textContent=c.name;
- document.getElementById('categoryIcon').textContent=c.icon;
- document.getElementById('categoryDesc').textContent=c.desc;
- document.getElementById('categoryDocs').innerHTML=renderDocs(id);
- showPage('category');
+
+async function saveProfile(){
+ if(!user)return alert("Secure session is not ready");
+ const payload={
+  user_id:user.id,
+  full_name:name.value.trim(),
+  headline:headline.value.trim(),
+  location:location.value.trim(),
+  skills:skills.value.trim(),
+  about:about.value.trim(),
+  website:website.value.trim(),
+  linkedin:linkedin.value.trim(),
+  is_public:publicProfile.checked,
+  updated_at:new Date().toISOString()
+ };
+ const {error}=await db.from("nty_profiles").upsert(payload,{onConflict:"user_id"});
+ if(error)return alert(error.message);
+ alert("Profile saved successfully");
+ makeQR();
 }
-function renderDocs(id){
- const list=documents.filter(d=>d.category===id);
- if(!list.length)return '<div class="empty">No documents added yet.<br>Tap Add Document to begin.</div>';
- return list.map((d,i)=>`<div class="doc">
-  <div class="doc-icon">▤</div>
-  <div class="doc-info"><strong>${escapeHTML(d.name)}</strong><small>${escapeHTML(d.fileName)}</small></div>
-  <div class="doc-actions"><button onclick="alert('Demo file preview only')">◉</button><button onclick="alert('Connect cloud storage to download')">↓</button></div>
- </div>`).join('');
+
+function makeQR(){
+ const box=document.getElementById("qrcode");
+ box.innerHTML="";
+ if(!user)return;
+ const url=location.origin+location.pathname+"?p="+encodeURIComponent(user.id);
+ new QRCode(box,{text:url,width:180,height:180});
 }
-function openUpload(){
- document.getElementById('docCategory').value=currentCategory;
- showPage('upload');
+
+async function shareProfile(){
+ if(!user)return;
+ const url=location.origin+location.pathname+"?p="+encodeURIComponent(user.id);
+ if(navigator.share){
+  try{await navigator.share({title:"My NTITY Profile",url});}catch(e){}
+ }else{
+  await navigator.clipboard.writeText(url);
+  alert("Profile link copied");
+ }
 }
-document.getElementById('uploadForm').addEventListener('submit',e=>{
- e.preventDefault();
- const file=document.getElementById('docFile').files[0];
- if(!file)return;
- documents.push({
-  category:document.getElementById('docCategory').value,
-  name:document.getElementById('docName').value.trim(),
-  fileName:file.name
+
+async function showPublicProfile(id){
+ const {data,error}=await db.from("nty_profiles")
+  .select("full_name,headline,location,skills,about,website,linkedin,is_public")
+  .eq("user_id",id).eq("is_public",true).maybeSingle();
+ if(error||!data){
+  message("Public profile not found or private");
+  return;
+ }
+ document.querySelectorAll("main > section").forEach(x=>x.classList.add("hidden"));
+ const panel=document.createElement("section");
+ panel.className="card";
+ panel.innerHTML="<h2>NTITY Public Profile</h2>";
+ const fields=[
+  ["Name",data.full_name],["Headline",data.headline],
+  ["Location",data.location],["Skills",data.skills],
+  ["About",data.about],["Website",data.website],
+  ["LinkedIn",data.linkedin]
+ ];
+ fields.forEach(([label,value])=>{
+  if(value){
+   const p=document.createElement("p");
+   p.textContent=label+": "+value;
+   panel.appendChild(p);
+  }
  });
- alert('Document details added to this demo session.');
- e.target.reset();
- currentCategory=documents[documents.length-1].category;
- openCategory(currentCategory);
-});
-function saveProfile(){
- const name=document.getElementById('nameInput').value.trim();
- if(!name){alert('Please enter your name.');return;}
- document.getElementById('profileName').textContent=name;
- alert('Profile updated in this demo session.');
+ document.querySelector("main").prepend(panel);
+ message("Viewing public NTITY profile");
 }
-function openPassword(){document.getElementById('passwordModal').classList.add('show')}
-function closePassword(){document.getElementById('passwordModal').classList.remove('show')}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function selectCategory(c){
+ category=c;
+ document.getElementById("selectedTitle").textContent=c.toUpperCase()+" DOC";
+ loadDocuments();
 }
-renderCategories();
+
+async function uploadDocument(){
+ if(!user)return alert("Session not ready");
+ if(!category)return alert("Select a category first");
+ const file=document.getElementById("docFile").files[0];
+ if(!file)return alert("Choose a file");
+ if(file.size>20*1024*1024)return alert("Maximum file size is 20 MB");
+ if(!file.type.startsWith("image/")&&file.type!=="application/pdf")
+  return alert("Only PDF and images are allowed");
+
+ const id=crypto.randomUUID();
+ const path=user.id+"/"+id+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ message("Uploading document...");
+ const upload=await db.storage.from(bucket).upload(path,file,{upsert:false});
+ if(upload.error)return alert(upload.error.message);
+
+ const {error}=await db.from("documents").insert({
+  user_id:user.id,
+  file_name:file.name,
+  storage_path:path,
+  file_type:file.type,
+  file_size:file.size,
+  category:category,
+  document_name:document.getElementById("docName").value.trim()||file.name,
+  description:document.getElementById("docDescription").value.trim()
+ });
+ if(error){
+  await db.storage.from(bucket).remove([path]);
+  return alert(error.message);
+ }
+ document.getElementById("docFile").value="";
+ document.getElementById("docName").value="";
+ document.getElementById("docDescription").value="";
+ message("Document uploaded successfully");
+ loadDocuments();
+}
+
+async function loadDocuments(){
+ if(!user||!category)return;
+ const box=document.getElementById("documents");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("documents").select("*")
+  .eq("user_id",user.id).eq("category",category)
+  .order("created_at",{ascending:false});
+ if(error){box.textContent=error.message;return;}
+ box.innerHTML="";
+ if(!data.length){box.textContent="No documents uploaded yet.";return;}
+ data.forEach(file=>{
+  const div=document.createElement("div");
+  div.className="file";
+  const title=document.createElement("b");
+  title.textContent=file.document_name||file.file_name;
+  const info=document.createElement("p");
+  info.className="muted";
+  info.textContent=file.file_name+" • "+Math.ceil(file.file_size/1024)+" KB";
+  const view=document.createElement("button");
+  view.textContent="View / Download";
+  view.onclick=()=>openFile(file);
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="secondary";
+  del.onclick=()=>deleteFile(file);
+  div.append(title,info,view,del);
+  box.appendChild(div);
+ });
+}
+
+async function openFile(file){
+ const {data,error}=await db.storage.from(bucket).createSignedUrl(file.storage_path,120);
+ if(error)return alert(error.message);
+ window.open(data.signedUrl,"_blank");
+}
+
+async function deleteFile(file){
+ if(!confirm("Delete this document permanently?"))return;
+ const removed=await db.storage.from(bucket).remove([file.storage_path]);
+ if(removed.error)return alert(removed.error.message);
+ const {error}=await db.from("documents").delete().eq("id",file.id).eq("user_id",user.id);
+ if(error)return alert(error.message);
+ loadDocuments();
+}
+
+start();
 </script>
 </body>
 </html>
