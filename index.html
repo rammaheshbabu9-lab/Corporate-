@@ -3,304 +3,282 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NTITY | One Identity</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>PROMPTING — Think Better. Prompt Smarter.</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f6fa;color:#172033;font-family:Arial,sans-serif}
-header{background:#fff;padding:16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
-.logo{width:42px;height:42px;border-radius:50%;background:#d71935;color:white;display:grid;place-items:center;font-size:25px;font-weight:bold}
-.brand{font-size:23px;font-weight:800;letter-spacing:1px}
-.brand small{display:block;font-size:9px;color:#777;letter-spacing:1.4px;margin-top:3px}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 3px 15px #15213b0b}
-h2{font-size:18px;margin:0 0 15px}
-input,textarea{width:100%;padding:13px;border:1px solid #e0e3e9;border-radius:10px;margin:6px 0 12px;font-size:14px;background:#fff}
-button{border:0;border-radius:10px;padding:12px 16px;background:#d71935;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#fce9ed;color:#bd1630}
-button.dark{background:#18243b}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.category{border:1px solid #eee;border-radius:13px;padding:15px;cursor:pointer;background:#fff}
-.category b{display:block;margin-bottom:6px}
-.category span{font-size:12px;color:#888}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.muted{font-size:12px;color:#858b98}
-.file{border:1px solid #eee;padding:12px;border-radius:11px;margin:9px 0}
-.file a{color:#d71935;text-decoration:none;font-weight:bold}
-#qrcode{display:flex;justify-content:center;margin:15px}
-.hidden{display:none}
-#status{font-size:13px;color:#d71935;margin:10px 0}
-footer{text-align:center;color:#999;font-size:11px;padding:25px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:#111;background:#fff}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.header{height:68px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1.5px}
+.logo-o{display:inline-block;width:17px;height:17px;border:3px solid #111;border-right-color:transparent;border-radius:50%;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.header-label{font-size:10px;border:1px solid #ddd;border-radius:30px;padding:9px 13px;letter-spacing:1px;font-weight:bold}
+main{max-width:850px;margin:auto;padding:65px 20px 30px}
+.hero{text-align:center}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:bold;color:#888}
+h1{font-size:clamp(42px,7vw,65px);line-height:1.08;letter-spacing:-3px;margin:22px 0 15px}
+.subtitle{font-size:14px;color:#777;line-height:1.7}
+.inputbox{margin-top:35px;border:1px solid #ddd;border-radius:15px;padding:18px;text-align:left;box-shadow:0 8px 30px #00000008}
+textarea{width:100%;border:0;outline:0;resize:vertical;min-height:115px;font-size:15px;line-height:1.7}
+textarea::placeholder{color:#aaa}
+.inputbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:14px;gap:10px}
+.count{font-size:11px;color:#888}
+.primary{background:#111;color:white;border:0;border-radius:8px;padding:13px 19px;font-size:12px;font-weight:bold}
+.primary:disabled{opacity:.5;cursor:wait}
+.section{margin-top:35px}
+.section-title{font-size:13px;font-weight:bold;margin-bottom:14px}
+.chips,.modes{display:flex;flex-wrap:wrap;gap:9px}
+.chip,.mode{background:white;border:1px solid #e5e5e5;border-radius:8px;padding:11px 14px;font-size:12px}
+.chip.active,.mode.active{background:#111;color:white;border-color:#111}
+.result{margin-top:45px}
+.resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.resulttop h2{font-size:26px;margin-top:8px}
+.resultcard{border:1px solid #e8e8e8;background:#fafafa;border-radius:12px;padding:22px}
+.meta{display:flex;justify-content:space-between;gap:10px;color:#888;font-size:10px;font-weight:bold;letter-spacing:1px;margin-bottom:18px}
+.output{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.secondary{background:white;border:1px solid #ddd;border-radius:8px;padding:11px 15px;font-size:12px;font-weight:bold}
+.actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.status{font-size:12px;color:#666;margin-top:12px;min-height:18px}
+.error{color:#b00020;font-size:12px;margin-top:10px}
+.hidden{display:none!important}
+.features{margin-top:70px;border-top:1px solid #eee;padding-top:30px}
+.features h2{text-align:center;font-size:22px;margin-bottom:23px}
+.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{border:1px solid #eee;border-radius:11px;padding:18px}
+.feature h3{font-size:13px;margin:12px 0 7px}
+.feature p{font-size:12px;color:#777;line-height:1.7}
+footer{border-top:1px solid #eee;margin-top:55px;padding:22px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#888}
+@media(max-width:600px){
+.header{padding:0 17px}
+main{padding:52px 16px 25px}
+h1{letter-spacing:-2px}
+.inputbox{padding:13px}
+.primary{padding:12px}
+.featuregrid{grid-template-columns:1fr}
+footer{flex-direction:column;text-align:center}
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">N</div>
- <div class="brand">NTITY<small>ONE IDENTITY. EVERY OPPORTUNITY.</small></div>
+
+<header class="header">
+<div class="logo">PR<span class="logo-o"></span>MPTING</div>
+<span class="header-label">AI PROMPT STUDIO</span>
 </header>
 
 <main>
- <div id="status">Connecting securely...</div>
+<section class="hero">
+<div class="eyebrow">YOUR PERSONAL AI PROMPT ENGINEER</div>
+<h1>What do you want<br>to create?</h1>
+<p class="subtitle">Describe your idea. Let AI transform it into a powerful prompt.</p>
 
- <section class="card">
-  <div class="row">
-   <h2>My Digital Identity</h2>
-   <span class="muted">NTITY ID</span>
-  </div>
-  <input id="name" placeholder="Full Name">
-  <input id="headline" placeholder="Professional Headline">
-  <input id="location" placeholder="Location">
-  <input id="skills" placeholder="Skills (Java, SQL, etc.)">
-  <textarea id="about" placeholder="About me"></textarea>
-  <input id="website" placeholder="Website / Portfolio URL">
-  <input id="linkedin" placeholder="LinkedIn URL">
-  <label class="muted"><input id="publicProfile" type="checkbox" checked style="width:auto"> Allow my basic profile to appear through QR</label>
-  <button onclick="saveProfile()">Save Profile</button>
- </section>
+<div class="inputbox">
+<textarea id="idea" maxlength="5000" placeholder="Describe your idea here...&#10;&#10;Example: I want to build a modern ecommerce website for village customers."></textarea>
+<div class="inputbottom">
+<span class="count" id="count">0 / 5000</span>
+<button class="primary" id="generate">Generate with AI ↗</button>
+</div>
+</div>
+<div class="error" id="error"></div>
+</section>
 
- <section class="card">
-  <div class="row">
-   <h2>My Identity QR</h2>
-   <button class="secondary" onclick="makeQR()">Refresh QR</button>
-  </div>
-  <div id="qrcode"></div>
-  <p class="muted" style="text-align:center">QR shares your public profile only. Private documents are never included.</p>
-  <button class="dark" onclick="shareProfile()">Share Profile Link</button>
- </section>
+<section class="section">
+<div class="section-title">Choose category</div>
+<div class="chips" id="categories">
+<button class="chip active" data-value="General">✳ General</button>
+<button class="chip" data-value="Coding">⌘ Coding</button>
+<button class="chip" data-value="Image Generation">▧ Image</button>
+<button class="chip" data-value="Video Creation">▷ Video</button>
+<button class="chip" data-value="Business">◈ Business</button>
+<button class="chip" data-value="Content Writing">✎ Writing</button>
+<button class="chip" data-value="Marketing">↗ Marketing</button>
+</div>
+</section>
 
- <section class="card">
-  <h2>My Documents</h2>
-  <div class="grid">
-   <div class="category" onclick="selectCategory('home')"><b>🏠 HOME DOC</b><span>Personal documents</span></div>
-   <div class="category" onclick="selectCategory('study')"><b>🎓 STUDY DOC</b><span>Education records</span></div>
-   <div class="category" onclick="selectCategory('job')"><b>💼 JOB DOC</b><span>Resume and experience</span></div>
-   <div class="category" onclick="selectCategory('business')"><b>🏢 BUSINESS DOC</b><span>Business records</span></div>
-   <div class="category" onclick="selectCategory('main')"><b>📁 MAIN DOC</b><span>Other important files</span></div>
-  </div>
- </section>
+<section class="section">
+<div class="section-title">Prompt style</div>
+<div class="modes" id="modes">
+<button class="mode active" data-value="Simple">Simple</button>
+<button class="mode" data-value="Professional">Professional</button>
+<button class="mode" data-value="Advanced">Advanced</button>
+</div>
+</section>
 
- <section class="card">
-  <h2 id="selectedTitle">Select a Document Category</h2>
-  <input id="docName" placeholder="Document Name">
-  <input id="docDescription" placeholder="Description (optional)">
-  <input id="docFile" type="file" accept=".pdf,image/*">
-  <button onclick="uploadDocument()">Upload Document</button>
-  <div id="documents"></div>
- </section>
+<section class="result hidden" id="resultSection">
+<div class="resulttop">
+<div>
+<div class="eyebrow">AI GENERATED PROMPT</div>
+<h2>Ready to use.</h2>
+</div>
+<button class="primary" id="copy">Copy ↗</button>
+</div>
+<div class="resultcard">
+<div class="meta">
+<span>YOUR IMPROVED PROMPT</span>
+<span id="resultMode">GROQ AI</span>
+</div>
+<div class="output" id="output"></div>
+</div>
+<div class="actions">
+<button class="secondary" id="regenerate">↻ Regenerate</button>
+<button class="secondary" id="clear">Clear</button>
+</div>
+<div class="status" id="status"></div>
+</section>
 
- <footer>NTITY • Secure Digital Identity & Document Wallet</footer>
+<section class="features">
+<h2>A smarter way to prompt.</h2>
+<div class="featuregrid">
+<div class="feature">
+<div>✳</div><h3>AI powered</h3>
+<p>Transform your rough ideas using real AI.</p>
+</div>
+<div class="feature">
+<div>◈</div><h3>Multiple styles</h3>
+<p>Choose Simple, Professional or Advanced.</p>
+</div>
+<div class="feature">
+<div>↗</div><h3>Ready to use</h3>
+<p>Copy and use prompts with your favourite AI.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<span>© 2026 PROMPTING</span>
+<span>Think Better. Prompt Smarter.</span>
+<span>No login required</span>
+</footer>
 </main>
 
 <script>
-const SUPABASE_URL = "https://eaowxilhfzyukzetgqxo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z3xsADypaOjX8GEQEOLUdg_vbxynHRx";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const API_URL="https://prompting-api.rammaheshbabu9.workers.dev/";
 
-let user = null;
-let category = "";
-const bucket = "ntity-documents";
+let category="General";
+let mode="Simple";
+let currentPrompt="";
 
-function message(t){
- document.getElementById("status").textContent=t;
-}
+const idea=document.getElementById("idea");
+const generateBtn=document.getElementById("generate");
+const resultSection=document.getElementById("resultSection");
 
-async function start(){
- try{
-  let {data:{session},error} = await db.auth.getSession();
-  if(error) throw error;
-  if(!session){
-   const result = await db.auth.signInAnonymously();
-   if(result.error) throw result.error;
-   session = result.data.session;
-  }
-  user = session.user;
-  message("Secure session connected");
-  await loadProfile();
-  const params = new URLSearchParams(location.search);
-  if(params.get("p")){
-   await showPublicProfile(params.get("p"));
-  }
- }catch(e){
-  message("Connection error: "+e.message);
- }
-}
+idea.addEventListener("input",()=>{
+ document.getElementById("count").textContent=
+ idea.value.length+" / 5000";
+ document.getElementById("error").textContent="";
+});
 
-async function loadProfile(){
- const {data,error} = await db.from("nty_profiles")
-  .select("*").eq("user_id",user.id).maybeSingle();
- if(error) throw error;
- if(data){
-  name.value=data.full_name||"";
-  headline.value=data.headline||"";
-  location.value=data.location||"";
-  skills.value=data.skills||"";
-  about.value=data.about||"";
-  website.value=data.website||"";
-  linkedin.value=data.linkedin||"";
-  publicProfile.checked=data.is_public;
- }
- makeQR();
-}
+document.querySelectorAll(".chip").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  category=btn.dataset.value;
+ });
+});
 
-async function saveProfile(){
- if(!user)return alert("Secure session is not ready");
- const payload={
-  user_id:user.id,
-  full_name:name.value.trim(),
-  headline:headline.value.trim(),
-  location:location.value.trim(),
-  skills:skills.value.trim(),
-  about:about.value.trim(),
-  website:website.value.trim(),
-  linkedin:linkedin.value.trim(),
-  is_public:publicProfile.checked,
-  updated_at:new Date().toISOString()
- };
- const {error}=await db.from("nty_profiles").upsert(payload,{onConflict:"user_id"});
- if(error)return alert(error.message);
- alert("Profile saved successfully");
- makeQR();
-}
+document.querySelectorAll(".mode").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  mode=btn.dataset.value;
+ });
+});
 
-function makeQR(){
- const box=document.getElementById("qrcode");
- box.innerHTML="";
- if(!user)return;
- const url=location.origin+location.pathname+"?p="+encodeURIComponent(user.id);
- new QRCode(box,{text:url,width:180,height:180});
-}
+async function generatePrompt(){
+ const text=idea.value.trim();
+ const error=document.getElementById("error");
+ const status=document.getElementById("status");
 
-async function shareProfile(){
- if(!user)return;
- const url=location.origin+location.pathname+"?p="+encodeURIComponent(user.id);
- if(navigator.share){
-  try{await navigator.share({title:"My NTITY Profile",url});}catch(e){}
- }else{
-  await navigator.clipboard.writeText(url);
-  alert("Profile link copied");
- }
-}
-
-async function showPublicProfile(id){
- const {data,error}=await db.from("nty_profiles")
-  .select("full_name,headline,location,skills,about,website,linkedin,is_public")
-  .eq("user_id",id).eq("is_public",true).maybeSingle();
- if(error||!data){
-  message("Public profile not found or private");
+ if(text.length<3){
+  error.textContent="Please describe your idea in a little more detail.";
+  idea.focus();
   return;
  }
- document.querySelectorAll("main > section").forEach(x=>x.classList.add("hidden"));
- const panel=document.createElement("section");
- panel.className="card";
- panel.innerHTML="<h2>NTITY Public Profile</h2>";
- const fields=[
-  ["Name",data.full_name],["Headline",data.headline],
-  ["Location",data.location],["Skills",data.skills],
-  ["About",data.about],["Website",data.website],
-  ["LinkedIn",data.linkedin]
- ];
- fields.forEach(([label,value])=>{
-  if(value){
-   const p=document.createElement("p");
-   p.textContent=label+": "+value;
-   panel.appendChild(p);
-  }
- });
- document.querySelector("main").prepend(panel);
- message("Viewing public NTITY profile");
-}
 
-function selectCategory(c){
- category=c;
- document.getElementById("selectedTitle").textContent=c.toUpperCase()+" DOC";
- loadDocuments();
-}
-
-async function uploadDocument(){
- if(!user)return alert("Session not ready");
- if(!category)return alert("Select a category first");
- const file=document.getElementById("docFile").files[0];
- if(!file)return alert("Choose a file");
- if(file.size>20*1024*1024)return alert("Maximum file size is 20 MB");
- if(!file.type.startsWith("image/")&&file.type!=="application/pdf")
-  return alert("Only PDF and images are allowed");
-
- const id=crypto.randomUUID();
- const path=user.id+"/"+id+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- message("Uploading document...");
- const upload=await db.storage.from(bucket).upload(path,file,{upsert:false});
- if(upload.error)return alert(upload.error.message);
-
- const {error}=await db.from("documents").insert({
-  user_id:user.id,
-  file_name:file.name,
-  storage_path:path,
-  file_type:file.type,
-  file_size:file.size,
-  category:category,
-  document_name:document.getElementById("docName").value.trim()||file.name,
-  description:document.getElementById("docDescription").value.trim()
- });
- if(error){
-  await db.storage.from(bucket).remove([path]);
-  return alert(error.message);
+ if(text.length>5000){
+  error.textContent="Your idea is too long.";
+  return;
  }
- document.getElementById("docFile").value="";
- document.getElementById("docName").value="";
- document.getElementById("docDescription").value="";
- message("Document uploaded successfully");
- loadDocuments();
+
+ generateBtn.disabled=true;
+ generateBtn.textContent="AI is thinking...";
+ error.textContent="";
+ status.textContent="Connecting to PROMPTING AI...";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    idea:text,
+    category:category,
+    style:mode
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.error||"AI request failed.");
+  }
+
+  currentPrompt=data.prompt;
+  document.getElementById("output").textContent=currentPrompt;
+  document.getElementById("resultMode").textContent=
+   category.toUpperCase()+" · "+mode.toUpperCase()+" · GROQ AI";
+
+  resultSection.classList.remove("hidden");
+  status.textContent="✓ Successfully generated using Groq AI.";
+
+  resultSection.scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(err){
+  error.textContent=err.message.includes("Failed to fetch")
+   ?"Cannot connect to API. Check your Worker deployment and CORS settings."
+   :err.message;
+  status.textContent="";
+ }finally{
+  generateBtn.disabled=false;
+  generateBtn.textContent="Generate with AI ↗";
+ }
 }
 
-async function loadDocuments(){
- if(!user||!category)return;
- const box=document.getElementById("documents");
- box.textContent="Loading...";
- const {data,error}=await db.from("documents").select("*")
-  .eq("user_id",user.id).eq("category",category)
-  .order("created_at",{ascending:false});
- if(error){box.textContent=error.message;return;}
- box.innerHTML="";
- if(!data.length){box.textContent="No documents uploaded yet.";return;}
- data.forEach(file=>{
-  const div=document.createElement("div");
-  div.className="file";
-  const title=document.createElement("b");
-  title.textContent=file.document_name||file.file_name;
-  const info=document.createElement("p");
-  info.className="muted";
-  info.textContent=file.file_name+" • "+Math.ceil(file.file_size/1024)+" KB";
-  const view=document.createElement("button");
-  view.textContent="View / Download";
-  view.onclick=()=>openFile(file);
-  const del=document.createElement("button");
-  del.textContent="Delete";
-  del.className="secondary";
-  del.onclick=()=>deleteFile(file);
-  div.append(title,info,view,del);
-  box.appendChild(div);
- });
-}
+generateBtn.addEventListener("click",generatePrompt);
+document.getElementById("regenerate").addEventListener("click",generatePrompt);
 
-async function openFile(file){
- const {data,error}=await db.storage.from(bucket).createSignedUrl(file.storage_path,120);
- if(error)return alert(error.message);
- window.open(data.signedUrl,"_blank");
-}
+document.getElementById("copy").addEventListener("click",async()=>{
+ if(!currentPrompt)return;
+ try{
+  await navigator.clipboard.writeText(currentPrompt);
+  document.getElementById("status").textContent="✓ Prompt copied!";
+ }catch(e){
+  const temp=document.createElement("textarea");
+  temp.value=currentPrompt;
+  document.body.appendChild(temp);
+  temp.select();
+  const ok=document.execCommand("copy");
+  temp.remove();
+  document.getElementById("status").textContent=
+   ok?"✓ Prompt copied!":"Please copy the text manually.";
+ }
+});
 
-async function deleteFile(file){
- if(!confirm("Delete this document permanently?"))return;
- const removed=await db.storage.from(bucket).remove([file.storage_path]);
- if(removed.error)return alert(removed.error.message);
- const {error}=await db.from("documents").delete().eq("id",file.id).eq("user_id",user.id);
- if(error)return alert(error.message);
- loadDocuments();
-}
+document.getElementById("clear").addEventListener("click",()=>{
+ idea.value="";
+ currentPrompt="";
+ document.getElementById("count").textContent="0 / 5000";
+ document.getElementById("error").textContent="";
+ document.getElementById("status").textContent="";
+ resultSection.classList.add("hidden");
+ idea.focus();
+});
 
-start();
+idea.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter")generatePrompt();
+});
 </script>
 </body>
 </html>
