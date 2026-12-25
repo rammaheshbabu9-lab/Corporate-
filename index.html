@@ -5,693 +5,575 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>PROMPTING — Think Better. Prompt Smarter.</title>
-
+<title>PROMPTING — AI Workspace</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:#111;background:#fff}
-button,textarea{font:inherit}
+:root{--black:#171717;--grey:#777;--line:#e8e8e8;--bg:#fff}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
+button,textarea,input{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:wait}
-
-.header{height:68px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#fff;z-index:5}
-.logo{font-size:24px;font-weight:900;letter-spacing:-1.5px}
-.logo-o{display:inline-block;width:17px;height:17px;border:3px solid #111;border-right-color:transparent;border-radius:50%;animation:spin 2s linear infinite}
+.app{height:100dvh;display:flex;overflow:hidden}
+.sidebar{width:265px;background:#f8f8f8;border-right:1px solid var(--line);padding:18px 13px;display:flex;flex-direction:column;flex-shrink:0;transition:.2s}
+.brandrow{display:flex;align-items:center;justify-content:space-between;padding:3px 7px 22px}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1.5px}
+.logo-o{display:inline-block;width:15px;height:15px;border:3px solid #111;border-right-color:transparent;border-radius:50%;animation:spin 2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.header-label{font-size:10px;border:1px solid #ddd;border-radius:30px;padding:9px 13px;letter-spacing:1px;font-weight:bold}
+.iconbtn{border:0;background:transparent;border-radius:8px;padding:9px;font-size:19px;color:#444}
+.iconbtn:hover,.sidebtn:hover{background:#eee}
+.newchat{width:100%;border:1px solid #ddd;background:#fff;border-radius:9px;padding:12px;text-align:left;font-size:13px;font-weight:bold;margin-bottom:12px}
+.sidebtn{width:100%;border:0;background:transparent;border-radius:8px;padding:11px;text-align:left;font-size:13px;color:#333;margin:2px 0}
+.sideheading{font-size:10px;color:#999;font-weight:bold;letter-spacing:1px;padding:22px 10px 9px}
+.history{overflow:auto;flex:1}
+.historyitem{display:flex;align-items:center;gap:6px}
+.historyitem button{border:0;background:transparent;text-align:left;padding:10px;border-radius:7px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#555}
+.historyitem button:hover{background:#eee}
+.historyitem .deletechat{flex:0 0 auto;padding:7px}
+.sidebarbottom{border-top:1px solid var(--line);padding-top:12px}
+.profile{font-size:12px;color:#777;padding:10px}
 
-main{max-width:850px;margin:auto;padding:60px 20px 30px}
-.hero{text-align:center}
-.eyebrow{font-size:10px;letter-spacing:2px;font-weight:bold;color:#888}
-h1{font-size:clamp(42px,7vw,65px);line-height:1.08;letter-spacing:-3px;margin:22px 0 15px}
-.subtitle{font-size:14px;color:#777;line-height:1.7}
-
-.inputbox{margin-top:35px;border:1px solid #ddd;border-radius:15px;padding:18px;text-align:left;box-shadow:0 8px 30px #00000008}
-textarea{width:100%;border:0;outline:0;resize:vertical;min-height:115px;font-size:15px;line-height:1.7}
-textarea::placeholder{color:#aaa}
-.inputbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:14px;gap:10px;flex-wrap:wrap}
-.count{font-size:11px;color:#888}
-.primary{background:#111;color:white;border:0;border-radius:8px;padding:13px 19px;font-size:12px;font-weight:bold}
-
-.upload-btn{background:#fff;color:#111;border:1px solid #ddd;border-radius:8px;padding:11px 14px;font-size:12px;font-weight:bold}
-.upload-btn:hover,.secondary:hover{background:#f7f7f7}
-.file-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.file-item{display:flex;align-items:center;gap:8px;background:#f7f7f7;border:1px solid #eee;border-radius:7px;padding:7px 10px;font-size:11px}
-.file-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.remove-file{border:0;background:transparent;font-size:17px;color:#777}
-.file-info{font-size:10px;color:#999;margin-top:8px}
-
-.section{margin-top:30px}
-.section-title{font-size:13px;font-weight:bold;margin-bottom:14px}
-.chips,.modes{display:flex;flex-wrap:wrap;gap:9px}
-.chip,.mode{background:white;border:1px solid #e5e5e5;border-radius:8px;padding:11px 14px;font-size:12px}
-.chip.active,.mode.active{background:#111;color:white;border-color:#111}
-
-.result{margin-top:45px}
-.resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
-.resulttop h2{font-size:26px;margin-top:8px}
-.resultcard{border:1px solid #e8e8e8;background:#fafafa;border-radius:12px;padding:22px}
-.meta{display:flex;justify-content:space-between;gap:10px;color:#888;font-size:10px;font-weight:bold;letter-spacing:1px;margin-bottom:18px}
-.output{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
-.secondary{background:white;border:1px solid #ddd;border-radius:8px;padding:11px 15px;font-size:12px;font-weight:bold}
-.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
-.status{font-size:12px;color:#666;margin-top:12px;min-height:18px}
-.error{color:#b00020;font-size:12px;margin-top:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+.top-left{display:flex;align-items:center;gap:12px}
+.top-title{font-size:14px;font-weight:bold}
+.top-right{display:flex;gap:7px}
+.workspace{display:flex;flex-direction:column;flex:1;min-height:0;max-width:920px;width:100%;margin:auto}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
+.welcome-logo{font-size:38px;font-weight:900;letter-spacing:-2px;margin-bottom:18px}
+.welcome h1{font-size:30px;letter-spacing:-1px;margin-bottom:12px}
+.welcome p{font-size:14px;color:#888;line-height:1.7}
+.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:27px;max-width:650px}
+.suggestion{border:1px solid #e5e5e5;background:#fff;padding:11px 14px;border-radius:20px;font-size:12px;color:#555}
+.suggestion:hover{background:#f7f7f7}
+.messages{flex:1;overflow-y:auto;padding:24px 22px 30px;display:none;scroll-behavior:smooth}
+.message{display:flex;gap:13px;margin:0 auto 27px;max-width:760px;align-items:flex-start}
+.avatar{width:29px;height:29px;border-radius:50%;background:#171717;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.message.user .avatar{background:#e9e9e9;color:#222}
+.messagebody{min-width:0;flex:1;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:3px}
+.messagebody p{margin:0 0 12px}
+.messagebody pre{white-space:pre-wrap;overflow:auto;background:#f5f5f5;padding:14px;border-radius:9px;margin:12px 0;font-size:12px}
+.messagebody code{background:#f2f2f2;padding:2px 4px;border-radius:4px}
+.messageactions{display:flex;gap:5px;margin-top:9px}
+.messageactions button{border:0;background:transparent;color:#888;padding:5px 8px;font-size:11px}
+.messageactions button:hover{background:#f3f3f3;border-radius:6px}
+.typing{color:#888;font-size:13px}
+.composer-area{padding:10px 20px 17px;flex-shrink:0}
+.composer{max-width:790px;margin:auto;border:1px solid #ddd;border-radius:17px;padding:12px 14px;box-shadow:0 4px 18px #00000008}
+.composer textarea{display:block;width:100%;border:0;outline:0;resize:none;min-height:45px;max-height:180px;padding:7px 3px;font-size:14px;line-height:1.6}
+.composer textarea::placeholder{color:#aaa}
+.composerbottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.composerleft,.composerright{display:flex;align-items:center;gap:7px}
+.roundbtn{width:34px;height:34px;border:0;border-radius:50%;background:#f3f3f3;font-size:18px}
+.sendbtn{width:36px;height:36px;border:0;border-radius:50%;background:#171717;color:white;font-size:17px}
+.attachments{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0}
+.filetag{font-size:11px;background:#f3f3f3;border-radius:7px;padding:6px 9px}
+.disclaimer{text-align:center;font-size:10px;color:#999;margin-top:9px}
 .hidden{display:none!important}
-.explain{margin-top:18px;padding:18px;border:1px solid #eee;border-radius:12px;background:#fff}
-.explain h3{font-size:15px;margin-bottom:12px}
-.explain p{font-size:13px;line-height:1.8;color:#555;margin-top:9px}
-
-.features{margin-top:70px;border-top:1px solid #eee;padding-top:30px}
-.features h2{text-align:center;font-size:22px;margin-bottom:23px}
-.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.feature{border:1px solid #eee;border-radius:11px;padding:18px}
-.feature h3{font-size:13px;margin:12px 0 7px}
-.feature p{font-size:12px;color:#777;line-height:1.7}
-footer{border-top:1px solid #eee;margin-top:55px;padding:22px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#888}
-
-@media(max-width:600px){
-.header{padding:0 17px}
-main{padding:48px 16px 25px}
-h1{letter-spacing:-2px}
-.inputbox{padding:13px}
-.primary{padding:12px}
-.featuregrid{grid-template-columns:1fr}
-footer{flex-direction:column;text-align:center}
+.modebar{display:flex;gap:6px;align-items:center}
+.modebar button{border:1px solid #eee;background:#fff;border-radius:7px;padding:7px 9px;font-size:11px}
+.modebar button.active{background:#171717;color:white}
+.generator{display:none;flex:1;overflow:auto;padding:35px 20px}
+.geninner{max-width:760px;margin:auto}
+.genhero{text-align:center;margin:20px 0 30px}
+.genhero .eyebrow{font-size:10px;letter-spacing:2px;color:#888;font-weight:bold}
+.genhero h1{font-size:42px;letter-spacing:-2px;margin:16px 0}
+.genhero p{font-size:13px;color:#888}
+.genbox{border:1px solid #ddd;border-radius:13px;padding:15px}
+.genbox textarea{width:100%;border:0;outline:0;resize:vertical;min-height:115px;font-size:14px;line-height:1.7}
+.genbottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #eee;padding-top:12px}
+.primary{border:0;background:#171717;color:#fff;padding:12px 17px;border-radius:8px;font-size:12px;font-weight:bold}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 24px}
+.chip{border:1px solid #e5e5e5;background:#fff;border-radius:8px;padding:9px 12px;font-size:11px}
+.chip.active{background:#171717;color:#fff;border-color:#171717}
+.genresult{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f8f8;border:1px solid #eee;border-radius:10px;padding:18px;font-size:13px;line-height:1.8;margin-top:18px}
+.generror{font-size:12px;color:#b00020;margin-top:10px;min-height:16px}
+.mobile-only{display:none}
+@media(max-width:700px){
+.sidebar{position:fixed;z-index:20;left:-280px;top:0;bottom:0;box-shadow:8px 0 30px #00000012}
+.sidebar.open{left:0}
+.mobile-only{display:inline-block}
+.topbar{padding:0 12px;height:55px}
+.messages{padding:20px 13px}
+.composer-area{padding:8px 10px 12px}
+.welcome h1{font-size:26px}
+.genhero h1{font-size:35px}
 }
 </style>
 </head>
-
 <body>
+<div class="app">
 
-<header class="header">
-<div class="logo">PR<span class="logo-o"></span>MPTING</div>
-<span class="header-label">AI PROMPT STUDIO</span>
-</header>
+<aside class="sidebar" id="sidebar">
+  <div class="brandrow">
+    <div class="logo">PR<span class="logo-o"></span>MPTING</div>
+    <button class="iconbtn" id="closeSidebar">✕</button>
+  </div>
+  <button class="newchat" id="newChat">＋ &nbsp; New chat</button>
+  <button class="sidebtn" id="chatNav">◉ &nbsp; AI Chat</button>
+  <button class="sidebtn" id="generatorNav">✳ &nbsp; Prompt Generator</button>
+  <div class="sideheading">RECENT CHATS</div>
+  <div class="history" id="history"></div>
+  <div class="sidebarbottom">
+    <button class="sidebtn" id="clearHistory">⌫ &nbsp; Clear chat history</button>
+    <div class="profile">PROMPTING · Guest mode</div>
+  </div>
+</aside>
 
-<main>
+<section class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="iconbtn mobile-only" id="menuBtn">☰</button>
+      <div class="top-title" id="pageTitle">AI Chat</div>
+    </div>
+    <div class="top-right">
+      <div class="modebar">
+        <button class="active" data-mode="Professional">Professional</button>
+        <button data-mode="Simple">Simple</button>
+        <button data-mode="Advanced">Advanced</button>
+      </div>
+    </div>
+  </header>
 
-<section class="hero">
-<div class="eyebrow">YOUR PERSONAL AI PROMPT ENGINEER</div>
-<h1>What do you want<br>to create?</h1>
-<p class="subtitle">Describe your idea. Let AI transform it into a powerful prompt.</p>
+  <section class="workspace" id="chatPage">
+    <div class="welcome" id="welcome">
+      <div class="welcome-logo">PROMPTING</div>
+      <h1>What can I help with?</h1>
+      <p>Ask anything. Create ideas. Write, learn and build with AI.</p>
+      <div class="suggestions">
+        <button class="suggestion">✍ Write a professional email</button>
+        <button class="suggestion">⌘ Help me write code</button>
+        <button class="suggestion">✳ Create a business idea</button>
+        <button class="suggestion">▧ Create an image prompt</button>
+      </div>
+    </div>
 
-<div class="inputbox">
+    <div class="messages" id="messages"></div>
 
-<textarea id="idea" maxlength="5000" placeholder="Describe your idea here...
+    <div class="composer-area">
+      <div class="composer">
+        <div class="attachments" id="chatFiles"></div>
+        <textarea id="chatInput" rows="1" placeholder="Message PROMPTING..."></textarea>
+        <div class="composerbottom">
+          <div class="composerleft">
+            <button class="roundbtn" id="attachBtn" title="Upload files">＋</button>
+            <span style="font-size:10px;color:#999">Attach files</span>
+          </div>
+          <div class="composerright">
+            <button class="sendbtn" id="sendBtn" title="Send">↑</button>
+          </div>
+        </div>
+      </div>
+      <div class="disclaimer">PROMPTING can make mistakes. Check important information.</div>
+    </div>
+  </section>
 
-Example: I want to build a modern ecommerce website."></textarea>
+  <section class="generator" id="generatorPage">
+    <div class="geninner">
+      <div class="genhero">
+        <div class="eyebrow">YOUR PERSONAL AI PROMPT ENGINEER</div>
+        <h1>What do you want<br>to create?</h1>
+        <p>Describe your idea. Let AI transform it into a powerful prompt.</p>
+      </div>
 
-<div class="file-list" id="fileList"></div>
-<div class="file-info" id="fileInfo">Images, PDF, DOC, DOCX and TXT · Max 5 MB per file</div>
+      <div class="genbox">
+        <textarea id="genIdea" maxlength="5000" placeholder="Describe your idea here..."></textarea>
+        <div class="genbottom">
+          <span style="font-size:11px;color:#999" id="genCount">0 / 5000</span>
+          <button class="primary" id="genButton">Generate with AI ↗</button>
+        </div>
+      </div>
 
-<input type="file" id="fileInput" hidden multiple accept="image/*,.pdf,.doc,.docx,.txt">
-
-<div class="inputbottom">
-<span class="count" id="count">0 / 5000</span>
-
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="upload-btn" id="uploadBtn" type="button">＋ Upload</button>
-<button class="primary" id="generate" type="button">Generate with AI ↗</button>
-</div>
-</div>
-</div>
-
-<div class="error" id="error"></div>
+      <div style="font-size:12px;font-weight:bold;margin-top:25px">Choose category</div>
+      <div class="chips" id="genCategories">
+        <button class="chip active" data-value="General">General</button>
+        <button class="chip" data-value="Coding">Coding</button>
+        <button class="chip" data-value="Image Generation">Image Generation</button>
+        <button class="chip" data-value="Video Creation">Video Creation</button>
+        <button class="chip" data-value="Business">Business</button>
+        <button class="chip" data-value="Content Writing">Content Writing</button>
+        <button class="chip" data-value="Marketing">Marketing</button>
+      </div>
+      <div id="genError" class="generror"></div>
+      <div id="genResult" class="genresult hidden"></div>
+      <div id="genActions" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="chip" id="copyGen">Copy</button>
+        <button class="chip" id="downloadGen">Download TXT</button>
+        <button class="chip" id="useInChat">Continue in Chat ↗</button>
+      </div>
+    </div>
+  </section>
 </section>
-
-<section class="section">
-<div class="section-title">Choose category</div>
-<div class="chips" id="categories">
-<button class="chip active" data-value="General">✳ General</button>
-<button class="chip" data-value="Coding">⌘ Coding</button>
-<button class="chip" data-value="Image Generation">▧ Image</button>
-<button class="chip" data-value="Video Creation">▷ Video</button>
-<button class="chip" data-value="Business">◈ Business</button>
-<button class="chip" data-value="Content Writing">✎ Writing</button>
-<button class="chip" data-value="Marketing">↗ Marketing</button>
-</div>
-</section>
-
-<section class="section">
-<div class="section-title">Prompt style</div>
-<div class="modes" id="modes">
-<button class="mode" data-value="Simple">Simple</button>
-<button class="mode active" data-value="Professional">Professional</button>
-<button class="mode" data-value="Advanced">Advanced</button>
-</div>
-</section>
-
-<section class="result hidden" id="resultSection">
-
-<div class="resulttop">
-<div>
-<div class="eyebrow">AI GENERATED PROMPT</div>
-<h2>Ready to use.</h2>
-</div>
-<button class="primary" id="copy">Copy ↗</button>
 </div>
 
-<div class="resultcard">
-<div class="meta">
-<span>YOUR IMPROVED PROMPT</span>
-<span id="resultMode">GROQ AI</span>
-</div>
-<div class="output" id="output"></div>
-</div>
-
-<div class="actions">
-<button class="secondary" id="improve">✦ Improve Prompt</button>
-<button class="secondary" id="explain">ⓘ Explain Prompt</button>
-<button class="secondary" id="download">↓ Download TXT</button>
-<button class="secondary" id="regenerate">↻ Regenerate</button>
-<button class="secondary" id="clear">Clear</button>
-</div>
-
-<div class="explain hidden" id="explanation">
-<h3>Understanding your prompt</h3>
-<div id="explanationContent"></div>
-</div>
-
-<div class="status" id="status"></div>
-</section>
-
-<section class="features">
-<h2>A smarter way to prompt.</h2>
-
-<div class="featuregrid">
-<div class="feature">
-<div>✳</div>
-<h3>AI powered</h3>
-<p>Transform your rough ideas using real AI.</p>
-</div>
-
-<div class="feature">
-<div>◈</div>
-<h3>Multiple styles</h3>
-<p>Choose Simple, Professional or Advanced.</p>
-</div>
-
-<div class="feature">
-<div>↗</div>
-<h3>Ready to use</h3>
-<p>Copy and use prompts with your favourite AI.</p>
-</div>
-</div>
-</section>
-
-<footer>
-<span>© 2026 PROMPTING</span>
-<span>Think Better. Prompt Smarter.</span>
-<span>No login required</span>
-</footer>
-
-</main>
+<input type="file" id="fileInput" hidden multiple accept=".txt,.pdf,.docx,.doc,image/*">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
-
 <script>
 "use strict";
 
-const API_URL = "https://prompting-api.rammaheshbabu9.workers.dev/";
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
-const MAX_FILES = 5;
+const API_URL="https://prompting-api.rammaheshbabu9.workers.dev/";
+const MAX_FILES=5, MAX_SIZE=5*1024*1024;
+const $=id=>document.getElementById(id);
 
-let category = "General";
-let mode = "Professional";
-let currentPrompt = "";
-let originalIdea = "";
-let selectedFiles = [];
+let chats=[];
+let activeChatId=null;
+let selectedFiles=[];
+let promptCategory="General";
+let promptStyle="Professional";
+let generatedPrompt="";
+let busy=false;
 
-const $ = id => document.getElementById(id);
+try{
+  chats=JSON.parse(localStorage.getItem("prompting_chats")||"[]");
+  if(!Array.isArray(chats))chats=[];
+}catch{chats=[]}
 
-const idea = $("idea");
-const generateBtn = $("generate");
-const resultSection = $("resultSection");
-const output = $("output");
-const errorBox = $("error");
-const statusBox = $("status");
-const fileInput = $("fileInput");
-
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
-/* CHARACTER COUNT */
-idea.addEventListener("input", () => {
-  $("count").textContent = idea.value.length + " / 5000";
-  errorBox.textContent = "";
-});
-
-/* CATEGORY */
-document.querySelectorAll(".chip").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(x =>
-      x.classList.remove("active")
-    );
-    btn.classList.add("active");
-    category = btn.dataset.value;
-  });
-});
-
-/* STYLE */
-document.querySelectorAll(".mode").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".mode").forEach(x =>
-      x.classList.remove("active")
-    );
-    btn.classList.add("active");
-    mode = btn.dataset.value;
-  });
-});
-
-/* UPLOAD */
-$("uploadBtn").addEventListener("click", () => {
-  fileInput.click();
-});
-
-/* FILE LIST */
-function renderFiles() {
-  const list = $("fileList");
-  list.replaceChildren();
-
-  selectedFiles.forEach((file, index) => {
-    const item = document.createElement("div");
-    item.className = "file-item";
-
-    const name = document.createElement("span");
-    name.className = "file-name";
-    name.textContent = "📎 " + file.name;
-
-    const remove = document.createElement("button");
-    remove.className = "remove-file";
-    remove.type = "button";
-    remove.textContent = "×";
-
-    remove.addEventListener("click", () => {
-      selectedFiles.splice(index, 1);
-      renderFiles();
-    });
-
-    item.append(name, remove);
-    list.appendChild(item);
-  });
-
-  $("fileInfo").textContent = selectedFiles.length
-    ? selectedFiles.length + " file(s) selected"
-    : "Images, PDF, DOC, DOCX and TXT · Max 5 MB per file";
+function saveChats(){
+  try{localStorage.setItem("prompting_chats",JSON.stringify(chats))}
+  catch(e){console.warn("Chat history storage full",e)}
 }
 
-/* FILE SELECTION */
-fileInput.addEventListener("change", () => {
-  errorBox.textContent = "";
+function makeId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+}
 
-  for (const file of Array.from(fileInput.files || [])) {
-    if (selectedFiles.length >= MAX_FILES) {
-      errorBox.textContent = "Maximum 5 files allowed.";
-      break;
-    }
+function currentChat(){
+  return chats.find(c=>c.id===activeChatId);
+}
 
-    if (file.size > MAX_FILE_SIZE) {
-      errorBox.textContent = file.name + " exceeds 5 MB.";
-      continue;
-    }
-
-    if (!/\.(jpg|jpeg|png|webp|gif|pdf|doc|docx|txt)$/i.test(file.name)) {
-      errorBox.textContent = "Unsupported file: " + file.name;
-      continue;
-    }
-
-    const exists = selectedFiles.some(x =>
-      x.name === file.name && x.size === file.size
-    );
-
-    if (!exists) selectedFiles.push(file);
-  }
-
-  fileInput.value = "";
+function newChat(){
+  activeChatId=null;
+  $("messages").innerHTML="";
+  $("messages").style.display="none";
+  $("welcome").style.display="flex";
+  $("chatInput").value="";
+  selectedFiles=[];
   renderFiles();
-});
+  showPage("chat");
+  renderHistory();
+}
 
-/* READ FILE */
-async function readFile(file) {
-  const name = file.name.toLowerCase();
+function showPage(page){
+  const chat=page==="chat";
+  $("chatPage").style.display=chat?"flex":"none";
+  $("generatorPage").style.display=chat?"none":"block";
+  $("pageTitle").textContent=chat?"AI Chat":"Prompt Generator";
+  $("sidebar").classList.remove("open");
+}
 
-  if (name.endsWith(".txt")) {
-    return await file.text();
+function renderHistory(){
+  const root=$("history");
+  root.innerHTML="";
+  chats.slice().reverse().forEach(chat=>{
+    const row=document.createElement("div");
+    row.className="historyitem";
+    const b=document.createElement("button");
+    b.textContent=chat.title||"New chat";
+    b.title=chat.title||"New chat";
+    b.onclick=()=>openChat(chat.id);
+    const d=document.createElement("button");
+    d.className="deletechat";
+    d.textContent="×";
+    d.title="Delete chat";
+    d.onclick=()=>{
+      chats=chats.filter(c=>c.id!==chat.id);
+      if(activeChatId===chat.id)newChat();
+      saveChats();renderHistory();
+    };
+    row.append(b,d);root.appendChild(row);
+  });
+}
+
+function openChat(id){
+  const chat=chats.find(c=>c.id===id);
+  if(!chat)return;
+  activeChatId=id;
+  $("welcome").style.display="none";
+  $("messages").style.display="block";
+  $("messages").innerHTML="";
+  chat.messages.forEach(m=>addMessage(m.role,m.content,false));
+  showPage("chat");
+  scrollBottom();
+}
+
+function addMessage(role,content,actions=true){
+  const root=$("messages");
+  const wrap=document.createElement("div");
+  wrap.className="message "+role;
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent=role==="user"?"Y":"P";
+  const body=document.createElement("div");
+  body.className="messagebody";
+  body.textContent=content;
+  wrap.append(avatar,body);
+
+  if(role==="assistant"&&actions){
+    const bar=document.createElement("div");
+    bar.className="messageactions";
+    const copy=document.createElement("button");
+    copy.textContent="Copy";
+    copy.onclick=()=>copyText(content);
+    const regen=document.createElement("button");
+    regen.textContent="Regenerate";
+    regen.onclick=regenerateLast;
+    bar.append(copy,regen);
+    body.appendChild(bar);
   }
+  root.appendChild(wrap);
+  return body;
+}
 
-  if (name.endsWith(".pdf")) {
-    if (!window.pdfjsLib) {
-      throw new Error("PDF reader library failed to load.");
+function scrollBottom(){
+  $("messages").scrollTop=$("messages").scrollHeight;
+}
+
+function renderFiles(){
+  const root=$("chatFiles");
+  root.innerHTML="";
+  selectedFiles.forEach((f,i)=>{
+    const tag=document.createElement("span");
+    tag.className="filetag";
+    tag.textContent="📎 "+f.name+" ";
+    const x=document.createElement("button");
+    x.textContent="×";
+    x.style.border="0";x.style.background="transparent";
+    x.onclick=()=>{selectedFiles.splice(i,1);renderFiles()};
+    tag.appendChild(x);root.appendChild(tag);
+  });
+}
+
+$("attachBtn").onclick=()=>$("fileInput").click();
+
+$("fileInput").onchange=()=>{
+  for(const f of Array.from($("fileInput").files||[])){
+    if(selectedFiles.length>=MAX_FILES){alert("Maximum 5 files allowed.");break}
+    if(f.size>MAX_SIZE){alert(f.name+" is larger than 5 MB.");continue}
+    if(!/\.(txt|pdf|docx|doc|png|jpg|jpeg|webp|gif)$/i.test(f.name)){
+      alert("Unsupported file: "+f.name);continue;
     }
+    if(!selectedFiles.some(x=>x.name===f.name&&x.size===f.size))selectedFiles.push(f);
+  }
+  $("fileInput").value="";
+  renderFiles();
+};
 
-    const pdf = await pdfjsLib.getDocument({
-      data: new Uint8Array(await file.arrayBuffer())
-    }).promise;
+async function extractFile(file){
+  const n=file.name.toLowerCase();
+  if(n.endsWith(".txt"))return await file.text();
 
-    let text = "";
-
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      text += "\n" + content.items.map(x => x.str).join(" ");
+  if(n.endsWith(".pdf")){
+    if(!window.pdfjsLib)throw Error("PDF reader could not load.");
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    let text="";
+    for(let i=1;i<=pdf.numPages;i++){
+      const p=await pdf.getPage(i);
+      const c=await p.getTextContent();
+      text+=c.items.map(x=>x.str).join(" ")+"\n";
     }
-
     return text;
   }
 
-  if (name.endsWith(".docx")) {
-    if (!window.mammoth) {
-      throw new Error("DOCX reader library failed to load.");
-    }
-
-    const result = await mammoth.extractRawText({
-      arrayBuffer: await file.arrayBuffer()
-    });
-
+  if(n.endsWith(".docx")){
+    if(!window.mammoth)throw Error("DOCX reader could not load.");
+    const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
     return result.value;
   }
 
-  if (name.endsWith(".doc")) {
-    throw new Error(
-      "Old DOC format cannot be read automatically. Please convert it to DOCX or TXT."
-    );
-  }
-
-  if (file.type.startsWith("image/")) {
-    return "[Image uploaded: " + file.name +
-      ". Image content is not sent to the current text-only AI API. Please describe the image in your idea.]";
-  }
-
+  if(n.endsWith(".doc"))return "[The file "+file.name+" is an older DOC file. Convert it to DOCX or TXT for text extraction.]";
+  if(file.type.startsWith("image/"))return "[Image attached: "+file.name+". This version does not send image pixels to the text-only model. Please describe the image in your message.]";
   return "";
 }
 
-/* PREPARE INPUT */
-async function prepareInput() {
-  let text = idea.value.trim();
-
-  for (const file of selectedFiles) {
-    const extracted = await readFile(file);
-
-    if (extracted) {
-      text += "\n\nUploaded file: " + file.name + "\n" + extracted;
-    }
+async function buildUserText(text){
+  let full=text;
+  for(const f of selectedFiles){
+    const extracted=await extractFile(f);
+    if(extracted)full+="\n\n[Attached file: "+f.name+"]\n"+extracted;
   }
-
-  if (text.length > 12000) {
-    throw new Error("Input is too long. Please reduce your text.");
-  }
-
-  return text;
+  if(full.length>30000)throw Error("Combined message and files are too long. Please reduce the file content.");
+  return full;
 }
 
-/* EXTRACT PROMPT FROM API RESPONSE */
-function extractPrompt(data) {
-  if (typeof data === "string" && data.trim()) {
-    return data.trim();
-  }
-
-  if (!data || typeof data !== "object") {
-    throw new Error("Invalid API response.");
-  }
-
-  if (data.error) {
-    throw new Error(data.error);
-  }
-
-  const candidates = [
-    data.prompt,
-    data.result,
-    data.output,
-    data.text,
-    data.message,
-    data.content
-  ];
-
-  for (const value of candidates) {
-    if (typeof value === "string" && value.trim()) {
-      return value.trim();
-    }
-  }
-
-  throw new Error("No prompt found in API response. Check Worker response format.");
-}
-
-/* CALL AI */
-async function callAI(text, button, message) {
-  const oldText = button.textContent;
-
-  generateBtn.disabled = true;
-  button.disabled = true;
-  button.textContent = "AI is thinking...";
-
-  document.querySelectorAll(".actions button").forEach(btn => {
-    btn.disabled = true;
+async function requestAI(messages){
+  const response=await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action:"chat",messages})
   });
+  const raw=await response.text();
+  let data;
+  try{data=JSON.parse(raw)}catch{throw Error("Server returned invalid response. Check Worker deployment.")}
+  if(!response.ok||data.error)throw Error(data.error||"API error "+response.status);
+  const answer=data.reply||data.content||data.message||data.choices?.[0]?.message?.content;
+  if(typeof answer!=="string"||!answer.trim())throw Error("AI returned an empty response.");
+  return answer.trim();
+}
 
-  errorBox.textContent = "";
-  statusBox.textContent = message;
+async function sendMessage(){
+  if(busy)return;
+  const typed=$("chatInput").value.trim();
+  if(!typed&&!selectedFiles.length)return;
 
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        idea: text,
-        category: category,
-        style: mode
-      })
-    });
+  let userText;
+  try{userText=await buildUserText(typed||"Please read the attached file and help me understand it.");}
+  catch(e){alert(e.message);return}
 
-    const raw = await response.text();
+  if(!activeChatId){
+    const chat={id:makeId(),title:(typed||"File conversation").slice(0,42),messages:[],updated:Date.now()};
+    chats.push(chat);activeChatId=chat.id;
+  }
 
-    let data;
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      throw new Error("Server returned invalid data. Check Worker code.");
-    }
+  const chat=currentChat();
+  chat.messages.push({role:"user",content:userText});
+  chat.updated=Date.now();
+  saveChats();
+  $("welcome").style.display="none";
+  $("messages").style.display="block";
+  addMessage("user",userText);
+  $("chatInput").value="";
+  selectedFiles=[];renderFiles();
+  renderHistory();
 
-    if (!response.ok) {
-      throw new Error(data.error || "API error: " + response.status);
-    }
+  const typing=addMessage("assistant","Thinking...");
+  typing.classList.add("typing");
+  busy=true;$("sendBtn").disabled=true;
 
-    return extractPrompt(data);
-
-  } catch (error) {
-    errorBox.textContent =
-      error.message.includes("Failed to fetch")
-        ? "Cannot connect to API. Check Worker deployment and CORS."
-        : error.message;
-
-    statusBox.textContent = "";
-    return null;
-
-  } finally {
-    generateBtn.disabled = false;
-    button.disabled = false;
-    button.textContent = oldText;
-
-    document.querySelectorAll(".actions button").forEach(btn => {
-      btn.disabled = false;
-    });
+  try{
+    const history=chat.messages.slice(-30).map(m=>({role:m.role,content:m.content}));
+    const reply=await requestAI(history);
+    typing.textContent=reply;
+    typing.classList.remove("typing");
+    const bar=document.createElement("div");
+    bar.className="messageactions";
+    const copy=document.createElement("button");
+    copy.textContent="Copy";
+    copy.onclick=()=>copyText(reply);
+    const regen=document.createElement("button");
+    regen.textContent="Regenerate";
+    regen.onclick=regenerateLast;
+    bar.append(copy,regen);typing.appendChild(bar);
+    chat.messages.push({role:"assistant",content:reply});
+    chat.updated=Date.now();
+    saveChats();renderHistory();
+  }catch(e){
+    typing.textContent="Sorry, something went wrong: "+e.message;
+    typing.classList.remove("typing");
+  }finally{
+    busy=false;$("sendBtn").disabled=false;
+    scrollBottom();
   }
 }
 
-/* SHOW PROMPT */
-function showPrompt(prompt) {
-  currentPrompt = prompt;
-  output.textContent = prompt;
+async function regenerateLast(){
+  if(busy||!activeChatId)return;
+  const chat=currentChat();
+  if(!chat||!chat.messages.length)return;
+  if(chat.messages[chat.messages.length-1].role==="assistant")chat.messages.pop();
+  const lastUser=chat.messages[chat.messages.length-1];
+  if(!lastUser||lastUser.role!=="user")return;
 
-  $("resultMode").textContent =
-    category.toUpperCase() + " · " +
-    mode.toUpperCase() + " · GROQ AI";
-
-  resultSection.classList.remove("hidden");
-  $("explanation").classList.add("hidden");
+  $("messages").innerHTML="";
+  chat.messages.forEach(m=>addMessage(m.role,m.content));
+  const typing=addMessage("assistant","Thinking...");
+  typing.classList.add("typing");
+  busy=true;$("sendBtn").disabled=true;
+  try{
+    const reply=await requestAI(chat.messages.slice(-30));
+    typing.textContent=reply;typing.classList.remove("typing");
+    chat.messages.push({role:"assistant",content:reply});
+    const bar=document.createElement("div");bar.className="messageactions";
+    const c=document.createElement("button");c.textContent="Copy";c.onclick=()=>copyText(reply);
+    bar.append(c);typing.append(bar);
+    saveChats();
+  }catch(e){typing.textContent="Error: "+e.message;typing.classList.remove("typing")}
+  finally{busy=false;$("sendBtn").disabled=false;scrollBottom()}
 }
 
-/* GENERATE */
-async function generatePrompt() {
-  errorBox.textContent = "";
-
-  let text;
-
-  try {
-    text = await prepareInput();
-  } catch (error) {
-    errorBox.textContent = error.message;
-    return;
-  }
-
-  if (text.trim().length < 3) {
-    errorBox.textContent = "Please describe your idea in more detail.";
-    return;
-  }
-
-  originalIdea = text;
-
-  const prompt = await callAI(
-    text,
-    generateBtn,
-    "Generating your prompt..."
-  );
-
-  if (prompt) {
-    showPrompt(prompt);
-    statusBox.textContent = "✓ Prompt generated successfully.";
-
-    resultSection.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-}
-
-/* IMPROVE */
-async function improvePrompt() {
-  if (!currentPrompt) return;
-
-  const btn = $("improve");
-
-  const improved = await callAI(
-    "Improve and refine this prompt. Preserve its original intent and requirements. Improve clarity, structure, detail and effectiveness. Return only the improved prompt:\n\n" +
-    currentPrompt,
-    btn,
-    "Improving your prompt..."
-  );
-
-  if (improved) {
-    showPrompt(improved);
-    statusBox.textContent = "✓ Prompt improved successfully.";
-  }
-}
-
-/* EXPLAIN */
-function explainPrompt() {
-  if (!currentPrompt) return;
-
-  const content = $("explanationContent");
-  content.replaceChildren();
-
-  const sections = [
-    ["Role", "Defines who the AI should act as."],
-    ["Objective", "Explains the main task."],
-    ["Context", "Provides background information."],
-    ["Requirements", "Lists the expected features and details."],
-    ["Constraints", "Defines limitations and restrictions."],
-    ["Expected output", "Explains the desired final result."]
-  ];
-
-  sections.forEach(([name, description]) => {
-    const p = document.createElement("p");
-    const strong = document.createElement("strong");
-
-    strong.textContent = name + ": ";
-    p.append(strong, document.createTextNode(description));
-    content.appendChild(p);
+function copyText(text){
+  navigator.clipboard?.writeText(text).then(()=>{}).catch(()=>{
+    const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();document.execCommand("copy");t.remove();
   });
-
-  $("explanation").classList.remove("hidden");
-
-  $("explanation").scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
-
-  statusBox.textContent = "Prompt structure explained.";
 }
 
-/* COPY */
-async function copyPrompt() {
-  if (!currentPrompt) return;
-
-  try {
-    await navigator.clipboard.writeText(currentPrompt);
-    statusBox.textContent = "✓ Prompt copied to clipboard!";
-  } catch {
-    const temp = document.createElement("textarea");
-    temp.value = currentPrompt;
-
-    document.body.appendChild(temp);
-    temp.select();
-
-    const copied = document.execCommand("copy");
-    temp.remove();
-
-    statusBox.textContent = copied
-      ? "✓ Prompt copied!"
-      : "Please copy manually.";
+$("sendBtn").onclick=sendMessage;
+$("chatInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+});
+$("newChat").onclick=newChat;
+$("chatNav").onclick=()=>showPage("chat");
+$("generatorNav").onclick=()=>showPage("generator");
+$("menuBtn").onclick=()=>$("sidebar").classList.add("open");
+$("closeSidebar").onclick=()=>$("sidebar").classList.remove("open");
+$("clearHistory").onclick=()=>{
+  if(confirm("Delete all saved chat history?")){
+    chats=[];activeChatId=null;saveChats();renderHistory();newChat();
   }
-}
+};
 
-/* DOWNLOAD */
-function downloadPrompt() {
-  if (!currentPrompt) return;
-
-  const blob = new Blob([currentPrompt], {
-    type: "text/plain;charset=utf-8"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "PROMPTING-prompt.txt";
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  statusBox.textContent = "✓ TXT download started.";
-}
-
-/* CLEAR */
-function clearAll() {
-  idea.value = "";
-  currentPrompt = "";
-  originalIdea = "";
-  selectedFiles = [];
-
-  renderFiles();
-
-  $("count").textContent = "0 / 5000";
-  errorBox.textContent = "";
-  statusBox.textContent = "";
-
-  resultSection.classList.add("hidden");
-  $("explanation").classList.add("hidden");
-
-  idea.focus();
-}
-
-/* BUTTON EVENTS */
-generateBtn.addEventListener("click", generatePrompt);
-
-$("regenerate").addEventListener("click", generatePrompt);
-$("improve").addEventListener("click", improvePrompt);
-$("explain").addEventListener("click", explainPrompt);
-$("copy").addEventListener("click", copyPrompt);
-$("download").addEventListener("click", downloadPrompt);
-$("clear").addEventListener("click", clearAll);
-
-/* CTRL + ENTER */
-idea.addEventListener("keydown", event => {
-  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-    generatePrompt();
-  }
+document.querySelectorAll(".suggestion").forEach(b=>{
+  b.onclick=()=>{
+    $("chatInput").value=b.textContent.replace(/^[^\w]+/,"").trim();
+    $("chatInput").focus();
+  };
 });
 
-/* INITIALIZE */
-renderFiles();
+document.querySelectorAll("[data-mode]").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");promptStyle=b.dataset.mode;
+  };
+});
 
+/* PROMPT GENERATOR */
+$("genIdea").oninput=()=>$("genCount").textContent=$("genIdea").value.length+" / 5000";
+document.querySelectorAll("#genCategories .chip").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#genCategories .chip").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");promptCategory=b.dataset.value;
+  };
+});
+
+$("genButton").onclick=async()=>{
+  const idea=$("genIdea").value.trim();
+  if(!idea){$("genError").textContent="Please describe your idea.";return}
+  const btn=$("genButton");
+  btn.disabled=true;btn.textContent="Generating...";
+  $("genError").textContent="";
+  try{
+    const messages=[
+      {role:"system",content:"You are PROMPTING, an expert AI prompt engineer. Convert the user's idea into a clear, detailed, effective prompt. Category: "+promptCategory+". Style: "+promptStyle+". Return only the finished prompt."},
+      {role:"user",content:idea}
+    ];
+    const result=await requestAI(messages);
+    generatedPrompt=result;
+    $("genResult").textContent=result;
+    $("genResult").classList.remove("hidden");
+    $("genActions").classList.remove("hidden");
+  }catch(e){$("genError").textContent=e.message}
+  finally{btn.disabled=false;btn.textContent="Generate with AI ↗"}
+};
+
+$("copyGen").onclick=()=>copyText(generatedPrompt);
+$("downloadGen").onclick=()=>{
+  const a=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([generatedPrompt],{type:"text/plain"}));
+  a.href=url;a.download="PROMPTING-prompt.txt";a.click();URL.revokeObjectURL(url);
+};
+$("useInChat").onclick=()=>{
+  showPage("chat");
+  $("chatInput").value="Please help me further with this prompt:\n\n"+generatedPrompt;
+  $("chatInput").focus();
+};
+
+renderHistory();
+if(chats.length){newChat()}else{newChat()}
 </script>
 </body>
 </html>
