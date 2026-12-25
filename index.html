@@ -6,33 +6,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>PROMPTING — Think Better. Prompt Smarter.</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;color:#111;background:#fff}
 button,textarea{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+
 .header{height:68px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#fff;z-index:5}
 .logo{font-size:24px;font-weight:900;letter-spacing:-1.5px}
 .logo-o{display:inline-block;width:17px;height:17px;border:3px solid #111;border-right-color:transparent;border-radius:50%;animation:spin 2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .header-label{font-size:10px;border:1px solid #ddd;border-radius:30px;padding:9px 13px;letter-spacing:1px;font-weight:bold}
+
 main{max-width:850px;margin:auto;padding:60px 20px 30px}
 .hero{text-align:center}
 .eyebrow{font-size:10px;letter-spacing:2px;font-weight:bold;color:#888}
 h1{font-size:clamp(42px,7vw,65px);line-height:1.08;letter-spacing:-3px;margin:22px 0 15px}
 .subtitle{font-size:14px;color:#777;line-height:1.7}
+
 .inputbox{margin-top:35px;border:1px solid #ddd;border-radius:15px;padding:18px;text-align:left;box-shadow:0 8px 30px #00000008}
 textarea{width:100%;border:0;outline:0;resize:vertical;min-height:115px;font-size:15px;line-height:1.7}
 textarea::placeholder{color:#aaa}
-.inputbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:14px;gap:10px}
+.inputbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:14px;gap:10px;flex-wrap:wrap}
 .count{font-size:11px;color:#888}
 .primary{background:#111;color:white;border:0;border-radius:8px;padding:13px 19px;font-size:12px;font-weight:bold}
-.primary:disabled{opacity:.5;cursor:wait}
+
+.upload-btn{background:#fff;color:#111;border:1px solid #ddd;border-radius:8px;padding:11px 14px;font-size:12px;font-weight:bold}
+.upload-btn:hover,.secondary:hover{background:#f7f7f7}
+.file-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.file-item{display:flex;align-items:center;gap:8px;background:#f7f7f7;border:1px solid #eee;border-radius:7px;padding:7px 10px;font-size:11px}
+.file-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.remove-file{border:0;background:transparent;font-size:17px;color:#777}
+.file-info{font-size:10px;color:#999;margin-top:8px}
+
 .section{margin-top:30px}
 .section-title{font-size:13px;font-weight:bold;margin-bottom:14px}
 .chips,.modes{display:flex;flex-wrap:wrap;gap:9px}
 .chip,.mode{background:white;border:1px solid #e5e5e5;border-radius:8px;padding:11px 14px;font-size:12px}
 .chip.active,.mode.active{background:#111;color:white;border-color:#111}
+
 .result{margin-top:45px}
 .resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
 .resulttop h2{font-size:26px;margin-top:8px}
@@ -47,6 +61,7 @@ textarea::placeholder{color:#aaa}
 .explain{margin-top:18px;padding:18px;border:1px solid #eee;border-radius:12px;background:#fff}
 .explain h3{font-size:15px;margin-bottom:12px}
 .explain p{font-size:13px;line-height:1.8;color:#555;margin-top:9px}
+
 .features{margin-top:70px;border-top:1px solid #eee;padding-top:30px}
 .features h2{text-align:center;font-size:22px;margin-bottom:23px}
 .featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -54,6 +69,7 @@ textarea::placeholder{color:#aaa}
 .feature h3{font-size:13px;margin:12px 0 7px}
 .feature p{font-size:12px;color:#777;line-height:1.7}
 footer{border-top:1px solid #eee;margin-top:55px;padding:22px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#888}
+
 @media(max-width:600px){
 .header{padding:0 17px}
 main{padding:48px 16px 25px}
@@ -65,6 +81,7 @@ footer{flex-direction:column;text-align:center}
 }
 </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -73,18 +90,33 @@ footer{flex-direction:column;text-align:center}
 </header>
 
 <main>
+
 <section class="hero">
 <div class="eyebrow">YOUR PERSONAL AI PROMPT ENGINEER</div>
 <h1>What do you want<br>to create?</h1>
 <p class="subtitle">Describe your idea. Let AI transform it into a powerful prompt.</p>
 
 <div class="inputbox">
-<textarea id="idea" maxlength="5000" placeholder="Describe your idea here...&#10;&#10;Example: I want to build a modern ecommerce website."></textarea>
+
+<textarea id="idea" maxlength="5000" placeholder="Describe your idea here...
+
+Example: I want to build a modern ecommerce website."></textarea>
+
+<div class="file-list" id="fileList"></div>
+<div class="file-info" id="fileInfo">Images, PDF, DOC, DOCX and TXT · Max 5 MB per file</div>
+
+<input type="file" id="fileInput" hidden multiple accept="image/*,.pdf,.doc,.docx,.txt">
+
 <div class="inputbottom">
 <span class="count" id="count">0 / 5000</span>
-<button class="primary" id="generate">Generate with AI ↗</button>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="upload-btn" id="uploadBtn" type="button">＋ Upload</button>
+<button class="primary" id="generate" type="button">Generate with AI ↗</button>
 </div>
 </div>
+</div>
+
 <div class="error" id="error"></div>
 </section>
 
@@ -111,6 +143,7 @@ footer{flex-direction:column;text-align:center}
 </section>
 
 <section class="result hidden" id="resultSection">
+
 <div class="resulttop">
 <div>
 <div class="eyebrow">AI GENERATED PROMPT</div>
@@ -139,22 +172,29 @@ footer{flex-direction:column;text-align:center}
 <h3>Understanding your prompt</h3>
 <div id="explanationContent"></div>
 </div>
+
 <div class="status" id="status"></div>
 </section>
 
 <section class="features">
 <h2>A smarter way to prompt.</h2>
+
 <div class="featuregrid">
 <div class="feature">
-<div>✳</div><h3>AI powered</h3>
+<div>✳</div>
+<h3>AI powered</h3>
 <p>Transform your rough ideas using real AI.</p>
 </div>
+
 <div class="feature">
-<div>◈</div><h3>Multiple styles</h3>
+<div>◈</div>
+<h3>Multiple styles</h3>
 <p>Choose Simple, Professional or Advanced.</p>
 </div>
+
 <div class="feature">
-<div>↗</div><h3>Ready to use</h3>
+<div>↗</div>
+<h3>Ready to use</h3>
 <p>Copy and use prompts with your favourite AI.</p>
 </div>
 </div>
@@ -165,206 +205,493 @@ footer{flex-direction:column;text-align:center}
 <span>Think Better. Prompt Smarter.</span>
 <span>No login required</span>
 </footer>
+
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
 <script>
-const API_URL="https://prompting-api.rammaheshbabu9.workers.dev/";
+"use strict";
 
-let category="General";
-let mode="Professional";
-let currentPrompt="";
-let originalIdea="";
+const API_URL = "https://prompting-api.rammaheshbabu9.workers.dev/";
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const MAX_FILES = 5;
 
-const idea=document.getElementById("idea");
-const generateBtn=document.getElementById("generate");
-const resultSection=document.getElementById("resultSection");
-const output=document.getElementById("output");
-const statusBox=document.getElementById("status");
-const errorBox=document.getElementById("error");
+let category = "General";
+let mode = "Professional";
+let currentPrompt = "";
+let originalIdea = "";
+let selectedFiles = [];
 
-idea.addEventListener("input",()=>{
- document.getElementById("count").textContent=idea.value.length+" / 5000";
- errorBox.textContent="";
+const $ = id => document.getElementById(id);
+
+const idea = $("idea");
+const generateBtn = $("generate");
+const resultSection = $("resultSection");
+const output = $("output");
+const errorBox = $("error");
+const statusBox = $("status");
+const fileInput = $("fileInput");
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+/* CHARACTER COUNT */
+idea.addEventListener("input", () => {
+  $("count").textContent = idea.value.length + " / 5000";
+  errorBox.textContent = "";
 });
 
-document.querySelectorAll(".chip").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
-  category=btn.dataset.value;
- });
+/* CATEGORY */
+document.querySelectorAll(".chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(x =>
+      x.classList.remove("active")
+    );
+    btn.classList.add("active");
+    category = btn.dataset.value;
+  });
 });
 
-document.querySelectorAll(".mode").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
-  mode=btn.dataset.value;
- });
+/* STYLE */
+document.querySelectorAll(".mode").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mode").forEach(x =>
+      x.classList.remove("active")
+    );
+    btn.classList.add("active");
+    mode = btn.dataset.value;
+  });
 });
 
-async function callAI(text,button,message){
- if(!text.trim()){
-  errorBox.textContent="Please enter your idea first.";
-  return null;
- }
- generateBtn.disabled=true;
- document.querySelectorAll(".actions button").forEach(b=>b.disabled=true);
- button.disabled=true;
- button.textContent="AI is thinking...";
- errorBox.textContent="";
- statusBox.textContent=message;
+/* UPLOAD */
+$("uploadBtn").addEventListener("click", () => {
+  fileInput.click();
+});
 
- try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    idea:text,
-    category:category,
-    style:mode
-   })
+/* FILE LIST */
+function renderFiles() {
+  const list = $("fileList");
+  list.replaceChildren();
+
+  selectedFiles.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "file-item";
+
+    const name = document.createElement("span");
+    name.className = "file-name";
+    name.textContent = "📎 " + file.name;
+
+    const remove = document.createElement("button");
+    remove.className = "remove-file";
+    remove.type = "button";
+    remove.textContent = "×";
+
+    remove.addEventListener("click", () => {
+      selectedFiles.splice(index, 1);
+      renderFiles();
+    });
+
+    item.append(name, remove);
+    list.appendChild(item);
   });
 
-  const data=await response.json();
-  if(!response.ok||!data.success){
-   throw new Error(data.error||"AI request failed.");
+  $("fileInfo").textContent = selectedFiles.length
+    ? selectedFiles.length + " file(s) selected"
+    : "Images, PDF, DOC, DOCX and TXT · Max 5 MB per file";
+}
+
+/* FILE SELECTION */
+fileInput.addEventListener("change", () => {
+  errorBox.textContent = "";
+
+  for (const file of Array.from(fileInput.files || [])) {
+    if (selectedFiles.length >= MAX_FILES) {
+      errorBox.textContent = "Maximum 5 files allowed.";
+      break;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+      errorBox.textContent = file.name + " exceeds 5 MB.";
+      continue;
+    }
+
+    if (!/\.(jpg|jpeg|png|webp|gif|pdf|doc|docx|txt)$/i.test(file.name)) {
+      errorBox.textContent = "Unsupported file: " + file.name;
+      continue;
+    }
+
+    const exists = selectedFiles.some(x =>
+      x.name === file.name && x.size === file.size
+    );
+
+    if (!exists) selectedFiles.push(file);
   }
-  return data.prompt;
- }catch(err){
-  errorBox.textContent=err.message.includes("Failed to fetch")
-   ?"Cannot connect to API. Check Worker deployment and CORS."
-   :err.message;
-  statusBox.textContent="";
-  return null;
- }finally{
-  generateBtn.disabled=false;
-  generateBtn.textContent="Generate with AI ↗";
-  document.querySelectorAll(".actions button").forEach(b=>b.disabled=false);
- }
-}
 
-function showPrompt(prompt){
- currentPrompt=prompt;
- output.textContent=prompt;
- document.getElementById("resultMode").textContent=
-  category.toUpperCase()+" · "+mode.toUpperCase()+" · GROQ AI";
- resultSection.classList.remove("hidden");
- document.getElementById("explanation").classList.add("hidden");
-}
-
-async function generatePrompt(){
- const text=idea.value.trim();
- if(text.length<3){
-  errorBox.textContent="Please describe your idea in more detail.";
-  return;
- }
- originalIdea=text;
- const prompt=await callAI(text,generateBtn,"Generating your prompt...");
- if(prompt){
-  showPrompt(prompt);
-  statusBox.textContent="✓ Successfully generated using Groq AI.";
-  resultSection.scrollIntoView({behavior:"smooth",block:"start"});
- }
-}
-
-async function improvePrompt(){
- if(!currentPrompt)return;
- const btn=document.getElementById("improve");
- const improved=await callAI(
-  "Improve and refine this existing prompt. Preserve its original intent and requirements, remove ambiguity, improve clarity and structure, and make it more effective. Return only the improved prompt:\n\n"+currentPrompt,
-  btn,
-  "Improving your existing prompt..."
- );
- if(improved){
-  showPrompt(improved);
-  statusBox.textContent="✓ Prompt improved successfully.";
- }
-}
-
-function explainPrompt(){
- if(!currentPrompt)return;
- const box=document.getElementById("explanation");
- const content=document.getElementById("explanationContent");
- const sections=[
-  ["Role","Defines who the AI should act as, such as a developer, designer or expert."],
-  ["Objective","Explains the main task and what the AI needs to achieve."],
-  ["Context","Provides background information so the AI understands the situation."],
-  ["Requirements","Lists the specific features, tasks and details expected."],
-  ["Constraints","Sets limits such as budget, tools, style or technical restrictions."],
-  ["Expected output","Explains how the final answer or deliverable should be presented."]
- ];
- content.replaceChildren();
- sections.forEach(([name,description])=>{
-  if(currentPrompt.toLowerCase().includes(name.toLowerCase())){
-   const p=document.createElement("p");
-   const strong=document.createElement("strong");
-   strong.textContent=name+": ";
-   p.append(strong,document.createTextNode(description));
-   content.appendChild(p);
-  }
- });
- if(!content.children.length){
-  const p=document.createElement("p");
-  p.textContent="This prompt gives the AI a clear task and instructions. Read the complete prompt above before using it.";
-  content.appendChild(p);
- }
- box.classList.remove("hidden");
- box.scrollIntoView({behavior:"smooth",block:"nearest"});
- statusBox.textContent="Prompt structure explained.";
-}
-
-async function copyPrompt(){
- if(!currentPrompt)return;
- try{
-  await navigator.clipboard.writeText(currentPrompt);
-  statusBox.textContent="✓ Prompt copied to clipboard!";
- }catch(e){
-  const temp=document.createElement("textarea");
-  temp.value=currentPrompt;
-  document.body.appendChild(temp);
-  temp.select();
-  const ok=document.execCommand("copy");
-  temp.remove();
-  statusBox.textContent=ok?"✓ Prompt copied!":"Please copy manually.";
- }
-}
-
-function downloadPrompt(){
- if(!currentPrompt)return;
- const blob=new Blob([currentPrompt],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="PROMPTING-prompt.txt";
- document.body.appendChild(a);
- a.click();
- a.remove();
- URL.revokeObjectURL(url);
- statusBox.textContent="✓ TXT file download started.";
-}
-
-generateBtn.addEventListener("click",generatePrompt);
-document.getElementById("regenerate").addEventListener("click",generatePrompt);
-document.getElementById("improve").addEventListener("click",improvePrompt);
-document.getElementById("explain").addEventListener("click",explainPrompt);
-document.getElementById("copy").addEventListener("click",copyPrompt);
-document.getElementById("download").addEventListener("click",downloadPrompt);
-
-document.getElementById("clear").addEventListener("click",()=>{
- idea.value="";
- currentPrompt="";
- originalIdea="";
- document.getElementById("count").textContent="0 / 5000";
- errorBox.textContent="";
- statusBox.textContent="";
- resultSection.classList.add("hidden");
- idea.focus();
+  fileInput.value = "";
+  renderFiles();
 });
 
-idea.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&e.key==="Enter")generatePrompt();
+/* READ FILE */
+async function readFile(file) {
+  const name = file.name.toLowerCase();
+
+  if (name.endsWith(".txt")) {
+    return await file.text();
+  }
+
+  if (name.endsWith(".pdf")) {
+    if (!window.pdfjsLib) {
+      throw new Error("PDF reader library failed to load.");
+    }
+
+    const pdf = await pdfjsLib.getDocument({
+      data: new Uint8Array(await file.arrayBuffer())
+    }).promise;
+
+    let text = "";
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      text += "\n" + content.items.map(x => x.str).join(" ");
+    }
+
+    return text;
+  }
+
+  if (name.endsWith(".docx")) {
+    if (!window.mammoth) {
+      throw new Error("DOCX reader library failed to load.");
+    }
+
+    const result = await mammoth.extractRawText({
+      arrayBuffer: await file.arrayBuffer()
+    });
+
+    return result.value;
+  }
+
+  if (name.endsWith(".doc")) {
+    throw new Error(
+      "Old DOC format cannot be read automatically. Please convert it to DOCX or TXT."
+    );
+  }
+
+  if (file.type.startsWith("image/")) {
+    return "[Image uploaded: " + file.name +
+      ". Image content is not sent to the current text-only AI API. Please describe the image in your idea.]";
+  }
+
+  return "";
+}
+
+/* PREPARE INPUT */
+async function prepareInput() {
+  let text = idea.value.trim();
+
+  for (const file of selectedFiles) {
+    const extracted = await readFile(file);
+
+    if (extracted) {
+      text += "\n\nUploaded file: " + file.name + "\n" + extracted;
+    }
+  }
+
+  if (text.length > 12000) {
+    throw new Error("Input is too long. Please reduce your text.");
+  }
+
+  return text;
+}
+
+/* EXTRACT PROMPT FROM API RESPONSE */
+function extractPrompt(data) {
+  if (typeof data === "string" && data.trim()) {
+    return data.trim();
+  }
+
+  if (!data || typeof data !== "object") {
+    throw new Error("Invalid API response.");
+  }
+
+  if (data.error) {
+    throw new Error(data.error);
+  }
+
+  const candidates = [
+    data.prompt,
+    data.result,
+    data.output,
+    data.text,
+    data.message,
+    data.content
+  ];
+
+  for (const value of candidates) {
+    if (typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
+  }
+
+  throw new Error("No prompt found in API response. Check Worker response format.");
+}
+
+/* CALL AI */
+async function callAI(text, button, message) {
+  const oldText = button.textContent;
+
+  generateBtn.disabled = true;
+  button.disabled = true;
+  button.textContent = "AI is thinking...";
+
+  document.querySelectorAll(".actions button").forEach(btn => {
+    btn.disabled = true;
+  });
+
+  errorBox.textContent = "";
+  statusBox.textContent = message;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        idea: text,
+        category: category,
+        style: mode
+      })
+    });
+
+    const raw = await response.text();
+
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error("Server returned invalid data. Check Worker code.");
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "API error: " + response.status);
+    }
+
+    return extractPrompt(data);
+
+  } catch (error) {
+    errorBox.textContent =
+      error.message.includes("Failed to fetch")
+        ? "Cannot connect to API. Check Worker deployment and CORS."
+        : error.message;
+
+    statusBox.textContent = "";
+    return null;
+
+  } finally {
+    generateBtn.disabled = false;
+    button.disabled = false;
+    button.textContent = oldText;
+
+    document.querySelectorAll(".actions button").forEach(btn => {
+      btn.disabled = false;
+    });
+  }
+}
+
+/* SHOW PROMPT */
+function showPrompt(prompt) {
+  currentPrompt = prompt;
+  output.textContent = prompt;
+
+  $("resultMode").textContent =
+    category.toUpperCase() + " · " +
+    mode.toUpperCase() + " · GROQ AI";
+
+  resultSection.classList.remove("hidden");
+  $("explanation").classList.add("hidden");
+}
+
+/* GENERATE */
+async function generatePrompt() {
+  errorBox.textContent = "";
+
+  let text;
+
+  try {
+    text = await prepareInput();
+  } catch (error) {
+    errorBox.textContent = error.message;
+    return;
+  }
+
+  if (text.trim().length < 3) {
+    errorBox.textContent = "Please describe your idea in more detail.";
+    return;
+  }
+
+  originalIdea = text;
+
+  const prompt = await callAI(
+    text,
+    generateBtn,
+    "Generating your prompt..."
+  );
+
+  if (prompt) {
+    showPrompt(prompt);
+    statusBox.textContent = "✓ Prompt generated successfully.";
+
+    resultSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
+
+/* IMPROVE */
+async function improvePrompt() {
+  if (!currentPrompt) return;
+
+  const btn = $("improve");
+
+  const improved = await callAI(
+    "Improve and refine this prompt. Preserve its original intent and requirements. Improve clarity, structure, detail and effectiveness. Return only the improved prompt:\n\n" +
+    currentPrompt,
+    btn,
+    "Improving your prompt..."
+  );
+
+  if (improved) {
+    showPrompt(improved);
+    statusBox.textContent = "✓ Prompt improved successfully.";
+  }
+}
+
+/* EXPLAIN */
+function explainPrompt() {
+  if (!currentPrompt) return;
+
+  const content = $("explanationContent");
+  content.replaceChildren();
+
+  const sections = [
+    ["Role", "Defines who the AI should act as."],
+    ["Objective", "Explains the main task."],
+    ["Context", "Provides background information."],
+    ["Requirements", "Lists the expected features and details."],
+    ["Constraints", "Defines limitations and restrictions."],
+    ["Expected output", "Explains the desired final result."]
+  ];
+
+  sections.forEach(([name, description]) => {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = name + ": ";
+    p.append(strong, document.createTextNode(description));
+    content.appendChild(p);
+  });
+
+  $("explanation").classList.remove("hidden");
+
+  $("explanation").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+  statusBox.textContent = "Prompt structure explained.";
+}
+
+/* COPY */
+async function copyPrompt() {
+  if (!currentPrompt) return;
+
+  try {
+    await navigator.clipboard.writeText(currentPrompt);
+    statusBox.textContent = "✓ Prompt copied to clipboard!";
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = currentPrompt;
+
+    document.body.appendChild(temp);
+    temp.select();
+
+    const copied = document.execCommand("copy");
+    temp.remove();
+
+    statusBox.textContent = copied
+      ? "✓ Prompt copied!"
+      : "Please copy manually.";
+  }
+}
+
+/* DOWNLOAD */
+function downloadPrompt() {
+  if (!currentPrompt) return;
+
+  const blob = new Blob([currentPrompt], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "PROMPTING-prompt.txt";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  statusBox.textContent = "✓ TXT download started.";
+}
+
+/* CLEAR */
+function clearAll() {
+  idea.value = "";
+  currentPrompt = "";
+  originalIdea = "";
+  selectedFiles = [];
+
+  renderFiles();
+
+  $("count").textContent = "0 / 5000";
+  errorBox.textContent = "";
+  statusBox.textContent = "";
+
+  resultSection.classList.add("hidden");
+  $("explanation").classList.add("hidden");
+
+  idea.focus();
+}
+
+/* BUTTON EVENTS */
+generateBtn.addEventListener("click", generatePrompt);
+
+$("regenerate").addEventListener("click", generatePrompt);
+$("improve").addEventListener("click", improvePrompt);
+$("explain").addEventListener("click", explainPrompt);
+$("copy").addEventListener("click", copyPrompt);
+$("download").addEventListener("click", downloadPrompt);
+$("clear").addEventListener("click", clearAll);
+
+/* CTRL + ENTER */
+idea.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    generatePrompt();
+  }
 });
+
+/* INITIALIZE */
+renderFiles();
+
 </script>
 </body>
 </html>
