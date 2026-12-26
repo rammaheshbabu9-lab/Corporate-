@@ -1,222 +1,226 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <base target="_top">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    :root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8fa}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}
-    .wrap{max-width:1100px;margin:auto;padding:14px 12px 30px}
-    header{display:flex;justify-content:center;padding:7px 0 20px}
-    .brand{border:0;background:none;cursor:pointer;padding:4px}
-    .mark{display:grid;grid-template-columns:repeat(2,23px);gap:4px}.mark i{width:23px;height:23px;background:#111;border-radius:5px;display:block}
-    .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-    select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink)}
-    .pixels{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
-    .pixel{aspect-ratio:1;border:1px solid #dfe3e8;background:#eceff2;border-radius:5px;overflow:hidden;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-    .pixel img{width:100%;height:100%;object-fit:cover}.pixel.empty{cursor:default;background:#f1f2f4}
-    .ad-area{margin:24px auto 0;max-width:728px;text-align:center}
-    .ad-label{font-size:10px;letter-spacing:2px;color:#858b94;margin-bottom:8px}
-    .ad-slot{min-height:90px;border:1px dashed #d6dbe1;border-radius:12px;background:#fff}
-    .modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:18px 10px;overflow:auto;z-index:5}
-    .modal.open{display:flex}.panel{width:min(620px,100%);background:white;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0003}
-    .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-    h2{font-size:20px;margin:0}.section{font-weight:700;margin:16px 0 10px}.field{margin:9px 0}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.upload{border:1px dashed #bfc5ce;border-radius:12px;padding:16px;text-align:center;background:#fafafa}
-    .upload input{border:0;padding:8px 0;background:transparent}.hint{color:var(--muted);font-size:11px;margin-top:5px}
-    .btn{border:0;border-radius:11px;background:#111827;color:white;padding:13px 18px;font-weight:700;cursor:pointer}
-    .btn.secondary{background:white;color:#111827;border:1px solid #d1d5db}.btn:disabled{opacity:.55;cursor:wait}
-    .full{width:100%}.close{background:#f1f2f4;border:0;border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer}
-    .status{font-size:12px;color:#4b5563;min-height:18px;margin:10px 0}.business-pop{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:4}
-    .business-pop.open{display:flex}.business-card{max-width:440px;width:100%;background:#fff;border-radius:16px;padding:18px}
-    .business-card img{max-width:100%;max-height:240px;object-fit:contain;border-radius:10px}.business-card video{width:100%;max-height:260px;margin-top:10px}
-    @media(max-width:520px){.wrap{padding:10px 8px 24px}.filters{gap:5px}.filters select{padding:10px 5px;font-size:12px}.pixels{gap:3px}.pixel{border-radius:3px}.panel{padding:15px}.two{gap:7px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILLION PIXEL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#151515}
+header{height:65px;background:#fff;display:flex;align-items:center;
+justify-content:center;position:sticky;top:0;z-index:10;
+box-shadow:0 2px 10px #0001}
+.logo{display:grid;grid-template-columns:repeat(2,17px);gap:4px;cursor:pointer}
+.logo span{width:17px;height:17px;background:#111;border-radius:4px}
+.filters{display:flex;gap:10px;padding:14px;overflow-x:auto;
+background:#fff;justify-content:center}
+select{padding:11px;border:1px solid #ddd;border-radius:8px;
+background:#fff;min-width:120px;outline:none}
+main{max-width:850px;margin:18px auto;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.pixel{aspect-ratio:1;background:#e1e4ea;border-radius:3px;
+overflow:hidden;cursor:pointer;display:flex;align-items:center;
+justify-content:center}
+.pixel img{width:100%;height:100%;object-fit:cover}
+.pixel:hover{outline:2px solid #d6a62e}
+.ad{max-width:850px;margin:20px auto;background:#fff;
+min-height:100px;border:1px dashed #ccc;display:flex;
+align-items:center;justify-content:center;color:#999;font-size:12px}
+#register{display:none;position:fixed;inset:0;background:#0009;
+z-index:30;overflow:auto;padding:20px}
+.formbox{background:#fff;max-width:550px;margin:20px auto;
+padding:22px;border-radius:14px}
+.formbox h2{margin-bottom:18px}
+.formbox h3{margin:18px 0 10px;font-size:15px}
+input,textarea{width:100%;padding:12px;margin:6px 0;
+border:1px solid #ddd;border-radius:7px;font-size:14px}
+textarea{min-height:75px}
+button{padding:12px 18px;border:0;border-radius:7px;
+background:#111;color:#fff;cursor:pointer}
+.actions{display:flex;gap:10px;margin-top:12px}
+.close{background:#777}
+@media(max-width:600px){
+.filters{justify-content:flex-start}
+main{padding:8px;margin:10px auto}
+.grid{gap:2px}
+.pixel{border-radius:2px}
+.ad{margin:15px 10px}
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <button class="brand" type="button" onclick="openRegistration()" aria-label="Business registration">
-      <span class="mark"><i></i><i></i><i></i><i></i></span>
-    </button>
-  </header>
 
-  <div class="filters">
-    <select id="stateFilter" aria-label="State" onchange="filtersChanged()"><option value="">All States</option></select>
-    <select id="districtFilter" aria-label="District" onchange="filtersChanged()"><option value="">All Districts</option></select>
-    <select id="sectorFilter" aria-label="Sector" onchange="filtersChanged()"><option value="">All Sectors</option></select>
-  </div>
+<header>
+<div class="logo" onclick="openRegistration()" title="Business Registration">
+<span></span><span></span><span></span><span></span>
+</div>
+</header>
 
-  <div id="pixelGrid" class="pixels"></div>
-
-  <section class="ad-area">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <div class="ad-slot" id="adsenseSlot"></div>
-  </section>
+<div class="filters">
+<select id="state" onchange="filterDistricts()">
+<option value="">All States</option>
+</select>
+<select id="district">
+<option value="">All Districts</option>
+</select>
+<select id="sector">
+<option value="">All Sectors</option>
+<option>Technology</option>
+<option>Manufacturing</option>
+<option>Retail</option>
+<option>Education</option>
+<option>Healthcare</option>
+<option>Food</option>
+<option>Finance</option>
+<option>Other</option>
+</select>
 </div>
 
-<div class="modal" id="registrationModal">
-  <div class="panel">
-    <div class="panel-head">
-      <h2>Business Registration</h2>
-      <button class="close" onclick="closeRegistration()" aria-label="Close">×</button>
-    </div>
-    <form id="registrationForm" onsubmit="submitForm(event)">
-      <div class="section">Business Details</div>
-      <div class="field"><label>Company Name *</label><input name="companyName" required maxlength="150" placeholder="Enter company name"></div>
-      <div class="field"><label>Owner Name *</label><input name="ownerName" required maxlength="120" placeholder="Enter owner name"></div>
-      <div class="two">
-        <div class="field"><label>Mobile Number *</label><input name="mobile" required inputmode="tel" placeholder="Mobile number"></div>
-        <div class="field"><label>WhatsApp Number *</label><input name="whatsapp" required inputmode="tel" placeholder="WhatsApp number"></div>
-      </div>
-      <div class="field"><label>Business Sector *</label>
-        <select name="sector" required><option value="">Select sector</option>
-          <option>Retail</option><option>Education</option><option>Healthcare</option><option>Technology</option>
-          <option>Food & Restaurant</option><option>Manufacturing</option><option>Agriculture</option><option>Finance</option><option>Services</option><option>Other</option>
-        </select>
-      </div>
-      <div class="two">
-        <div class="field"><label>State *</label><select name="state" id="formState" required><option value="">Select state</option></select></div>
-        <div class="field"><label>District *</label><input name="district" required placeholder="Enter district"></div>
-      </div>
-      <div class="field"><label>Full Business Address *</label><textarea name="address" required rows="2" placeholder="Enter full address"></textarea></div>
-      <div class="field"><label>Business Description</label><textarea name="businessDescription" rows="2" placeholder="About your business"></textarea></div>
+<main>
+<div class="grid" id="pixelGrid"></div>
+</main>
 
-      <div class="section">Advertising Your Business</div>
-      <div class="field"><label>Advertisement Title *</label><input name="adTitle" required maxlength="180" placeholder="Enter advertisement title"></div>
-      <div class="field"><label>Company Logo * (PNG/JPG/WEBP, max 5 MB)</label><div class="upload"><input name="logo" type="file" accept="image/png,image/jpeg,image/webp" required></div></div>
-      <div class="field"><label>Advertisement Image * (PNG/JPG/WEBP, max 5 MB)</label><div class="upload"><input name="adImage" type="file" accept="image/png,image/jpeg,image/webp" required></div></div>
-      <div class="field"><label>Advertisement Video (Optional, MP4, max 60 seconds / 30 MB)</label><div class="upload"><input name="video" type="file" accept="video/mp4" onchange="checkVideo(this)"></div><div class="hint">Video is optional. Maximum duration 60 seconds and file size 30 MB.</div></div>
-      <div class="field"><label>Advertisement Description *</label><textarea name="adDescription" required rows="3" placeholder="Enter advertisement details"></textarea></div>
-      <div class="field"><label>Advertisement Website Link</label><input name="website" type="url" placeholder="https://yourwebsite.com"></div>
-      <div class="field"><label>Social Media Links</label><input name="socialLinks" placeholder="Instagram / Facebook / YouTube link"></div>
-      <div class="hint">Your company details, logo, image and video will be shown publicly only after admin approval. Registration is free.</div>
-      <div class="status" id="formStatus" role="status"></div>
-      <button class="btn full" id="submitButton" type="submit">SUBMIT REGISTRATION</button>
-    </form>
-  </div>
+<div class="ad">ADVERTISEMENT</div>
+
+<div id="register">
+<div class="formbox">
+<h2>Business Registration</h2>
+<form id="businessForm">
+<h3>Business Details</h3>
+<input name="companyName" placeholder="Company Name *" required>
+<input name="ownerName" placeholder="Owner Name *" required>
+<input name="mobile" placeholder="Mobile Number *" required>
+<input name="whatsapp" placeholder="WhatsApp Number *" required>
+
+<select name="businessSector" required>
+<option value="">Select Business Sector *</option>
+<option>Technology</option><option>Manufacturing</option>
+<option>Retail</option><option>Education</option>
+<option>Healthcare</option><option>Food</option>
+<option>Finance</option><option>Other</option>
+</select>
+
+<select name="businessState" id="formState" required>
+<option value="">Select State *</option>
+</select>
+<input name="district" placeholder="District *" required>
+<textarea name="address" placeholder="Full Business Address *" required></textarea>
+<textarea name="businessDescription" placeholder="Business Description"></textarea>
+
+<h3>Advertising Your Business</h3>
+<input name="adTitle" placeholder="Advertisement Title *" required>
+<label>Company Logo *</label>
+<input type="file" name="logo" accept="image/*" required>
+<label>Advertisement Image *</label>
+<input type="file" name="adImage" accept="image/*" required>
+<label>Advertisement Video (Optional - MP4, Max 60 sec)</label>
+<input type="file" name="video" accept="video/mp4">
+<textarea name="adDescription" placeholder="Advertisement Description *" required></textarea>
+<input name="website" placeholder="Website Link">
+<input name="social" placeholder="Social Media Links">
+
+<div class="actions">
+<button type="submit">Submit Registration</button>
+<button type="button" class="close" onclick="closeRegistration()">Close</button>
 </div>
-
-<div class="business-pop" id="businessPopup" onclick="if(event.target===this)closeBusiness()">
-  <div class="business-card" id="businessCard"></div>
+</form>
+</div>
 </div>
 
 <script>
-const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
-let allBusinesses = [];
-let slideTimer = null;
-let slideIndex = 0;
-let visibleBusinesses = [];
+const states = [
+"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar",
+"Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh",
+"Jharkhand","Karnataka","Kerala","Madhya Pradesh",
+"Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland",
+"Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
+"Telangana","Tripura","Uttar Pradesh","Uttarakhand",
+"West Bengal","Andaman and Nicobar Islands","Chandigarh",
+"Dadra and Nagar Haveli and Daman and Diu","Delhi",
+"Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
+];
 
-function init() {
-  const fs = document.getElementById('formState');
-  STATES.forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; fs.appendChild(o); });
-  google.script.run.withSuccessHandler(loadPublic).withFailureHandler(showPublicError).getPublicData();
-  renderGrid([]);
-}
-function loadPublic(data) {
-  allBusinesses = data.businesses || [];
-  fillFilter('stateFilter', STATES);
-  fillFilter('sectorFilter', data.sectors || []);
-  filtersChanged();
-}
-function fillFilter(id, values) {
-  const el=document.getElementById(id), first=el.options[0].outerHTML;
-  el.innerHTML=first;
-  values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});
-}
-function filtersChanged() {
-  const s=document.getElementById('stateFilter').value;
-  const d=document.getElementById('districtFilter').value;
-  const c=document.getElementById('sectorFilter').value;
-  const districtEl=document.getElementById('districtFilter');
-  const current=d;
-  const districts=[...new Set(allBusinesses.filter(b=>(!s||b.state===s)).map(b=>b.district).filter(Boolean))].sort();
-  districtEl.innerHTML='<option value="">All Districts</option>';
-  districts.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;districtEl.appendChild(o);});
-  if(districts.includes(current)) districtEl.value=current;
-  const selectedDistrict=districtEl.value;
-  visibleBusinesses=allBusinesses.filter(b=>(!s||b.state===s)&&(!selectedDistrict||b.district===selectedDistrict)&&(!c||b.sector===c));
-  slideIndex=0;
-  renderCurrentSlide();
-  startSlides();
-}
-function startSlides() {
-  if(slideTimer) clearInterval(slideTimer);
-  const total=Math.max(1,Math.ceil(visibleBusinesses.length/100));
-  if(total>1) slideTimer=setInterval(()=>{slideIndex=(slideIndex+1)%total;renderCurrentSlide();},40000);
-}
-function renderCurrentSlide() {
-  const start=slideIndex*100;
-  renderGrid(visibleBusinesses.slice(start,start+100));
-}
-function renderGrid(items) {
-  const grid=document.getElementById('pixelGrid');grid.innerHTML='';
-  for(let i=0;i<100;i++){
-    const b=items[i];
-    const cell=document.createElement('button');cell.type='button';cell.className='pixel'+(b?'':' empty');
-    if(b){
-      if(b.logoUrl){const img=document.createElement('img');img.src=b.logoUrl;img.alt=b.companyName;cell.appendChild(img);}
-      else cell.textContent='•';
-      cell.title=b.companyName;
-      cell.onclick=()=>openBusiness(b);
-    } else { cell.disabled=true; }
-    grid.appendChild(cell);
+const stateSelect=document.getElementById("state");
+const formState=document.getElementById("formState");
+
+states.forEach(s=>{
+ stateSelect.add(new Option(s,s));
+ formState.add(new Option(s,s));
+});
+
+const grid=document.getElementById("pixelGrid");
+let businesses=[];
+let slide=0;
+
+function render(){
+ const state=stateSelect.value;
+ const district=document.getElementById("district").value;
+ const sector=document.getElementById("sector").value;
+
+ let filtered=businesses.filter(b=>
+ (!state||b.state===state)&&
+ (!district||b.district===district)&&
+ (!sector||b.sector===sector)
+ );
+
+ const pages=Math.max(1,Math.ceil(filtered.length/100));
+ slide=slide%pages;
+ const visible=filtered.slice(slide*100,slide*100+100);
+
+ grid.innerHTML="";
+ for(let i=0;i<100;i++){
+  const b=visible[i];
+  const cell=document.createElement("div");
+  cell.className="pixel";
+  if(b && b.logo){
+   const img=document.createElement("img");
+   img.src=b.logo;
+   img.alt=b.name||"Business";
+   cell.appendChild(img);
+   cell.title=b.name||"Business";
+   cell.onclick=()=>alert(b.name||"Business");
   }
+  grid.appendChild(cell);
+ }
 }
-function openBusiness(b) {
-  const box=document.getElementById('businessCard');
-  box.innerHTML='';
-  const title=document.createElement('h2');title.textContent=b.companyName;box.appendChild(title);
-  const subtitle=document.createElement('p');subtitle.textContent=[b.sector,b.district,b.state].filter(Boolean).join(' • ');box.appendChild(subtitle);
-  if(b.adImageUrl){const img=document.createElement('img');img.src=b.adImageUrl;img.alt=b.adTitle||b.companyName;box.appendChild(img);}
-  const ad=document.createElement('h3');ad.textContent=b.adTitle||'';box.appendChild(ad);
-  const desc=document.createElement('p');desc.textContent=b.adDescription||'';box.appendChild(desc);
-  if(b.videoUrl){const video=document.createElement('video');video.src=b.videoUrl;video.controls=true;video.playsInline=true;box.appendChild(video);}
-  if(b.website){const link=document.createElement('a');link.href=b.website;link.target='_blank';link.rel='noopener';link.textContent='Visit Website';box.appendChild(link);}
-  const close=document.createElement('button');close.className='btn secondary full';close.style.marginTop='14px';close.textContent='Close';close.onclick=closeBusiness;box.appendChild(close);
-  document.getElementById('businessPopup').classList.add('open');
+
+function filterDistricts(){
+ document.getElementById("district").innerHTML=
+ '<option value="">All Districts</option>';
+ slide=0;
+ render();
 }
-function closeBusiness(){document.getElementById('businessPopup').classList.remove('open');}
-function openRegistration(){document.getElementById('registrationModal').classList.add('open');}
-function closeRegistration(){document.getElementById('registrationModal').classList.remove('open');}
-function showPublicError(err){console.error(err);document.getElementById('pixelGrid').innerHTML='';}
-function checkVideo(input){
-  const f=input.files[0];if(!f)return;
-  if(f.type!=='video/mp4'){alert('Please select an MP4 video.');input.value='';return;}
-  if(f.size>30*1024*1024){alert('Video must be 30 MB or smaller.');input.value='';return;}
-  const url=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';v.src=url;
-  v.onloadedmetadata=()=>{URL.revokeObjectURL(url);if(v.duration>60){alert('Video must be 60 seconds or shorter.');input.value='';}};
+
+document.getElementById("district").onchange=()=>{slide=0;render()};
+document.getElementById("sector").onchange=()=>{slide=0;render()};
+
+setInterval(()=>{
+ const state=stateSelect.value;
+ const district=document.getElementById("district").value;
+ const sector=document.getElementById("sector").value;
+ const filtered=businesses.filter(b=>
+ (!state||b.state===state)&&
+ (!district||b.district===district)&&
+ (!sector||b.sector===sector)
+ );
+ const pages=Math.max(1,Math.ceil(filtered.length/100));
+ if(pages>1){slide=(slide+1)%pages;render()}
+},40000);
+
+function openRegistration(){
+ document.getElementById("register").style.display="block";
 }
-function fileToData(file){
-  return new Promise((resolve,reject)=>{if(!file){resolve(null);return;}const r=new FileReader();r.onload=()=>resolve({name:file.name,mimeType:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file);});
+function closeRegistration(){
+ document.getElementById("register").style.display="none";
 }
-async function submitForm(event){
-  event.preventDefault();
-  const form=event.target,fd=new FormData(form),status=document.getElementById('formStatus'),button=document.getElementById('submitButton');
-  const logo=form.elements.logo.files[0],adImage=form.elements.adImage.files[0],video=form.elements.video.files[0];
-  if(!logo||!adImage){status.textContent='Company logo and advertisement image are required.';return;}
-  if(logo.size>5*1024*1024||adImage.size>5*1024*1024){status.textContent='Each image must be 5 MB or smaller.';return;}
-  if(video&&video.size>30*1024*1024){status.textContent='Video must be 30 MB or smaller.';return;}
-  button.disabled=true;button.textContent='SUBMITTING...';status.textContent='Uploading files. Please wait.';
-  try{
-    const payload={
-      companyName:fd.get('companyName'),ownerName:fd.get('ownerName'),mobile:fd.get('mobile'),whatsapp:fd.get('whatsapp'),
-      sector:fd.get('sector'),state:fd.get('state'),district:fd.get('district'),address:fd.get('address'),
-      businessDescription:fd.get('businessDescription'),adTitle:fd.get('adTitle'),adDescription:fd.get('adDescription'),
-      website:fd.get('website'),socialLinks:fd.get('socialLinks'),
-      logo:await fileToData(logo),adImage:await fileToData(adImage),video:video?await fileToData(video):null
-    };
-    google.script.run.withSuccessHandler(res=>{
-      status.textContent=res.message||'Submitted successfully.';
-      form.reset();button.disabled=false;button.textContent='SUBMIT REGISTRATION';
-      setTimeout(closeRegistration,2200);
-    }).withFailureHandler(err=>{
-      status.textContent=err.message||String(err);button.disabled=false;button.textContent='SUBMIT REGISTRATION';
-    }).submitRegistration(payload);
-  }catch(err){status.textContent=err.message||String(err);button.disabled=false;button.textContent='SUBMIT REGISTRATION';}
-}
-window.addEventListener('load',init);
+
+document.getElementById("businessForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ alert("Backend connection required. Registration is not saved yet.");
+});
+
+render();
 </script>
 </body>
 </html>
