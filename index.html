@@ -1,818 +1,131 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>PROMPTING — AI Workspace</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#171717;--grey:#777;--line:#e8e8e8;--bg:#fff}
-body{font-family:Arial,sans-serif;background:white;color:var(--black)}
-button,textarea,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}
-.app{height:100dvh;display:flex;overflow:hidden}
-.sidebar{width:255px;background:#f8f8f8;border-right:1px solid var(--line);padding:18px 13px;display:flex;flex-direction:column;flex-shrink:0;transition:.2s}
-.brandrow{display:flex;align-items:center;justify-content:space-between;padding:3px 7px 22px}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1.5px}
-.logo-o{display:inline-block;width:15px;height:15px;border:3px solid #111;border-right-color:transparent;border-radius:50%;animation:spin 2s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.iconbtn{border:0;background:transparent;border-radius:8px;padding:9px;font-size:19px;color:#444}
-.iconbtn:hover,.sidebtn:hover{background:#eee}
-.newchat{width:100%;border:1px solid #ddd;background:#fff;border-radius:9px;padding:12px;text-align:left;font-size:13px;font-weight:bold;margin-bottom:12px}
-.sidebtn{width:100%;border:0;background:transparent;border-radius:8px;padding:11px;text-align:left;font-size:13px;color:#333;margin:2px 0}
-.sidebtn.active{background:#eaeaea;font-weight:bold}
-.sideheading{font-size:10px;color:#999;font-weight:bold;letter-spacing:1px;padding:22px 10px 9px}
-.history{overflow:auto;flex:1}
-.historyitem{display:flex;align-items:center;gap:6px}
-.historyitem button{border:0;background:transparent;text-align:left;padding:10px;border-radius:7px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#555}
-.historyitem .deletechat{flex:0 0 auto;padding:7px}
-.sidebarbottom{border-top:1px solid var(--line);padding-top:12px}
-.profile{font-size:12px;color:#777;padding:10px}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
-.topbar{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
-.top-left{display:flex;align-items:center;gap:12px}
-.top-title{font-size:14px;font-weight:bold}
-.modebar{display:flex;gap:5px}
-.modebar button{border:1px solid #eee;background:white;border-radius:7px;padding:7px 9px;font-size:11px}
-.modebar button.active{background:#171717;color:white}
-.workspace{display:flex;flex-direction:column;flex:1;min-height:0;max-width:950px;width:100%;margin:auto}
-.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
-.welcome-logo{font-size:38px;font-weight:900;letter-spacing:-2px;margin-bottom:18px}
-.welcome h1{font-size:30px;letter-spacing:-1px;margin-bottom:12px}
-.welcome p{font-size:14px;color:#888;line-height:1.7}
-.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:27px;max-width:700px}
-.suggestion{border:1px solid #e5e5e5;background:white;padding:11px 14px;border-radius:20px;font-size:12px;color:#555}
-.messages{flex:1;overflow-y:auto;padding:24px 22px 30px;display:none;scroll-behavior:smooth}
-.message{display:flex;gap:13px;margin:0 auto 27px;max-width:780px;align-items:flex-start}
-.avatar{width:29px;height:29px;border-radius:50%;background:#171717;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
-.message.user .avatar{background:#e9e9e9;color:#222}
-.messagebody{min-width:0;flex:1;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:3px}
-.messagebody pre{white-space:pre-wrap;overflow:auto;background:#f5f5f5;padding:14px;border-radius:9px;margin:12px 0;font-size:12px}
-.messageactions{display:flex;gap:5px;margin-top:9px}
-.messageactions button{border:0;background:transparent;color:#888;padding:5px 8px;font-size:11px}
-.typing{color:#888}
-.composer-area{padding:10px 20px 17px;flex-shrink:0}
-.composer{max-width:820px;margin:auto;border:1px solid #ddd;border-radius:17px;padding:12px 14px;box-shadow:0 4px 18px #00000008}
-.composer textarea{display:block;width:100%;border:0;outline:0;resize:none;min-height:45px;max-height:180px;padding:7px 3px;font-size:14px;line-height:1.6}
-.composerbottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.composerleft,.composerright{display:flex;align-items:center;gap:7px}
-.roundbtn{width:34px;height:34px;border:0;border-radius:50%;background:#f3f3f3;font-size:18px}
-.sendbtn{width:36px;height:36px;border:0;border-radius:50%;background:#171717;color:white;font-size:17px}
-.attachments{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0}
-.filetag{font-size:11px;background:#f3f3f3;border-radius:7px;padding:6px 9px}
-.disclaimer{text-align:center;font-size:10px;color:#999;margin-top:9px}
-.page{display:none;flex:1;overflow:auto;padding:28px 20px}
-.inner{max-width:820px;margin:auto}
-.hero{text-align:center;margin:15px 0 28px}
-.hero h1{font-size:34px;letter-spacing:-1.5px;margin:10px 0}
-.hero p{font-size:13px;color:#888;line-height:1.6}
-.panel{border:1px solid #e5e5e5;border-radius:13px;padding:16px;margin-bottom:16px}
-.panel label{display:block;font-size:12px;font-weight:bold;margin:12px 0 7px}
-.panel input,.panel textarea,.panel select{width:100%;border:1px solid #e5e5e5;border-radius:8px;padding:12px;outline:none;background:white;font-size:13px}
-.panel textarea{min-height:110px;resize:vertical;line-height:1.6}
-.panel select{max-width:100%}
-.primary{border:0;background:#171717;color:white;padding:12px 17px;border-radius:8px;font-size:12px;font-weight:bold}
-.secondary{border:1px solid #ddd;background:white;color:#222;padding:10px 13px;border-radius:8px;font-size:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:18px;font-size:13px;line-height:1.8;margin-top:15px}
-.small{font-size:11px;color:#888}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-.toolcard{border:1px solid #e8e8e8;border-radius:11px;background:white;padding:15px;text-align:left}
-.toolcard b{display:block;font-size:13px;margin-bottom:6px}
-.toolcard span{font-size:11px;color:#888;line-height:1.5}
-.hidden{display:none!important}
-.error{font-size:12px;color:#b00020;margin-top:10px;white-space:pre-wrap}
-.mobile-only{display:none}
-#docPreview{font-family:Arial,sans-serif;background:white;color:#111;padding:30px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:700px){
-.sidebar{position:fixed;z-index:20;left:-280px;top:0;bottom:0;box-shadow:8px 0 30px #00000012}
-.sidebar.open{left:0}
-.mobile-only{display:inline-block}
-.topbar{padding:0 12px;height:55px}
-.messages{padding:20px 13px}
-.composer-area{padding:8px 10px 12px}
-.welcome h1{font-size:26px}
-.hero h1{font-size:29px}
-.grid{grid-template-columns:1fr}
-.page{padding:20px 13px}
-}
-</style>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
+    .top{height:66px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee}
+    .logo{border:0;background:#fff;display:grid;grid-template-columns:repeat(2,10px);gap:4px;padding:10px;cursor:pointer}
+    .logo i{width:10px;height:10px;background:#111;border-radius:3px;display:block}
+    .filters{max-width:760px;margin:14px auto;padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    select,input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;background:#fff;font:inherit;min-width:0}
+    .wall{max-width:760px;margin:12px auto;padding:0 12px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+    .pixel{aspect-ratio:1;border:1px solid #e7e7e7;background:#f7f7f7;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;font-size:9px;color:#666}
+    .pixel img{width:100%;height:100%;object-fit:cover}.pixel.filled{background:#e9f1ff;border-color:#cbdafa}
+    .modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;overflow:auto;padding:18px}
+    .panel{max-width:620px;margin:20px auto;background:white;border-radius:16px;padding:20px}
+    .panel h2{margin:0 0 14px;font-size:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .wide{grid-column:1/-1}label{font-size:12px;color:#555;display:block;margin:2px 0 5px}
+    .field{min-width:0}.actions{display:flex;gap:8px;margin-top:14px}
+    button.primary,button.secondary{border:0;border-radius:9px;padding:12px 16px;cursor:pointer}
+    .primary{background:#111;color:#fff;flex:1}.secondary{background:#eee;color:#111}
+    .note{font-size:12px;color:#666;margin:10px 0}.hidden{display:none!important}
+    #message{font-size:13px;margin-top:10px;white-space:pre-wrap}
+    .admin{max-width:760px;margin:24px auto;padding:12px;border-top:1px solid #eee}
+    .admin h3{font-size:14px;font-weight:600}.adminrow{border:1px solid #eee;padding:10px;border-radius:9px;margin:8px 0;font-size:13px}
+    @media(max-width:520px){.filters{grid-template-columns:1fr 1fr}.filters select:last-child{grid-column:1/-1}.wall{gap:3px;padding:0 8px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:16px;margin:4px auto}}
+  </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brandrow">
-    <div class="logo">PR<span class="logo-o"></span>MPTING</div>
-    <button class="iconbtn" id="closeSidebar">✕</button>
-  </div>
-  <button class="newchat" id="newChat">＋ &nbsp; New chat</button>
-  <button class="sidebtn active" data-page="chat">◉ &nbsp; AI Chat</button>
-  <button class="sidebtn" data-page="code">⌘ &nbsp; Code Studio</button>
-  <button class="sidebtn" data-page="docs">▤ &nbsp; Documents Studio</button>
-  <button class="sidebtn" data-page="research">⌕ &nbsp; Research Studio</button>
-  <button class="sidebtn" data-page="prompt">✳ &nbsp; Prompt Generator</button>
-  <div class="sideheading">RECENT CHATS</div>
-  <div class="history" id="history"></div>
-  <div class="sidebarbottom">
-    <button class="sidebtn" id="clearHistory">⌫ &nbsp; Clear chat history</button>
-    <div class="profile">PROMPTING · Guest mode</div>
-  </div>
-</aside>
+  <header class="top">
+    <button class="logo" aria-label="Business registration" onclick="openRegistration()"><i></i><i></i><i></i><i></i></button>
+  </header>
 
-<section class="main">
-<header class="topbar">
-  <div class="top-left">
-    <button class="iconbtn mobile-only" id="menuBtn">☰</button>
-    <div class="top-title" id="pageTitle">AI Chat</div>
-  </div>
-  <div class="modebar" id="modebar">
-    <button class="active" data-mode="Professional">Professional</button>
-    <button data-mode="Simple">Simple</button>
-    <button data-mode="Advanced">Advanced</button>
-  </div>
-</header>
+  <section class="filters">
+    <select id="stateFilter" onchange="updateDistricts();renderWall()"><option value="">All States</option></select>
+    <select id="districtFilter" onchange="renderWall()"><option value="">All Districts</option></select>
+    <select id="sectorFilter" onchange="renderWall()"><option value="">All Sectors</option></select>
+  </section>
 
-<section class="workspace" id="chatPage">
-  <div class="welcome" id="welcome">
-    <div class="welcome-logo">PROMPTING</div>
-    <h1>What can I help with?</h1>
-    <p>Ask anything. Create ideas. Write, learn and build with AI.</p>
-    <div class="suggestions">
-      <button class="suggestion" data-text="Write a professional email">✍ Professional email</button>
-      <button class="suggestion" data-text="Help me write and debug code">⌘ Help me write code</button>
-      <button class="suggestion" data-text="Suggest a practical business idea">✳ Business idea</button>
-      <button class="suggestion" data-text="Create an image generation prompt">▧ Image prompt</button>
+  <main id="wall" class="wall"></main>
+
+  <section class="admin">
+    <h3>Admin</h3>
+    <div class="formgrid">
+      <div class="field"><label>Admin Key</label><input id="adminKey" type="password" placeholder="Admin key"></div>
+      <div class="field" style="display:flex;align-items:end"><button class="primary" onclick="loadPending()">Load Pending</button></div>
     </div>
-  </div>
-  <div class="messages" id="messages"></div>
-  <div class="composer-area">
-    <div class="composer">
-      <div class="attachments" id="chatFiles"></div>
-      <textarea id="chatInput" rows="1" placeholder="Message PROMPTING..."></textarea>
-      <div class="composerbottom">
-        <div class="composerleft">
-          <button class="roundbtn" id="attachBtn" title="Upload files">＋</button>
-          <span class="small">Attach files</span>
+    <div id="pending"></div>
+  </section>
+
+  <div class="modal" id="registrationModal">
+    <div class="panel">
+      <h2>Business Registration</h2>
+      <p class="note">FREE REGISTRATION</p>
+      <form id="registrationForm" onsubmit="submitForm(event)">
+        <div class="formgrid">
+          <div class="field"><label>Business Name *</label><input name="businessName" required></div>
+          <div class="field"><label>Owner Name *</label><input name="ownerName" required></div>
+          <div class="field"><label>Business Sector *</label><select name="sector" id="formSector" required></select></div>
+          <div class="field"><label>State *</label><select name="state" id="formState" required onchange="formDistricts()"></select></div>
+          <div class="field"><label>District *</label><select name="district" id="formDistrict" required></select></div>
+          <div class="field"><label>Mobile Number *</label><input name="mobile" inputmode="numeric" maxlength="10" required></div>
+          <div class="field"><label>WhatsApp Number</label><input name="whatsapp" inputmode="numeric" maxlength="10"></div>
+          <div class="field wide"><label>Full Business Address *</label><textarea name="address" rows="2" required></textarea></div>
+          <div class="field wide"><label>Business Description</label><textarea name="description" rows="2"></textarea></div>
+          <div class="field wide"><label>Products / Services</label><textarea name="products" rows="2"></textarea></div>
+          <div class="field"><label>Business Logo</label><input name="logo" type="file" accept="image/*"></div>
+          <div class="field"><label>Business Photos</label><input name="photos" type="file" accept="image/*" multiple></div>
+          <div class="field"><label>Website</label><input name="website" type="url"></div>
+          <div class="field"><label>Instagram URL</label><input name="instagram" type="url"></div>
+          <div class="field"><label>Facebook URL</label><input name="facebook" type="url"></div>
+          <div class="field"><label>YouTube URL</label><input name="youtube" type="url"></div>
+          <div class="field wide"><label>Google Maps Location URL</label><input name="maps" type="url"></div>
         </div>
-        <button class="sendbtn" id="sendBtn" title="Send">↑</button>
-      </div>
-    </div>
-    <div class="disclaimer">PROMPTING can make mistakes. Check important information.</div>
-  </div>
-</section>
-
-<section class="page" id="codePage">
-<div class="inner">
-  <div class="hero"><h1>AI Code Studio</h1><p>Write, understand, debug and improve software code.</p></div>
-  <div class="grid">
-    <button class="toolcard" data-code="Explain this code step by step:"><b>Explain Code</b><span>Understand code in simple language.</span></button>
-    <button class="toolcard" data-code="Find bugs and fix this code. Explain each fix:"><b>Debug Code</b><span>Find errors and suggest corrections.</span></button>
-    <button class="toolcard" data-code="Write complete working code for this requirement:"><b>Generate Code</b><span>Create programs and applications.</span></button>
-    <button class="toolcard" data-code="Prepare interview questions and answers about:"><b>Interview Prep</b><span>Prepare for software interviews.</span></button>
-  </div>
-  <div class="panel">
-    <label>Technology</label>
-    <select id="codeTech">
-      <option>Java</option><option>Python</option><option>JavaScript</option>
-      <option>Spring Boot</option><option>React</option><option>Angular</option>
-      <option>SQL</option><option>MySQL</option><option>PostgreSQL</option>
-      <option>AWS</option><option>Azure</option><option>Databricks</option>
-      <option>Spark / Scala</option><option>Docker / Kubernetes</option>
-      <option>HTML / CSS</option><option>C / C++</option><option>Other</option>
-    </select>
-    <label>Your requirement or code</label>
-    <textarea id="codeIdea" placeholder="Paste your code or describe what you want to build..."></textarea>
-    <div class="actions"><button class="primary" id="codeRun">Ask AI ↗</button></div>
-    <div class="error" id="codeError"></div>
-    <div class="result hidden" id="codeResult"></div>
-    <div class="actions hidden" id="codeActions">
-      <button class="secondary" id="codeCopy">Copy</button>
-      <button class="secondary" id="codeToChat">Continue in Chat</button>
+        <div class="actions"><button class="primary" id="submitBtn" type="submit">Submit Registration</button><button class="secondary" type="button" onclick="closeRegistration()">Close</button></div>
+        <div id="message"></div>
+      </form>
     </div>
   </div>
-</div>
-</section>
-
-<section class="page" id="docsPage">
-<div class="inner">
-  <div class="hero"><h1>AI Documents Studio</h1><p>Create professional study notes, technical guides and documents.</p></div>
-  <div class="grid">
-    <button class="toolcard" data-doc="Java Complete Notes"><b>Java Notes</b><span>Core Java, OOP, Collections, Java 8 and more.</span></button>
-    <button class="toolcard" data-doc="Python Complete Notes"><b>Python Notes</b><span>Basics to advanced Python.</span></button>
-    <button class="toolcard" data-doc="Spring Boot Complete Notes"><b>Spring Boot</b><span>REST APIs, JPA, Security and projects.</span></button>
-    <button class="toolcard" data-doc="SQL Complete Notes"><b>SQL Notes</b><span>Queries, joins, subqueries and practice.</span></button>
-    <button class="toolcard" data-doc="Software Developer Interview Preparation"><b>Interview Preparation</b><span>Questions and answers for IT roles.</span></button>
-    <button class="toolcard" data-doc="Full Stack Developer Learning Roadmap"><b>Developer Roadmap</b><span>Skills, projects and learning plan.</span></button>
-  </div>
-  <div class="panel">
-    <label>Document topic</label>
-    <input id="docTopic" placeholder="Example: Java Complete Notes"/>
-    <label>Document type</label>
-    <select id="docType">
-      <option>Study Notes</option><option>Interview Preparation</option>
-      <option>Technical Tutorial</option><option>Project Report</option>
-      <option>Business Plan</option><option>Learning Roadmap</option>
-      <option>Question Bank</option><option>Resume Content</option>
-    </select>
-    <label>Language</label>
-    <select id="docLanguage">
-      <option>English</option><option>Telugu</option><option>Hindi</option>
-      <option>Tamil</option><option>Kannada</option><option>Malayalam</option>
-      <option>Marathi</option><option>Bengali</option>
-    </select>
-    <label>Learning level</label>
-    <select id="docLevel">
-      <option>Beginner to Advanced</option><option>Beginner</option>
-      <option>Intermediate</option><option>Advanced</option>
-      <option>Experienced Professional</option>
-    </select>
-    <div class="actions"><button class="primary" id="docGenerate">Create Document ↗</button></div>
-    <div class="error" id="docError"></div>
-  </div>
-  <div class="panel hidden" id="docOutputPanel">
-    <b id="docOutputTitle">Your Document</b>
-    <div class="result" id="docOutput"></div>
-    <div class="actions">
-      <button class="primary" id="pdfDownload">Download PDF</button>
-      <button class="secondary" id="docxDownload">Download DOCX</button>
-      <button class="secondary" id="copyDoc">Copy Text</button>
-    </div>
-    <p class="small" style="margin-top:12px">PDF uses your browser's rendered fonts. DOCX is editable in Microsoft Word and compatible editors.</p>
-  </div>
-</div>
-</section>
-
-<section class="page" id="researchPage">
-<div class="inner">
-  <div class="hero"><h1>AI Research Studio</h1><p>Explore software concepts, compare technologies and build learning plans.</p></div>
-  <div class="panel">
-    <label>Research topic</label>
-    <textarea id="researchTopic" placeholder="Example: Java Spring Boot vs Node.js for enterprise applications"></textarea>
-    <label>Research depth</label>
-    <select id="researchDepth"><option>Detailed</option><option>Beginner friendly</option><option>Technical deep dive</option><option>Comparison</option></select>
-    <div class="actions"><button class="primary" id="researchRun">Research with AI ↗</button></div>
-    <div class="error" id="researchError"></div>
-    <div class="result hidden" id="researchResult"></div>
-    <div class="actions hidden" id="researchActions"><button class="secondary" id="researchCopy">Copy</button><button class="secondary" id="researchChat">Continue in Chat</button></div>
-  </div>
-</div>
-</section>
-
-<section class="page" id="promptPage">
-<div class="inner">
-  <div class="hero">
-    <div class="small">YOUR PERSONAL AI PROMPT ENGINEER</div>
-    <h1>What do you want to create?</h1>
-    <p>Describe your idea. Let AI transform it into a powerful prompt.</p>
-  </div>
-  <div class="panel">
-    <label>Your idea</label>
-    <textarea id="genIdea" maxlength="5000" placeholder="Describe your idea here..."></textarea>
-    <label>Category</label>
-    <select id="genCategory">
-      <option>General</option><option>Coding</option><option>Image Generation</option>
-      <option>Business</option><option>Content Writing</option><option>Marketing</option>
-      <option>Education</option><option>Software Development</option>
-    </select>
-    <label>Style</label>
-    <select id="genStyle"><option>Professional</option><option>Simple</option><option>Advanced</option></select>
-    <div class="actions"><button class="primary" id="genButton">Generate with AI ↗</button></div>
-    <div class="error" id="genError"></div>
-    <div class="result hidden" id="genResult"></div>
-    <div class="actions hidden" id="genActions">
-      <button class="secondary" id="copyGen">Copy</button>
-      <button class="secondary" id="downloadGen">Download TXT</button>
-      <button class="secondary" id="useInChat">Continue in Chat</button>
-    </div>
-  </div>
-</div>
-</section>
-</section>
-</div>
-
-<input type="file" id="fileInput" hidden multiple accept=".txt,.pdf,.docx,image/*">
 
 <script>
-"use strict";
-
-const API_URL="https://prompting-api.rammaheshbabu9.workers.dev/";
-const MAX_FILES=5,MAX_SIZE=5*1024*1024;
-const $=id=>document.getElementById(id);
-
-let chats=[];
-let activeChatId=null;
-let selectedFiles=[];
-let busy=false;
-let currentMode="Professional";
-let generatedPrompt="";
-let currentDocument="";
-let codeAnswer="";
-let researchAnswer="";
-
-try{
-  chats=JSON.parse(localStorage.getItem("prompting_chats")||"[]");
-  if(!Array.isArray(chats))chats=[];
-}catch(e){chats=[]}
-
-if(window.pdfjsLib){
-  pdfjsLib.GlobalWorkerOptions.workerSrc=
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-}
-
-function persist(){
-  try{
-    const safe=chats.map(c=>({
-      ...c,
-      messages:c.messages.map(m=>({
-        role:m.role,
-        content:Array.isArray(m.content)
-          ?m.content.filter(x=>x.type==="text").map(x=>x.text).join("\n")+" [Image not saved after refresh]"
-          :m.content
-      }))
-    }));
-    localStorage.setItem("prompting_chats",JSON.stringify(safe));
-  }catch(e){console.warn("History storage full",e)}
-}
-
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function currentChat(){return chats.find(c=>c.id===activeChatId)}
-
-function showPage(name){
-  const pages=["chat","code","docs","research","prompt"];
-  pages.forEach(p=>{
-    const el=$(p==="chat"?"chatPage":p+"Page");
-    if(el)el.style.display=p===name?(p==="chat"?"flex":"block"):"none";
-  });
-  const titles={chat:"AI Chat",code:"Code Studio",docs:"Documents Studio",research:"Research Studio",prompt:"Prompt Generator"};
-  $("pageTitle").textContent=titles[name];
-  $("modebar").style.display=name==="chat"?"flex":"none";
-  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-  $("sidebar").classList.remove("open");
-}
-
-function newChat(){
-  activeChatId=null;
-  $("messages").innerHTML="";
-  $("messages").style.display="none";
-  $("welcome").style.display="flex";
-  $("chatInput").value="";
-  selectedFiles=[];
-  renderFiles();
-  showPage("chat");
-  renderHistory();
-}
-
-function renderHistory(){
-  const root=$("history");
-  root.innerHTML="";
-  chats.slice().reverse().forEach(c=>{
-    const row=document.createElement("div");
-    row.className="historyitem";
-    const b=document.createElement("button");
-    b.textContent=c.title||"New chat";
-    b.onclick=()=>openChat(c.id);
-    const d=document.createElement("button");
-    d.className="deletechat";d.textContent="×";
-    d.onclick=()=>{
-      chats=chats.filter(x=>x.id!==c.id);
-      if(activeChatId===c.id)newChat();
-      persist();renderHistory();
-    };
-    row.append(b,d);root.append(row);
-  });
-}
-
-function openChat(chatId){
-  const c=chats.find(x=>x.id===chatId);
-  if(!c)return;
-  activeChatId=chatId;
-  $("welcome").style.display="none";
-  $("messages").style.display="block";
-  $("messages").innerHTML="";
-  c.messages.forEach(m=>{
-    const text=typeof m.content==="string"?m.content:
-      (m.content||[]).filter(x=>x.type==="text").map(x=>x.text).join("\n")+" [Image attachment]";
-    addMessage(m.role,text);
-  });
-  showPage("chat");scrollBottom();
-}
-
-function addMessage(role,content,withActions=false){
-  const wrap=document.createElement("div");
-  wrap.className="message "+role;
-  const avatar=document.createElement("div");
-  avatar.className="avatar";avatar.textContent=role==="user"?"Y":"P";
-  const body=document.createElement("div");
-  body.className="messagebody";body.textContent=content;
-  wrap.append(avatar,body);
-  if(role==="assistant"&&withActions){
-    const bar=document.createElement("div");bar.className="messageactions";
-    const copy=document.createElement("button");copy.textContent="Copy";
-    copy.onclick=()=>copyText(content);
-    const regen=document.createElement("button");regen.textContent="Regenerate";
-    regen.onclick=regenerateLast;
-    bar.append(copy,regen);body.append(bar);
-  }
-  $("messages").append(wrap);
-  return body;
-}
-
-function scrollBottom(){
-  $("messages").scrollTop=$("messages").scrollHeight;
-}
-
-function copyText(text){
-  navigator.clipboard?.writeText(text).then(()=>alert("Copied!"))
-    .catch(()=>alert("Copy not available in this browser."));
-}
-
-async function api(payload){
-  const r=await fetch(API_URL,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(payload)
-  });
-  const raw=await r.text();
-  let data;
-  try{data=JSON.parse(raw)}catch(e){throw Error("Invalid server response. Check Worker deployment.")}
-  if(!r.ok||data.error)throw Error(data.error||"API error "+r.status);
-  if(!data.reply)throw Error("AI returned an empty response.");
-  return data.reply;
-}
-
-function renderFiles(){
-  const root=$("chatFiles");root.innerHTML="";
-  selectedFiles.forEach((f,i)=>{
-    const tag=document.createElement("span");tag.className="filetag";
-    tag.textContent="📎 "+f.name+" ";
-    const x=document.createElement("button");x.textContent="×";
-    x.style.border="0";x.style.background="transparent";
-    x.onclick=()=>{selectedFiles.splice(i,1);renderFiles()};
-    tag.append(x);root.append(tag);
-  });
-}
-
-$("attachBtn").onclick=()=>$("fileInput").click();
-
-$("fileInput").onchange=()=>{
-  for(const f of Array.from($("fileInput").files||[])){
-    if(selectedFiles.length>=MAX_FILES){alert("Maximum 5 files allowed.");break}
-    if(f.size>MAX_SIZE){alert(f.name+" is larger than 5 MB.");continue}
-    const ok=/\.(txt|pdf|docx|png|jpg|jpeg|webp|gif)$/i.test(f.name);
-    if(!ok){alert("Unsupported file: "+f.name);continue}
-    if(!selectedFiles.some(x=>x.name===f.name&&x.size===f.size))selectedFiles.push(f);
-  }
-  $("fileInput").value="";renderFiles();
+const states = {
+ "Andhra Pradesh":["All Districts","Anakapalli","Anantapur","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],
+ "Telangana":["All Districts","Adilabad","Bhadradri Kothagudem","Hanumakonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Komaram Bheem Asifabad","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal-Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],
+ "Tamil Nadu":["All Districts","Chennai","Coimbatore","Madurai","Salem","Tiruchirappalli"],
+ "Karnataka":["All Districts","Bengaluru Urban","Mysuru","Belagavi","Dharwad"],
+ "Kerala":["All Districts","Ernakulam","Thiruvananthapuram","Kozhikode"],
+ "Maharashtra":["All Districts","Mumbai","Pune","Nagpur","Nashik"],
+ "Delhi":["All Districts","Central Delhi","New Delhi","South Delhi"],
+ "Uttar Pradesh":["All Districts","Lucknow","Kanpur Nagar","Varanasi","Agra"]
 };
-
-async function extractFile(file){
-  const n=file.name.toLowerCase();
-  if(n.endsWith(".txt"))return await file.text();
-
-  if(n.endsWith(".pdf")){
-    if(!window.pdfjsLib)throw Error("PDF reader could not load.");
-    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
-    let text="";
-    for(let i=1;i<=pdf.numPages;i++){
-      const page=await pdf.getPage(i);
-      const content=await page.getTextContent();
-      text+=content.items.map(x=>x.str).join(" ")+"\n";
-    }
-    return text||"[This PDF may contain scanned pages without selectable text.]";
-  }
-
-  if(n.endsWith(".docx")){
-    if(!window.mammoth)throw Error("DOCX reader could not load.");
-    const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-    return result.value;
-  }
-
-  return "";
+const sectors=["Agriculture","Automobiles","Education","Food & Restaurants","Healthcare","Manufacturing","Real Estate","Retail","Technology","Transport","Other"];
+let approved=[];
+function fillSelect(el, items, first){el.innerHTML='';(first?[first,...items]:items).forEach(v=>{const o=document.createElement('option');o.value=v===first?'':v;o.textContent=v;el.appendChild(o)})}
+function init(){
+ fillSelect(document.getElementById('stateFilter'),Object.keys(states),'All States');
+ fillSelect(document.getElementById('sectorFilter'),sectors,'All Sectors');
+ fillSelect(document.getElementById('formState'),Object.keys(states),null);
+ fillSelect(document.getElementById('formSector'),sectors,'Select Sector');
+ updateDistricts();formDistricts();renderWall();refreshApproved();
 }
-
-async function imageData(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const img=new Image();
-      img.onload=()=>{
-        const max=1400;
-        const scale=Math.min(1,max/Math.max(img.width,img.height));
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.round(img.width*scale);
-        canvas.height=Math.round(img.height*scale);
-        const ctx=canvas.getContext("2d");
-        ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL("image/jpeg",0.82));
-      };
-      img.onerror=()=>reject(Error("Could not read image."));
-      img.src=reader.result;
-    };
-    reader.onerror=()=>reject(Error("Could not load image."));
-    reader.readAsDataURL(file);
-  });
+function updateDistricts(){const s=document.getElementById('stateFilter').value;fillSelect(document.getElementById('districtFilter'),s?states[s]:['All Districts'],'All Districts')}
+function formDistricts(){const s=document.getElementById('formState').value;fillSelect(document.getElementById('formDistrict'),states[s]||['Select State'],'Select District')}
+function openRegistration(){document.getElementById('registrationModal').style.display='block'}
+function closeRegistration(){document.getElementById('registrationModal').style.display='none'}
+function renderWall(){
+ const state=document.getElementById('stateFilter').value,district=document.getElementById('districtFilter').value,sector=document.getElementById('sectorFilter').value;
+ const list=approved.filter(x=>(!state||x.state===state)&&(!district||district==='All Districts'||x.district===district)&&(!sector||x.sector===sector));
+ const wall=document.getElementById('wall');wall.innerHTML='';
+ for(let i=0;i<100;i++){const p=document.createElement('button');p.className='pixel';const b=list[i];if(b){p.classList.add('filled');p.title=b.name;if(b.logo){const img=document.createElement('img');img.src=b.logo;p.appendChild(img)}else p.textContent=b.name.slice(0,2).toUpperCase()}else{p.title='Available pixel';p.textContent=''}wall.appendChild(p)}
 }
-
-async function buildContent(text,files){
-  const parts=[];
-  let combined=text;
-  for(const f of files){
-    if(f.type.startsWith("image/")){
-      parts.push({type:"image_url",image_url:{url:await imageData(f)}});
-    }else{
-      const extracted=await extractFile(f);
-      combined+="\n\n[Attached document: "+f.name+"]\n"+extracted;
-    }
-  }
-  if(combined.length>50000)throw Error("Document text is too long. Please use a smaller file.");
-  parts.unshift({type:"text",text:combined||"Please inspect the attached image or file and help me."});
-  return parts.length===1?parts[0].text:parts;
+function refreshApproved(){google.script.run.withSuccessHandler(data=>{approved=data||[];renderWall()}).getApprovedPixels()}
+function fileData(file){return new Promise((resolve,reject)=>{if(!file)return resolve(null);const r=new FileReader();r.onload=()=>resolve({name:file.name,mimeType:file.type,data:r.result.split(',')[1]});r.onerror=reject;r.readAsDataURL(file)})}
+async function submitForm(e){
+ e.preventDefault();const form=e.target,btn=document.getElementById('submitBtn'),msg=document.getElementById('message');btn.disabled=true;btn.textContent='Submitting...';msg.textContent='';
+ try{
+  const fd=new FormData(form),d={};['businessName','ownerName','sector','state','district','mobile','whatsapp','address','description','products','website','instagram','facebook','youtube','maps'].forEach(k=>d[k]=fd.get(k)||'');
+  d.logo=await fileData(form.elements.logo.files[0]);d.photos=await Promise.all(Array.from(form.elements.photos.files).map(fileData));
+  google.script.run.withSuccessHandler(res=>{msg.textContent=res.message+' Registration ID: '+res.businessId;form.reset();formDistricts();btn.disabled=false;btn.textContent='Submit Registration'}).withFailureHandler(err=>{msg.textContent=err.message||String(err);btn.disabled=false;btn.textContent='Submit Registration'}).submitRegistration(d);
+ }catch(err){msg.textContent=err.message||String(err);btn.disabled=false;btn.textContent='Submit Registration'}
 }
-
-async function sendMessage(){
-  if(busy)return;
-  const typed=$("chatInput").value.trim();
-  if(!typed&&!selectedFiles.length)return;
-  busy=true;$("sendBtn").disabled=true;
-
-  try{
-    const content=await buildContent(typed,selectedFiles.slice());
-    if(!activeChatId){
-      const c={id:id(),title:(typed||"File conversation").slice(0,42),messages:[],updated:Date.now()};
-      chats.push(c);activeChatId=c.id;
-    }
-    const c=currentChat();
-    c.messages.push({role:"user",content});
-    c.updated=Date.now();
-    $("welcome").style.display="none";
-    $("messages").style.display="block";
-    addMessage("user",typed||"Please inspect my attachment.");
-    $("chatInput").value="";
-    selectedFiles=[];renderFiles();persist();renderHistory();
-
-    const thinking=addMessage("assistant","Thinking...");
-    thinking.classList.add("typing");
-    const reply=await api({
-      action:"chat",
-      messages:c.messages.slice(-30)
-    });
-    thinking.textContent=reply;
-    thinking.classList.remove("typing");
-    const bar=document.createElement("div");bar.className="messageactions";
-    const copy=document.createElement("button");copy.textContent="Copy";
-    copy.onclick=()=>copyText(reply);
-    const regen=document.createElement("button");regen.textContent="Regenerate";
-    regen.onclick=regenerateLast;
-    bar.append(copy,regen);thinking.append(bar);
-    c.messages.push({role:"assistant",content:reply});
-    c.updated=Date.now();persist();renderHistory();
-  }catch(e){
-    addMessage("assistant","Sorry, something went wrong: "+e.message);
-  }finally{
-    busy=false;$("sendBtn").disabled=false;scrollBottom();
-  }
+function loadPending(){
+ const key=document.getElementById('adminKey').value,box=document.getElementById('pending');box.textContent='Loading...';
+ google.script.run.withSuccessHandler(rows=>{box.innerHTML='';if(!rows.length){box.textContent='No pending registrations';return}rows.forEach(r=>{const div=document.createElement('div');div.className='adminrow';const title=document.createElement('strong');title.textContent=r.name+' — '+r.id;const info=document.createElement('div');info.textContent=[r.owner,r.sector,r.district+', '+r.state,r.mobile].join(' | ');const yes=document.createElement('button');yes.className='primary';yes.textContent='Approve';yes.onclick=()=>adminAction('approveRegistration',key,r.row);const no=document.createElement('button');no.className='secondary';no.textContent='Reject';no.onclick=()=>adminAction('rejectRegistration',key,r.row);div.append(title,info,yes,no);box.appendChild(div)})}).withFailureHandler(err=>box.textContent=err.message||String(err)).adminGetPending(key);
 }
-
-async function regenerateLast(){
-  if(busy||!activeChatId)return;
-  const c=currentChat();
-  if(!c||!c.messages.length)return;
-  if(c.messages[c.messages.length-1].role==="assistant")c.messages.pop();
-  if(!c.messages.length)return;
-  $("messages").innerHTML="";
-  c.messages.forEach(m=>{
-    const t=typeof m.content==="string"?m.content:
-      m.content.filter(x=>x.type==="text").map(x=>x.text).join("\n")+" [Image attached]";
-    addMessage(m.role,t);
-  });
-  const thinking=addMessage("assistant","Thinking...");
-  thinking.classList.add("typing");
-  busy=true;$("sendBtn").disabled=true;
-  try{
-    const reply=await api({action:"chat",messages:c.messages.slice(-30)});
-    thinking.textContent=reply;thinking.classList.remove("typing");
-    const bar=document.createElement("div");bar.className="messageactions";
-    const copy=document.createElement("button");copy.textContent="Copy";copy.onclick=()=>copyText(reply);
-    const regen=document.createElement("button");regen.textContent="Regenerate";regen.onclick=regenerateLast;
-    bar.append(copy,regen);thinking.append(bar);
-    c.messages.push({role:"assistant",content:reply});persist();
-  }catch(e){thinking.textContent="Error: "+e.message;thinking.classList.remove("typing")}
-  finally{busy=false;$("sendBtn").disabled=false;scrollBottom()}
-}
-
-$("sendBtn").onclick=sendMessage;
-$("chatInput").onkeydown=e=>{
-  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
-};
-document.querySelectorAll(".suggestion").forEach(b=>{
-  b.onclick=()=>{$("chatInput").value=b.dataset.text;$("chatInput").focus()}
-});
-
-document.querySelectorAll("[data-page]").forEach(b=>{
-  b.onclick=()=>showPage(b.dataset.page);
-});
-$("newChat").onclick=newChat;
-$("menuBtn").onclick=()=>$("sidebar").classList.add("open");
-$("closeSidebar").onclick=()=>$("sidebar").classList.remove("open");
-$("clearHistory").onclick=()=>{
-  if(confirm("Clear all saved chat history?")){
-    chats=[];activeChatId=null;persist();newChat();
-  }
-};
-document.querySelectorAll("[data-mode]").forEach(b=>{
-  b.onclick=()=>{
-    currentMode=b.dataset.mode;
-    document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));
-  };
-});
-
-async function runSpecial(prompt,errorId,resultId,actionsId){
-  if(busy)return null;
-  $(errorId).textContent="";
-  $(resultId).classList.add("hidden");
-  $(actionsId).classList.add("hidden");
-  busy=true;
-  try{
-    const answer=await api({
-      action:"chat",
-      messages:[{
-        role:"user",
-        content:"Response style: "+currentMode+".\n"+prompt
-      }]
-    });
-    $(resultId).textContent=answer;
-    $(resultId).classList.remove("hidden");
-    $(actionsId).classList.remove("hidden");
-    return answer;
-  }catch(e){
-    $(errorId).textContent=e.message;
-    return null;
-  }finally{busy=false}
-}
-
-document.querySelectorAll("[data-code]").forEach(b=>{
-  b.onclick=()=>{
-    $("codeIdea").value=b.dataset.code+" ";
-    $("codeIdea").focus();
-  };
-});
-
-$("codeRun").onclick=async()=>{
-  const topic=$("codeIdea").value.trim();
-  if(!topic){$("codeError").textContent="Enter your code or requirement.";return}
-  codeAnswer=await runSpecial(
-    "Technology: "+$("codeTech").value+
-    "\nTask: "+topic,
-    "codeError","codeResult","codeActions"
-  );
-};
-$("codeCopy").onclick=()=>copyText(codeAnswer);
-$("codeToChat").onclick=()=>{
-  $("chatInput").value="Continue helping me with this code:\n"+codeAnswer;
-  showPage("chat");$("chatInput").focus();
-};
-
-document.querySelectorAll("[data-doc]").forEach(b=>{
-  b.onclick=()=>{
-    $("docTopic").value=b.dataset.doc;
-    $("docTopic").scrollIntoView({behavior:"smooth",block:"center"});
-  };
-});
-
-$("docGenerate").onclick=async()=>{
-  if(busy)return;
-  const topic=$("docTopic").value.trim();
-  if(!topic){$("docError").textContent="Enter a document topic.";return}
-  $("docError").textContent="";
-  $("docGenerate").disabled=true;
-  $("docGenerate").textContent="Creating document...";
-  $("docOutputPanel").classList.add("hidden");
-  try{
-    currentDocument=await api({
-      action:"document",
-      topic,
-      documentType:$("docType").value,
-      language:$("docLanguage").value,
-      level:$("docLevel").value
-    });
-    $("docOutputTitle").textContent=topic;
-    $("docOutput").textContent=currentDocument;
-    $("docOutputPanel").classList.remove("hidden");
-  }catch(e){$("docError").textContent=e.message}
-  finally{
-    $("docGenerate").disabled=false;
-    $("docGenerate").textContent="Create Document ↗";
-  }
-};
-
-$("copyDoc").onclick=()=>copyText(currentDocument);
-
-$("pdfDownload").onclick=async()=>{
-  if(!currentDocument)return;
-  if(!window.html2pdf){alert("PDF library could not load.");return}
-  const element=document.createElement("div");
-  element.id="docPreview";
-  element.textContent=currentDocument;
-  document.body.append(element);
-  try{
-    await html2pdf().set({
-      margin:12,
-      filename:($("docTopic").value||"PROMPTING-Document").replace(/[^\w-]+/g,"-")+".pdf",
-      image:{type:"jpeg",quality:0.95},
-      html2canvas:{scale:2,useCORS:true},
-      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
-    }).from(element).save();
-  }catch(e){alert("PDF creation failed: "+e.message)}
-  finally{element.remove()}
-};
-
-$("docxDownload").onclick=async()=>{
-  if(!currentDocument)return;
-  if(!window.docx){alert("DOCX library could not load.");return}
-  try{
-    const lines=currentDocument.split("\n");
-    const paragraphs=lines.map(line=>{
-      const heading=line.startsWith("#");
-      const text=line.replace(/^#{1,6}\s*/,"").replace(/\*\*/g,"").replace(/`/g,"");
-      return new docx.Paragraph({
-        text,
-        heading:heading?docx.HeadingLevel.HEADING_1:undefined,
-        spacing:{after:160}
-      });
-    });
-    const doc=new docx.Document({
-      sections:[{properties:{},children:paragraphs}]
-    });
-    const blob=await docx.Packer.toBlob(doc);
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download=($("docTopic").value||"PROMPTING-Document")+".docx";
-    a.click();
-    URL.revokeObjectURL(url);
-  }catch(e){alert("DOCX creation failed: "+e.message)}
-};
-
-$("researchRun").onclick=async()=>{
-  const topic=$("researchTopic").value.trim();
-  if(!topic){$("researchError").textContent="Enter a research topic.";return}
-  researchAnswer=await runSpecial(
-    "Perform a "+$("researchDepth").value+
-    " research-style explanation of this topic. Separate established facts, " +
-    "practical recommendations and any uncertainties. Do not invent sources.\nTopic: "+topic,
-    "researchError","researchResult","researchActions"
-  );
-};
-$("researchCopy").onclick=()=>copyText(researchAnswer);
-$("researchChat").onclick=()=>{
-  $("chatInput").value="Continue this research:\n"+researchAnswer;
-  showPage("chat");
-};
-
-$("genButton").onclick=async()=>{
-  if(busy)return;
-  const idea=$("genIdea").value.trim();
-  if(!idea){$("genError").textContent="Enter your idea.";return}
-  $("genError").textContent="";
-  $("genButton").disabled=true;
-  $("genButton").textContent="Generating...";
-  try{
-    generatedPrompt=await api({
-      action:"generate",
-      idea,
-      category:$("genCategory").value,
-      style:$("genStyle").value
-    });
-    $("genResult").textContent=generatedPrompt;
-    $("genResult").classList.remove("hidden");
-    $("genActions").classList.remove("hidden");
-  }catch(e){$("genError").textContent=e.message}
-  finally{
-    $("genButton").disabled=false;
-    $("genButton").textContent="Generate with AI ↗";
-  }
-};
-$("copyGen").onclick=()=>copyText(generatedPrompt);
-$("downloadGen").onclick=()=>{
-  const blob=new Blob([generatedPrompt],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download="prompting-prompt.txt";a.click();
-  URL.revokeObjectURL(url);
-};
-$("useInChat").onclick=()=>{
-  $("chatInput").value=generatedPrompt;
-  showPage("chat");
-};
-
-renderHistory();
-showPage("chat");
+function adminAction(fn,key,row){google.script.run.withSuccessHandler(()=>{loadPending();refreshApproved()}).withFailureHandler(err=>alert(err.message||String(err)))[fn](key,row)}
+window.addEventListener('load',init);
 </script>
 </body>
 </html>
