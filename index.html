@@ -22,8 +22,6 @@
     .primary{background:#111;color:#fff;flex:1}.secondary{background:#eee;color:#111}
     .note{font-size:12px;color:#666;margin:10px 0}.hidden{display:none!important}
     #message{font-size:13px;margin-top:10px;white-space:pre-wrap}
-    .admin{max-width:760px;margin:24px auto;padding:12px;border-top:1px solid #eee}
-    .admin h3{font-size:14px;font-weight:600}.adminrow{border:1px solid #eee;padding:10px;border-radius:9px;margin:8px 0;font-size:13px}
     @media(max-width:520px){.filters{grid-template-columns:1fr 1fr}.filters select:last-child{grid-column:1/-1}.wall{gap:3px;padding:0 8px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:16px;margin:4px auto}}
   </style>
 </head>
@@ -39,15 +37,6 @@
   </section>
 
   <main id="wall" class="wall"></main>
-
-  <section class="admin">
-    <h3>Admin</h3>
-    <div class="formgrid">
-      <div class="field"><label>Admin Key</label><input id="adminKey" type="password" placeholder="Admin key"></div>
-      <div class="field" style="display:flex;align-items:end"><button class="primary" onclick="loadPending()">Load Pending</button></div>
-    </div>
-    <div id="pending"></div>
-  </section>
 
   <div class="modal" id="registrationModal">
     <div class="panel">
@@ -120,11 +109,6 @@ async function submitForm(e){
   google.script.run.withSuccessHandler(res=>{msg.textContent=res.message+' Registration ID: '+res.businessId;form.reset();formDistricts();btn.disabled=false;btn.textContent='Submit Registration'}).withFailureHandler(err=>{msg.textContent=err.message||String(err);btn.disabled=false;btn.textContent='Submit Registration'}).submitRegistration(d);
  }catch(err){msg.textContent=err.message||String(err);btn.disabled=false;btn.textContent='Submit Registration'}
 }
-function loadPending(){
- const key=document.getElementById('adminKey').value,box=document.getElementById('pending');box.textContent='Loading...';
- google.script.run.withSuccessHandler(rows=>{box.innerHTML='';if(!rows.length){box.textContent='No pending registrations';return}rows.forEach(r=>{const div=document.createElement('div');div.className='adminrow';const title=document.createElement('strong');title.textContent=r.name+' — '+r.id;const info=document.createElement('div');info.textContent=[r.owner,r.sector,r.district+', '+r.state,r.mobile].join(' | ');const yes=document.createElement('button');yes.className='primary';yes.textContent='Approve';yes.onclick=()=>adminAction('approveRegistration',key,r.row);const no=document.createElement('button');no.className='secondary';no.textContent='Reject';no.onclick=()=>adminAction('rejectRegistration',key,r.row);div.append(title,info,yes,no);box.appendChild(div)})}).withFailureHandler(err=>box.textContent=err.message||String(err)).adminGetPending(key);
-}
-function adminAction(fn,key,row){google.script.run.withSuccessHandler(()=>{loadPending();refreshApproved()}).withFailureHandler(err=>alert(err.message||String(err)))[fn](key,row)}
 window.addEventListener('load',init);
 </script>
 </body>
