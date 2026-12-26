@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#111827;font:14px Arial,sans-serif}
+    .wrap{max-width:1100px;margin:auto;padding:22px 14px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:15px;padding:18px;margin-bottom:14px}
+    h1{font-size:22px;margin:0 0 15px}h2{font-size:18px;margin:0 0 10px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #d8dde4;border-radius:9px;font:inherit;margin:5px 0 10px}
+    button{padding:10px 14px;border:0;border-radius:9px;background:#111827;color:white;font-weight:700;cursor:pointer;margin:3px}
+    button.reject{background:#b42318}button.light{background:#eef0f3;color:#111827}
+    .hidden{display:none}.muted{color:#667085}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .item{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;border-top:1px solid #e5e7eb;padding:16px 0}
+    .media img{max-width:100%;max-height:170px;object-fit:contain;border-radius:8px;margin:4px}
+    .media video{max-width:100%;max-height:190px;margin:4px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#fef3c7;font-size:11px}
+    .status{min-height:20px;color:#475467}.login{max-width:420px;margin:70px auto}
+    @media(max-width:650px){.item{grid-template-columns:1fr}.wrap{padding:12px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section id="loginBox" class="card login">
+    <h1>Private Admin Login</h1>
+    <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button onclick="login()">Login</button>
+    <div id="loginStatus" class="status"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="row" style="justify-content:space-between">
+      <h1>Business Approval Dashboard</h1>
+      <button class="light" onclick="logout()">Logout</button>
+    </div>
+    <div class="card row">
+      <select id="statusFilter" style="max-width:220px;margin:0" onchange="loadRows()">
+        <option>Pending</option><option>Approved</option><option>Rejected</option><option>All</option>
+      </select>
+      <button onclick="loadRows()">Refresh</button>
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="rows" class="card"></div>
+    <div id="dashStatus" class="status"></div>
+  </section>
+</div>
+<script>
+let token='';
+function login(){
+  const p=document.getElementById('password').value;
+  document.getElementById('loginStatus').textContent='Checking...';
+  google.script.run.withSuccessHandler(r=>{token=r.token;document.getElementById('loginBox').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');loadRows();})
+    .withFailureHandler(e=>document.getElementById('loginStatus').textContent=e.message||String(e)).adminLogin(p);
+}
+function logout(){google.script.run.withSuccessHandler(()=>{token='';location.reload();}).adminLogout(token);}
+function loadRows(){
+  const status=document.getElementById('statusFilter').value;
+  document.getElementById('rows').textContent='Loading...';
+  google.script.run.withSuccessHandler(renderRows).withFailureHandler(e=>document.getElementById('dashStatus').textContent=e.message||String(e)).adminGetRegistrations(token,status);
+}
+function renderRows(items){
+  const root=document.getElementById('rows');root.innerHTML='';
+  document.getElementById('count').textContent=items.length+' records';
+  if(!items.length){root.textContent='No registrations found.';return;}
+  items.forEach(x=>{
+    const item=document.createElement('div');item.className='item';
+    const details=document.createElement('div');
+    const h=document.createElement('h2');h.textContent=x.companyName;details.appendChild(h);
+    const p=document.createElement('p');p.textContent=[x.ownerName,x.mobile,'WhatsApp: '+x.whatsapp,x.sector,x.district,x.state].join(' • ');details.appendChild(p);
+    const address=document.createElement('p');address.textContent=x.address;details.appendChild(address);
+    const desc=document.createElement('p');desc.textContent=x.businessDescription;details.appendChild(desc);
+    const ad=document.createElement('h3');ad.textContent=x.adTitle;details.appendChild(ad);
+    const adDesc=document.createElement('p');adDesc.textContent=x.adDescription;details.appendChild(adDesc);
+    if(x.website){const a=document.createElement('a');a.href=x.website;a.target='_blank';a.rel='noopener';a.textContent=x.website;details.appendChild(a);}
+    const pill=document.createElement('span');pill.className='pill';pill.textContent=x.status+(x.pixelNumber?' • Pixel '+x.pixelNumber:'');details.appendChild(pill);
+    const note=document.createElement('textarea');note.placeholder='Admin note (optional)';note.value=x.adminNote||'';details.appendChild(note);
+    const actions=document.createElement('div');
+    [['Approve','Approved',''],['Reject','Rejected','reject'],['Set Pending','Pending','light']].forEach(a=>{
+      const b=document.createElement('button');b.textContent=a[0];if(a[2])b.className=a[2];
+      b.onclick=()=>review(x.id,a[1],note.value);actions.appendChild(b);
+    });
+    const del=document.createElement('button');del.textContent='Delete';del.className='reject';del.onclick=()=>{if(confirm('Delete this registration permanently?'))deleteRow(x.id);};actions.appendChild(del);
+    details.appendChild(actions);
+    const media=document.createElement('div');media.className='media';
+    if(x.logoUrl){const label=document.createElement('b');label.textContent='Company Logo';media.appendChild(label);const im=document.createElement('img');im.src=x.logoUrl;media.appendChild(im);}
+    if(x.adImageUrl){const label=document.createElement('b');label.textContent='Advertisement Image';media.appendChild(label);const im=document.createElement('img');im.src=x.adImageUrl;media.appendChild(im);}
+    if(x.videoUrl){const label=document.createElement('b');label.textContent='Advertisement Video';media.appendChild(label);const v=document.createElement('video');v.src=x.videoUrl;v.controls=true;media.appendChild(v);}
+    item.appendChild(details);item.appendChild(media);root.appendChild(item);
+  });
+}
+function review(id,decision,note){
+  document.getElementById('dashStatus').textContent='Saving...';
+  google.script.run.withSuccessHandler(()=>{document.getElementById('dashStatus').textContent='Updated.';loadRows();})
+    .withFailureHandler(e=>document.getElementById('dashStatus').textContent=e.message||String(e)).adminReview(token,id,decision,note);
+}
+function deleteRow(id){
+  google.script.run.withSuccessHandler(()=>loadRows()).withFailureHandler(e=>alert(e.message||String(e))).adminDeleteRegistration(token,id);
+}
+</script>
+</body>
+</html>
