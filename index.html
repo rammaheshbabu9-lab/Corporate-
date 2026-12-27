@@ -4,223 +4,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MILLION PIXEL</title>
+<title>PROMTING GLOBAL - AI Prompt Studio</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6fa;color:#151515}
-header{height:65px;background:#fff;display:flex;align-items:center;
-justify-content:center;position:sticky;top:0;z-index:10;
-box-shadow:0 2px 10px #0001}
-.logo{display:grid;grid-template-columns:repeat(2,17px);gap:4px;cursor:pointer}
-.logo span{width:17px;height:17px;background:#111;border-radius:4px}
-.filters{display:flex;gap:10px;padding:14px;overflow-x:auto;
-background:#fff;justify-content:center}
-select{padding:11px;border:1px solid #ddd;border-radius:8px;
-background:#fff;min-width:120px;outline:none}
-main{max-width:850px;margin:18px auto;padding:10px}
-.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
-.pixel{aspect-ratio:1;background:#e1e4ea;border-radius:3px;
-overflow:hidden;cursor:pointer;display:flex;align-items:center;
-justify-content:center}
-.pixel img{width:100%;height:100%;object-fit:cover}
-.pixel:hover{outline:2px solid #d6a62e}
-.ad{max-width:850px;margin:20px auto;background:#fff;
-min-height:100px;border:1px dashed #ccc;display:flex;
-align-items:center;justify-content:center;color:#999;font-size:12px}
-#register{display:none;position:fixed;inset:0;background:#0009;
-z-index:30;overflow:auto;padding:20px}
-.formbox{background:#fff;max-width:550px;margin:20px auto;
-padding:22px;border-radius:14px}
-.formbox h2{margin-bottom:18px}
-.formbox h3{margin:18px 0 10px;font-size:15px}
-input,textarea{width:100%;padding:12px;margin:6px 0;
-border:1px solid #ddd;border-radius:7px;font-size:14px}
-textarea{min-height:75px}
-button{padding:12px 18px;border:0;border-radius:7px;
-background:#111;color:#fff;cursor:pointer}
-.actions{display:flex;gap:10px;margin-top:12px}
-.close{background:#777}
-@media(max-width:600px){
-.filters{justify-content:flex-start}
-main{padding:8px;margin:10px auto}
-.grid{gap:2px}
-.pixel{border-radius:2px}
-.ad{margin:15px 10px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif}
+header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.tag{font-size:11px;letter-spacing:2px;color:#777}
+main{max-width:1120px;margin:65px auto;padding:0 22px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:35px;margin:0 0 12px}
+.hero p{color:#777;font-size:14px}
+.search{display:flex;gap:10px;max-width:850px;margin:32px auto 15px}
+input{flex:1;min-width:0;padding:17px;border:1px solid #ddd;border-radius:8px;font-size:15px;outline:none}
+input:focus{border-color:#111}
+button{background:#111;color:white;border:0;border-radius:8px;padding:15px 25px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.status{text-align:center;font-size:13px;color:#777;min-height:35px;overflow-wrap:anywhere}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.panel{border:1px solid #e8e8e8;border-radius:12px;padding:21px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.panel h3{font-size:13px;margin:0;letter-spacing:.5px}
+.small{background:white;color:#111;border:1px solid #ddd;padding:9px 12px;font-size:12px}
+#prompt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14px;color:#444;min-height:220px}
+.empty{text-align:center;color:#aaa;padding:65px 10px;font-size:13px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.image-card{border:1px solid #eee;border-radius:8px;overflow:hidden;min-width:0}
+.image-card img{width:100%;height:145px;object-fit:cover;display:block;background:#f5f5f5}
+.image-card a{display:block;padding:10px;color:#111;font-size:12px;text-decoration:none;overflow-wrap:anywhere}
+.image-title{font-size:11px;color:#888;padding:0 10px 10px;overflow-wrap:anywhere}
+footer{text-align:center;color:#aaa;font-size:11px;padding:45px 10px}
+@media(max-width:700px){
+ header{padding:0 16px}
+ .logo{font-size:18px}
+ .tag{font-size:9px}
+ main{margin:42px auto}
+ .hero h1{font-size:27px}
+ .results{grid-template-columns:1fr}
+ .search{gap:7px}
+ .search input{padding:14px;font-size:13px}
+ .search button{padding:12px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo" onclick="openRegistration()" title="Business Registration">
-<span></span><span></span><span></span><span></span>
-</div>
+ <div class="logo">PROMTING GLOBAL</div>
+ <div class="tag">AI PROMPT STUDIO</div>
 </header>
 
-<div class="filters">
-<select id="state" onchange="filterDistricts()">
-<option value="">All States</option>
-</select>
-<select id="district">
-<option value="">All Districts</option>
-</select>
-<select id="sector">
-<option value="">All Sectors</option>
-<option>Technology</option>
-<option>Manufacturing</option>
-<option>Retail</option>
-<option>Education</option>
-<option>Healthcare</option>
-<option>Food</option>
-<option>Finance</option>
-<option>Other</option>
-</select>
-</div>
-
 <main>
-<div class="grid" id="pixelGrid"></div>
+ <section class="hero">
+  <h1>Turn Your Ideas Into Reality.</h1>
+  <p>One Idea. Infinite Possibilities.</p>
+ </section>
+
+ <div class="search">
+  <input id="idea" placeholder="Describe your idea..."
+   onkeydown="if(event.key==='Enter')generate()">
+  <button id="generateBtn" onclick="generate()">Generate ↗</button>
+ </div>
+
+ <div id="status" class="status">Enter your idea to get started.</div>
+
+ <section class="results">
+  <div class="panel">
+   <div class="panel-head">
+    <h3>AI GENERATED PROMPT</h3>
+    <button class="small" onclick="copyPrompt()">Copy Prompt</button>
+   </div>
+   <div id="prompt" class="empty">Your generated prompt will appear here.</div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head">
+    <h3>RELATED IMAGES</h3>
+    <span class="tag">IMAGE SEARCH</span>
+   </div>
+   <div id="gallery" class="empty">Related images will appear here.</div>
+  </div>
+ </section>
 </main>
 
-<div class="ad">ADVERTISEMENT</div>
-
-<div id="register">
-<div class="formbox">
-<h2>Business Registration</h2>
-<form id="businessForm">
-<h3>Business Details</h3>
-<input name="companyName" placeholder="Company Name *" required>
-<input name="ownerName" placeholder="Owner Name *" required>
-<input name="mobile" placeholder="Mobile Number *" required>
-<input name="whatsapp" placeholder="WhatsApp Number *" required>
-
-<select name="businessSector" required>
-<option value="">Select Business Sector *</option>
-<option>Technology</option><option>Manufacturing</option>
-<option>Retail</option><option>Education</option>
-<option>Healthcare</option><option>Food</option>
-<option>Finance</option><option>Other</option>
-</select>
-
-<select name="businessState" id="formState" required>
-<option value="">Select State *</option>
-</select>
-<input name="district" placeholder="District *" required>
-<textarea name="address" placeholder="Full Business Address *" required></textarea>
-<textarea name="businessDescription" placeholder="Business Description"></textarea>
-
-<h3>Advertising Your Business</h3>
-<input name="adTitle" placeholder="Advertisement Title *" required>
-<label>Company Logo *</label>
-<input type="file" name="logo" accept="image/*" required>
-<label>Advertisement Image *</label>
-<input type="file" name="adImage" accept="image/*" required>
-<label>Advertisement Video (Optional - MP4, Max 60 sec)</label>
-<input type="file" name="video" accept="video/mp4">
-<textarea name="adDescription" placeholder="Advertisement Description *" required></textarea>
-<input name="website" placeholder="Website Link">
-<input name="social" placeholder="Social Media Links">
-
-<div class="actions">
-<button type="submit">Submit Registration</button>
-<button type="button" class="close" onclick="closeRegistration()">Close</button>
-</div>
-</form>
-</div>
-</div>
+<footer>PROMTING GLOBAL · One Idea. Infinite Possibilities.</footer>
 
 <script>
-const states = [
-"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar",
-"Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh",
-"Jharkhand","Karnataka","Kerala","Madhya Pradesh",
-"Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland",
-"Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
-"Telangana","Tripura","Uttar Pradesh","Uttarakhand",
-"West Bengal","Andaman and Nicobar Islands","Chandigarh",
-"Dadra and Nagar Haveli and Daman and Diu","Delhi",
-"Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
-];
+const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
+let apiKey = "";
+let generatedPrompt = "";
 
-const stateSelect=document.getElementById("state");
-const formState=document.getElementById("formState");
+function getKey(){
+ if(apiKey) return apiKey;
 
-states.forEach(s=>{
- stateSelect.add(new Option(s,s));
- formState.add(new Option(s,s));
-});
-
-const grid=document.getElementById("pixelGrid");
-let businesses=[];
-let slide=0;
-
-function render(){
- const state=stateSelect.value;
- const district=document.getElementById("district").value;
- const sector=document.getElementById("sector").value;
-
- let filtered=businesses.filter(b=>
- (!state||b.state===state)&&
- (!district||b.district===district)&&
- (!sector||b.sector===sector)
+ const entered = window.prompt(
+  "Enter your NEW Gemini API Key:"
  );
 
- const pages=Math.max(1,Math.ceil(filtered.length/100));
- slide=slide%pages;
- const visible=filtered.slice(slide*100,slide*100+100);
+ if(!entered || !entered.trim()) return null;
 
- grid.innerHTML="";
- for(let i=0;i<100;i++){
-  const b=visible[i];
-  const cell=document.createElement("div");
-  cell.className="pixel";
-  if(b && b.logo){
-   const img=document.createElement("img");
-   img.src=b.logo;
-   img.alt=b.name||"Business";
-   cell.appendChild(img);
-   cell.title=b.name||"Business";
-   cell.onclick=()=>alert(b.name||"Business");
+ apiKey = entered.trim();
+ return apiKey;
+}
+
+async function apiRequest(url,key){
+ const response = await fetch(url,{
+  headers:{"x-goog-api-key":key}
+ });
+
+ const data = await response.json().catch(()=>({}));
+
+ if(!response.ok){
+  throw new Error(
+   "HTTP "+response.status+": "+
+   (data.error?.message || "API request failed")
+  );
+ }
+ return data;
+}
+
+async function getAvailableModels(key){
+ let token = "";
+ let models = [];
+
+ do{
+  let url = API_BASE+"/models?pageSize=100";
+  if(token) url += "&pageToken="+encodeURIComponent(token);
+
+  const data = await apiRequest(url,key);
+
+  models = models.concat(data.models || []);
+  token = data.nextPageToken || "";
+ }while(token);
+
+ const available = models.filter(model=>
+  model.name &&
+  model.supportedGenerationMethods &&
+  model.supportedGenerationMethods.includes("generateContent") &&
+  model.name.toLowerCase().includes("gemini")
+ );
+
+ if(!available.length){
+  throw new Error(
+   "No Gemini text-generation models are available for this API Key. Check Google AI Studio access."
+  );
+ }
+
+ const priority = [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen"
+ ];
+
+ available.sort((a,b)=>{
+  const an = a.name.replace("models/","");
+  const bn = b.name.replace("models/","");
+  const ai = priority.indexOf(an);
+  const bi = priority.indexOf(bn);
+  return (ai<0?999:ai)-(bi<0?999:bi);
+ });
+
+ return available;
+}
+
+async function generateWithModel(model,idea,key){
+ const modelId = model.name.replace(/^models\//,"");
+
+ const response = await fetch(
+  API_BASE+"/models/"+encodeURIComponent(modelId)+":generateContent",
+  {
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "x-goog-api-key":key
+   },
+   body:JSON.stringify({
+    contents:[{
+     parts:[{
+      text:
+       "You are PROMTING GLOBAL, a professional creative prompt engineer. "+
+       "Create a detailed, professional, ready-to-use AI prompt for this idea: "+
+       idea+
+       ". Understand the requested format: logo, poster, YouTube thumbnail, "+
+       "website, product design, photography or other creative work. "+
+       "Include composition, visual direction, lighting, colors, details, "+
+       "aspect ratio and quality. Return only the final prompt."
+     }]
+    }]
+   })
   }
-  grid.appendChild(cell);
+ );
+
+ const data = await response.json().catch(()=>({}));
+
+ if(!response.ok){
+  throw new Error(
+   "Model "+modelId+" - HTTP "+response.status+": "+
+   (data.error?.message || "Request failed")
+  );
+ }
+
+ const result = data.candidates?.[0]?.content?.parts
+  ?.map(p=>p.text || "").join("\n");
+
+ if(!result){
+  throw new Error("Model "+modelId+" returned no text.");
+ }
+
+ return {text:result,model:modelId};
+}
+
+async function generateAIPrompt(idea,key){
+ const models = await getAvailableModels(key);
+ const errors = [];
+
+ for(const model of models){
+  try{
+   return await generateWithModel(model,idea,key);
+  }catch(error){
+   errors.push(error.message);
+
+   // Try another model for model-specific errors,
+   // but stop when the key, access or quota is the problem.
+   if(/HTTP (400|401|403|429)/.test(error.message)){
+    if(/429|quota|rate limit|resource exhausted/i.test(error.message)){
+     throw new Error("Gemini quota/rate limit reached. Check your Google AI Studio usage and try later.");
+    }
+    if(/401|403|API key|permission|access denied/i.test(error.message)){
+     throw new Error("API Key or permission error. Create/check your key in Google AI Studio.");
+    }
+   }
+  }
+ }
+
+ throw new Error(
+  "All available models failed. "+errors.slice(0,3).join(" | ")
+ );
+}
+
+async function searchImages(idea){
+ const gallery = document.getElementById("gallery");
+
+ try{
+  const url =
+   "https://commons.wikimedia.org/w/api.php"+
+   "?action=query"+
+   "&generator=search"+
+   "&gsrsearch="+encodeURIComponent(idea)+
+   "&gsrnamespace=6"+
+   "&gsrlimit=8"+
+   "&prop=imageinfo"+
+   "&iiprop=url"+
+   "&iiurlwidth=500"+
+   "&format=json"+
+   "&origin=*";
+
+  const response = await fetch(url);
+  if(!response.ok) throw new Error("Image search failed");
+
+  const data = await response.json();
+  const pages = Object.values(data.query?.pages || {})
+   .filter(p=>p.imageinfo?.[0]?.url);
+
+  gallery.innerHTML = "";
+
+  if(!pages.length){
+   gallery.className = "empty";
+   gallery.textContent = "No images found. Try a different idea.";
+   return;
+  }
+
+  gallery.className = "gallery";
+
+  pages.forEach(page=>{
+   const info = page.imageinfo[0];
+   const card = document.createElement("div");
+   card.className = "image-card";
+
+   const img = document.createElement("img");
+   img.src = info.thumburl || info.url;
+   img.alt = page.title || "Related image";
+   img.loading = "lazy";
+
+   const link = document.createElement("a");
+   link.href = info.descriptionurl || info.url;
+   link.target = "_blank";
+   link.rel = "noopener";
+   link.textContent = "Open / Download ↗";
+
+   const title = document.createElement("div");
+   title.className = "image-title";
+   title.textContent = page.title || "Image";
+
+   card.append(img,link,title);
+   gallery.appendChild(card);
+  });
+
+ }catch(error){
+  gallery.className = "empty";
+  gallery.textContent = "Image search unavailable. Try again later.";
  }
 }
 
-function filterDistricts(){
- document.getElementById("district").innerHTML=
- '<option value="">All Districts</option>';
- slide=0;
- render();
+async function generate(){
+ const idea = document.getElementById("idea").value.trim();
+ const btn = document.getElementById("generateBtn");
+ const status = document.getElementById("status");
+ const promptBox = document.getElementById("prompt");
+ const gallery = document.getElementById("gallery");
+
+ if(!idea){
+  status.textContent = "Please enter your idea.";
+  return;
+ }
+
+ btn.disabled = true;
+ btn.textContent = "Generating...";
+ generatedPrompt = "";
+
+ promptBox.className = "";
+ promptBox.textContent = "Connecting to Gemini...";
+
+ gallery.className = "empty";
+ gallery.textContent = "Searching related images...";
+
+ try{
+  const key = getKey();
+  if(!key) throw new Error("API Key was not entered.");
+
+  const imageTask = searchImages(idea);
+  const result = await generateAIPrompt(idea,key);
+
+  generatedPrompt = result.text;
+  promptBox.textContent = result.text;
+  status.textContent = "Prompt generated successfully · "+result.model;
+
+  await imageTask;
+
+ }catch(error){
+  promptBox.textContent = "Prompt generation failed.";
+  status.textContent = error.message;
+ }finally{
+  btn.disabled = false;
+  btn.textContent = "Generate ↗";
+ }
 }
 
-document.getElementById("district").onchange=()=>{slide=0;render()};
-document.getElementById("sector").onchange=()=>{slide=0;render()};
+async function copyPrompt(){
+ if(!generatedPrompt){
+  alert("Generate a prompt first.");
+  return;
+ }
 
-setInterval(()=>{
- const state=stateSelect.value;
- const district=document.getElementById("district").value;
- const sector=document.getElementById("sector").value;
- const filtered=businesses.filter(b=>
- (!state||b.state===state)&&
- (!district||b.district===district)&&
- (!sector||b.sector===sector)
- );
- const pages=Math.max(1,Math.ceil(filtered.length/100));
- if(pages>1){slide=(slide+1)%pages;render()}
-},40000);
-
-function openRegistration(){
- document.getElementById("register").style.display="block";
+ try{
+  await navigator.clipboard.writeText(generatedPrompt);
+  alert("Prompt copied!");
+ }catch(error){
+  alert("Copy unavailable. Select and copy the text manually.");
+ }
 }
-function closeRegistration(){
- document.getElementById("register").style.display="none";
-}
-
-document.getElementById("businessForm").addEventListener("submit",e=>{
- e.preventDefault();
- alert("Backend connection required. Registration is not saved yet.");
-});
-
-render();
 </script>
 </body>
 </html>
