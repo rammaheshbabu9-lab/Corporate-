@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLEANENG | Professional Cleaning Services</title>
+<style>
+:root{--green:#087a43;--dark:#06452d;--light:#eaf8ef;--text:#17251e;--muted:#68766e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);background:#f7faf8}
+header{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px #0000000c}
+.logo{font-size:27px;font-weight:900;color:var(--dark);letter-spacing:-1px}
+.logo span{color:#12a05a}
+nav{display:flex;gap:28px;align-items:center}
+nav a{color:#24352c;text-decoration:none;font-weight:650;font-size:14px}
+nav a:hover{color:var(--green)}
+.location{border:1px solid #dce7df;border-radius:25px;padding:10px 15px;background:#fff;font-weight:700}
+.hero{min-height:440px;display:flex;align-items:center;padding:55px 6%;background:linear-gradient(90deg,#fff 0%,#ffffffed 35%,#ffffff20 75%),url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1800&q=90') center/cover}
+.hero-content{max-width:540px}
+.eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-2.5px;margin:15px 0;color:#103b29}
+h1 span{color:#0b9951}
+.hero p{font-size:18px;line-height:1.6;color:#45554b;max-width:450px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin:25px 0;color:#214b34;font-weight:700;font-size:14px}
+.btn{border:0;background:var(--green);color:#fff;border-radius:12px;padding:15px 23px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 7px 18px #087a4330}
+.btn:hover{background:var(--dark)}
+.wrap{max-width:1250px;margin:auto;padding:35px 22px}
+.locationbar{background:white;border-radius:17px;padding:18px 22px;display:flex;gap:15px;align-items:center;flex-wrap:wrap;box-shadow:0 5px 20px #153b2510;margin-top:-48px;position:relative}
+.locationbar strong{font-size:17px}
+select,input,textarea{font:inherit;border:1px solid #d7e1da;border-radius:10px;padding:12px;background:#fff;min-width:0;width:100%;outline-color:var(--green)}
+.locationbar select{width:auto;min-width:190px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:35px 0 20px}
+.section-head h2{font-size:29px;margin:0 0 6px;letter-spacing:-1px}
+.section-head p{margin:0;color:var(--muted)}
+.search{max-width:300px}
+.services{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
+.service{background:white;border-radius:16px;overflow:hidden;border:1px solid #e4ebe6;box-shadow:0 4px 15px #183a2510;transition:.2s}
+.service:hover{transform:translateY(-4px);box-shadow:0 10px 24px #183a2518}
+.service img{width:100%;height:135px;object-fit:cover;display:block}
+.service-info{padding:13px;text-align:center}
+.service h3{font-size:15px;margin:0 0 7px}
+.price{font-size:19px;color:var(--green);font-weight:900}
+.price small{font-size:11px;color:var(--muted);font-weight:500}
+.qty{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:12px}
+.qty button{width:29px;height:29px;border:0;border-radius:50%;background:#d9f5e2;color:#087a43;font-size:20px;font-weight:900;cursor:pointer}
+.qty b{min-width:15px}
+.booking-layout{display:grid;grid-template-columns:.85fr 1.55fr .85fr;gap:20px;margin-top:35px;align-items:start}
+.panel{background:#fff;border:1px solid #e0e9e3;border-radius:18px;padding:21px;box-shadow:0 5px 20px #173a2510}
+.panel h2{font-size:21px;margin:0 0 8px}
+.panel p{font-size:13px;color:var(--muted);line-height:1.5}
+.cart-line{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid #edf1ee}
+.total{display:flex;justify-content:space-between;font-weight:800;margin:20px 0;font-size:17px}
+.total strong{font-size:27px;color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+.field.full{grid-column:1/-1}
+.field label span{color:#d33}
+.form-panel .btn,.track-panel .btn,.cart-panel .btn{width:100%;margin-top:12px}
+.track-panel{background:linear-gradient(145deg,#e9f9ee,#d6f2df)}
+.status{margin-top:15px;padding:12px;background:#fff;border-radius:10px;font-size:13px;line-height:1.6;display:none;white-space:pre-line}
+footer{background:#063e29;color:#fff;padding:35px 6%;margin-top:45px}
+.footer-inner{max-width:1250px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff}
+footer p{color:#c5ddce;font-size:13px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:950px){.services{grid-template-columns:repeat(3,1fr)}.booking-layout{grid-template-columns:1fr 1fr}.form-panel{grid-column:1/-1}}
+@media(max-width:600px){header{padding:0 4%;height:62px}nav{gap:12px}nav a{font-size:12px}.logo{font-size:22px}.location{padding:8px;font-size:12px}.hero{min-height:440px;padding:35px 6%;background-position:60% center}.hero-content{background:#ffffffd9;padding:18px;border-radius:15px}h1{font-size:43px}.hero p{font-size:15px}.trust{gap:12px;font-size:12px}.wrap{padding:25px 13px}.locationbar{margin-top:-25px}.locationbar select{width:100%}.services{grid-template-columns:repeat(2,1fr);gap:10px}.service img{height:105px}.service-info{padding:10px 5px}.service h3{font-size:13px}.booking-layout{grid-template-columns:1fr}.form-panel{grid-column:auto}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⌂ CLEAN<span>ENG</span></div>
+  <nav><a href="#services">Services</a><a href="#booking">Book</a><a href="#tracking">Track</a></nav>
+  <div class="location">📍 Bengaluru</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">PROFESSIONAL CLEANING SERVICES</div>
+    <h1>A Cleaner Space.<br><span>A Better Life.</span></h1>
+    <p>Professional home and office cleaning services at affordable prices. Enjoy a fresh, beautiful space without the stress.</p>
+    <div class="trust"><span>✓ Trusted & Safe</span><span>⚡ Quick Booking</span><span>✦ Quality Service</span></div>
+    <button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Book Your Service →</button>
+  </div>
+</section>
+<main class="wrap">
+  <div class="locationbar">
+    <div style="flex:1;min-width:180px"><strong>📍 Select Your Location</strong><div class="note">CLEANENG launch area: Bengaluru</div></div>
+    <select id="city"><option value="Bengaluru">Bengaluru</option></select>
+    <select id="area">
+      <option value="">Select Your Area</option>
+      <option>Whitefield</option><option>Marathahalli</option><option>Electronic City</option><option>HSR Layout</option><option>Sarjapur Road</option><option>BTM Layout</option><option>Koramangala</option><option>Indiranagar</option><option>Hebbal</option><option>Yelahanka</option><option>Bellandur</option><option>Jayanagar</option><option>JP Nagar</option><option>Banashankari</option><option>Rajajinagar</option><option>Malleshwaram</option><option>Vijayanagar</option><option>Other Bengaluru Area</option>
+    </select>
+    <strong style="color:var(--green)">✓ Bengaluru launch</strong>
+  </div>
+  <section id="services">
+    <div class="section-head"><div><h2>What service do you need?</h2><p>Choose from our professional cleaning services.</p></div><input class="search" id="search" placeholder="⌕ Search cleaning services..." oninput="filterServices()"></div>
+    <div class="services" id="serviceGrid"></div>
+  </section>
+  <section class="booking-layout" id="booking">
+    <div class="panel cart-panel"><h2>🛒 Your Booking</h2><div id="cartItems"><p class="note">No services selected yet.</p></div><div class="total"><span>Total Amount</span><strong id="total">₹0</strong></div><button class="btn" onclick="goToForm()">Continue to Book →</button><p class="note">✓ No advance payment. Pay after cleaning.</p></div>
+    <div class="panel form-panel">
+      <h2>▦ Complete Your Booking</h2><p>Enter your details to request a cleaning service.</p>
+      <form id="bookingForm"><div class="form-grid">
+        <div class="field"><label>Full Name <span>*</span></label><input id="customerName" required placeholder="Enter your name"></div>
+        <div class="field"><label>Mobile Number <span>*</span></label><input id="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></div>
+        <div class="field"><label>Booking Date <span>*</span></label><input id="date" type="date" required></div>
+        <div class="field"><label>Preferred Time <span>*</span></label><select id="time" required><option value="">Select time</option><option>8 AM - 10 AM</option><option>10 AM - 12 PM</option><option>12 PM - 2 PM</option><option>2 PM - 4 PM</option><option>4 PM - 6 PM</option></select></div>
+        <div class="field full"><label>House / Flat / Street Address <span>*</span></label><textarea id="address" rows="2" required placeholder="Enter complete address"></textarea></div>
+        <div class="field full"><label>Additional Notes</label><input id="notes" placeholder="Any special instructions?"></div>
+      </div><button class="btn" id="bookButton" type="submit">✓ Confirm Booking Request</button><div class="status" id="bookingResult"></div></form>
+    </div>
+    <div class="panel track-panel" id="tracking">
+      <h2>⌕ Track Your Booking</h2><p>Enter your Booking ID and mobile number to check your booking status.</p>
+      <form id="trackForm"><div class="field"><label>Booking ID</label><input id="bookingId" required placeholder="e.g. CLN123456"></div><br><div class="field"><label>Registered Mobile Number</label><input id="trackMobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Mobile number"></div><button class="btn" type="submit">Track Booking →</button></form>
+      <div class="status" id="trackResult"></div>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-inner"><div class="logo">⌂ CLEANENG</div><div><strong>Every Space. Every Day. Clean.</strong><p>Professional cleaning services in Bengaluru.</p></div><div><strong>Contact CLEANENG</strong><p>Customer support · Bengaluru, India</p></div></div></footer>
+<script>
+const API="https://script.google.com/macros/s/AKfycby-FtJfdIOv6xjHQmH5fLz-i8ofqOiRVkqZ075-VBKCvTeUeBHJXd_C5eFMxgWgWXpjqQ/exec";
+const services=[
+{id:"S001",name:"Home Cleaning",price:399,img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85"},
+{id:"S002",name:"Office Cleaning",price:349,img:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=85"},
+{id:"S003",name:"Bathroom Cleaning",price:179,img:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=85"},
+{id:"S004",name:"Kitchen Cleaning",price:249,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=85"},
+{id:"S005",name:"Floor Cleaning",price:179,img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=85"},
+{id:"S006",name:"Sofa Cleaning",price:349,img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=85"},
+{id:"S007",name:"Carpet Cleaning",price:249,img:"https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=700&q=85"},
+{id:"S008",name:"Window Cleaning",price:129,img:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=85"},
+{id:"S009",name:"Bike Cleaning",price:79,img:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=85"},
+{id:"S010",name:"Apartment Cleaning",price:699,img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85"}
+];
+const quantities={};services.forEach(s=>quantities[s.id]=0);
+function renderServices(list=services){document.getElementById("serviceGrid").innerHTML=list.map(s=>`<article class="service"><img src="${s.img}" alt="${s.name}" loading="lazy"><div class="service-info"><h3>${s.name}</h3><div class="price">₹${s.price}+ <small>starting</small></div><div class="qty"><button type="button" onclick="changeQty('${s.id}',-1)">−</button><b id="qty-${s.id}">${quantities[s.id]}</b><button type="button" onclick="changeQty('${s.id}',1)">+</button></div></div></article>`).join("");}
+function changeQty(id,n){quantities[id]=Math.max(0,quantities[id]+n);const el=document.getElementById("qty-"+id);if(el)el.textContent=quantities[id];renderCart();}
+function renderCart(){let selected=services.filter(s=>quantities[s.id]>0);let total=selected.reduce((sum,s)=>sum+s.price*quantities[s.id],0);document.getElementById("total").textContent="₹"+total;document.getElementById("cartItems").innerHTML=selected.length?selected.map(s=>`<div class="cart-line"><span>${s.name} × ${quantities[s.id]}</span><b>₹${s.price*quantities[s.id]}</b></div>`).join(""):'<p class="note">No services selected yet.</p>';}
+function filterServices(){let q=document.getElementById("search").value.toLowerCase();renderServices(services.filter(s=>s.name.toLowerCase().includes(q)));}
+function goToForm(){if(!services.some(s=>quantities[s.id]>0)){alert("Please select at least one service.");return;}document.getElementById("booking").scrollIntoView({behavior:"smooth"});}
+function showMessage(id,msg){const el=document.getElementById(id);el.style.display="block";el.textContent=msg;}
+function selectedItems(){return services.filter(s=>quantities[s.id]>0).map(s=>({serviceId:s.id,serviceName:s.name,quantity:quantities[s.id],unitPrice:s.price,subtotal:s.price*quantities[s.id]}));}
+const dateInput=document.getElementById("date");const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split("T")[0];
+document.getElementById("bookingForm").addEventListener("submit",async e=>{
+e.preventDefault();const items=selectedItems();if(!items.length){alert("Please select at least one service.");return;}const area=document.getElementById("area").value;if(!area){alert("Please select your Bengaluru area.");return;}
+const totalAmount=items.reduce((a,b)=>a+b.subtotal,0);const payload={action:"createBooking",customerName:document.getElementById("customerName").value.trim(),mobile:document.getElementById("mobile").value.trim(),city:"Bengaluru",area,address:document.getElementById("address").value.trim(),bookingDate:dateInput.value,preferredTime:document.getElementById("time").value,notes:document.getElementById("notes").value.trim(),items,totalAmount};
+const btn=document.getElementById("bookButton");btn.disabled=true;btn.textContent="Submitting...";showMessage("bookingResult","Sending your booking request...");
+try{const response=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||"Booking request failed.");const id=data.bookingId||data.id||data.booking?.bookingId||"";showMessage("bookingResult","Booking request received! Your Booking ID: "+id+". Please save this ID to track your request.");document.getElementById("bookingId").value=id;services.forEach(s=>quantities[s.id]=0);renderServices();renderCart();e.target.reset();}
+catch(err){showMessage("bookingResult","Unable to submit: "+err.message+". Please try again or contact CLEANENG.");}
+finally{btn.disabled=false;btn.textContent="✓ Confirm Booking Request";}
+});
+document.getElementById("trackForm").addEventListener("submit",async e=>{
+e.preventDefault();const payload={action:"trackBooking",bookingId:document.getElementById("bookingId").value.trim(),mobile:document.getElementById("trackMobile").value.trim()};showMessage("trackResult","Checking your booking...");
+try{const response=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||"Booking not found.");const b=data.booking||data.data||data;showMessage("trackResult","Booking ID: "+(b.bookingId||payload.bookingId)+"\nStatus: "+(b.bookingStatus||b.status||"Request received")+"\nDate: "+(b.bookingDate||"Not available")+"\nTime: "+(b.preferredTime||"Not available")+"\nPayment: "+(b.paymentStatus||"Pay after cleaning"));}
+catch(err){showMessage("trackResult","Unable to track: "+err.message);}
+});
+renderServices();renderCart();
+</script>
+</body>
+</html>
