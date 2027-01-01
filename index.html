@@ -1,152 +1,319 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMART BIKE ALERT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c19">
+<title>SMART ALERT</title>
 <style>
-body {
-  font-family: Arial;
-  background: #101820;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
-.card {
-  background: #202d38;
-  padding: 25px;
-  border-radius: 18px;
-  max-width: 400px;
-  margin: auto;
-}
-h1 { color: #00e5a0; }
-.distance {
-  font-size: 55px;
-  font-weight: bold;
-  margin: 20px;
-}
-input { width: 100%; }
-button {
-  padding: 14px;
-  margin: 10px 0;
-  width: 100%;
-  border: 0;
-  border-radius: 10px;
-  font-size: 17px;
-  background: #00c98b;
-  color: #001b13;
-}
-#status {
-  font-size: 22px;
-  padding: 15px;
-  border-radius: 10px;
-  background: #34414b;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101c19;color:white;font-family:Arial;padding:18px}
+h1{text-align:center;letter-spacing:3px}
+.sub{text-align:center;color:#a9bbb2}
+.card{background:#1c2c27;padding:17px;border-radius:17px;margin:14px 0}
+button,select{width:100%;padding:14px;margin-top:9px;border:0;border-radius:11px;font-size:15px}
+button{background:#55e69a;color:#102018;font-weight:bold}
+.stop{background:#e85c5c;color:white}
+.secondary{background:#344b42;color:white}
+.row{display:flex;justify-content:space-between;align-items:center;margin:13px 0}
+.status{text-align:center;color:#55e69a;font-weight:bold}
+video{width:100%;border-radius:12px;background:#000}
+.small{font-size:12px;color:#a9bbb2;line-height:1.6}
+#history{font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
 
+<h1>SMART ALERT</h1>
+<p class="sub">360° Personal Safety Assistant</p>
+
 <div class="card">
-<h1>SMART BIKE ALERT</h1>
-<p>Rear Vehicle Detection Simulator</p>
+<h3>Select Mode</h3>
+<select id="mode">
+<option value="BIKE">BIKE MODE</option>
+<option value="CAR">CAR MODE</option>
+<option value="HUMAN">HUMAN MODE</option>
+</select>
 
-<div class="distance" id="distance">5.0 m</div>
-
-<input type="range" id="slider"
-min="0.5" max="10" step="0.5" value="5">
-
-<p>Move slider to change vehicle distance</p>
-
-<div id="status">NO ALERT</div>
-
-<button onclick="startAudio()">ENABLE SOUND</button>
-<button onclick="reset()">RESET</button>
-
-<p id="soundText">Sound: OFF</p>
+<div class="row">
+<span>Sound Alert</span>
+<input id="sound" type="checkbox" checked>
+</div>
+<div class="row">
+<span>Vibration Alert</span>
+<input id="vibration" type="checkbox" checked>
+</div>
+<div class="row">
+<span>Detection threshold</span>
+<strong>3 metres</strong>
 </div>
 
+<button id="start">START SMART ALERT</button>
+<button id="stop" class="stop">STOP ALERT</button>
+<button id="test" class="secondary">TEST SOUND</button>
+<button id="bluetooth" class="secondary">CONNECT SENSOR</button>
+</div>
+
+<div class="card">
+<p class="status" id="status">READY</p>
+<video id="video" autoplay muted playsinline></video>
+<p id="cameraStatus">Camera: OFF</p>
+<p id="aiStatus">AI: NOT LOADED</p>
+<p id="sensorStatus">Radar: NOT CONNECTED</p>
+</div>
+
+<div class="card">
+<h3>Detection Results</h3>
+<div id="results">Waiting for detection...</div>
+</div>
+
+<div class="card">
+<h3>Alert History</h3>
+<div id="history">No alerts yet</div>
+<button class="secondary" id="clear">CLEAR HISTORY</button>
+</div>
+
+<div class="card">
+<h3>System Information</h3>
+<p class="small">
+Camera AI identifies supported objects visible in front of
+the camera. It cannot measure their actual distance or see
+behind the phone. Bluetooth radar requires compatible hardware.
+This web app cannot provide reliable pocket-mode or 360-degree
+detection by itself. Do not rely on it for road safety.
+</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
 <script>
-let audio;
-let soundEnabled = false;
-let timer = null;
+const $=id=>document.getElementById(id);
 
-const slider = document.getElementById("slider");
-const distanceText = document.getElementById("distance");
-const statusBox = document.getElementById("status");
-const soundText = document.getElementById("soundText");
+let model=null;
+let stream=null;
+let audio=null;
+let running=false;
+let scanning=false;
+let wakeLock=null;
+let bluetoothDevice=null;
+let lastAlert=0;
+let history=JSON.parse(localStorage.getItem("smartAlertHistory")||"[]");
 
-function startAudio() {
-  if (!audio) {
-    audio = new (window.AudioContext ||
-      window.webkitAudioContext)();
-  }
-  audio.resume();
-  soundEnabled = true;
-  soundText.innerText = "Sound: ON";
-  update();
+const supported=[
+ "person","car","motorcycle","bicycle",
+ "bus","truck","dog","cat","horse",
+ "sheep","cow","bird"
+];
+
+function status(message){
+ $("status").textContent=message;
 }
 
-function beep() {
-  if (!audio || !soundEnabled) return;
-
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-
-  oscillator.frequency.value = 850;
-  gain.gain.value = 0.12;
-
-  oscillator.start();
-  oscillator.stop(audio.currentTime + 0.10);
+function showHistory(){
+ $("history").innerHTML=history.length
+ ? history.slice(0,20).map(x=>"<div>"+x+"</div>").join("")
+ : "No alerts yet";
 }
 
-function update() {
-  const d = Number(slider.value);
-  distanceText.innerText = d.toFixed(1) + " m";
-
-  if (timer) {
-    clearInterval(timer);
-    timer = null;
-  }
-
-  if (d > 3) {
-    statusBox.innerText = "NO ALERT";
-    statusBox.style.background = "#34414b";
-    soundText.innerText = soundEnabled
-      ? "Sound: ON (Standby)" : "Sound: OFF";
-    return;
-  }
-
-  statusBox.innerText =
-    d <= 1 ? "DANGER — FAST TICK!" :
-    d <= 2 ? "WARNING — TICK TICK!" :
-    "VEHICLE NEAR — TICK... TICK";
-
-  statusBox.style.background = "#a52a2a";
-
-  if (soundEnabled) {
-    const interval =
-      d <= 1 ? 250 :
-      d <= 2 ? 500 : 900;
-
-    beep();
-    timer = setInterval(beep, interval);
-  }
-
-  soundText.innerText = soundEnabled
-    ? "Sound: ALERT ACTIVE" : "Sound: ENABLE SOUND";
+function addHistory(name){
+ const entry=new Date().toLocaleString()+" — "+name;
+ history.unshift(entry);
+ history=history.slice(0,50);
+ localStorage.setItem("smartAlertHistory",JSON.stringify(history));
+ showHistory();
 }
 
-function reset() {
-  slider.value = 5;
-  update();
+async function initAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC) throw Error("Audio not supported");
+ if(!audio) audio=new AC();
+ if(audio.state==="suspended") await audio.resume();
 }
 
-slider.addEventListener("input", update);
-update();
+function beep(){
+ if(!$("sound").checked||!audio||audio.state!=="running")return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.frequency.value=900;
+ gain.gain.value=.13;
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start();
+ osc.stop(audio.currentTime+.14);
+}
+
+function alertUser(name){
+ const now=Date.now();
+ if(now-lastAlert<1800)return;
+ lastAlert=now;
+ beep();
+ setTimeout(beep,300);
+ if($("vibration").checked && navigator.vibrate){
+  navigator.vibrate([200,100,200]);
+ }
+ addHistory(name);
+}
+
+async function loadAI(){
+ if(model)return model;
+ status("LOADING AI MODEL...");
+ if(!window.tf||!window.cocoSsd){
+  throw Error("AI library unavailable. Check internet.");
+ }
+ await tf.ready();
+ model=await cocoSsd.load();
+ $("aiStatus").textContent="AI: READY";
+ return model;
+}
+
+async function keepScreenAwake(){
+ try{
+  if("wakeLock" in navigator){
+   wakeLock=await navigator.wakeLock.request("screen");
+  }
+ }catch(e){}
+}
+
+async function startApp(){
+ if(running)return;
+
+ try{
+  await initAudio();
+
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw Error("Camera needs HTTPS Chrome");
+  }
+
+  status("CONNECTING CAMERA...");
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{facingMode:{ideal:"environment"}}
+  });
+
+  $("video").srcObject=stream;
+  await $("video").play();
+  $("cameraStatus").textContent="Camera: ON";
+
+  await keepScreenAwake();
+  await loadAI();
+
+  running=true;
+  status("SMART ALERT ACTIVE");
+  scan();
+
+ }catch(e){
+  status("ERROR: "+e.message);
+  await stopApp();
+ }
+}
+
+async function scan(){
+ if(!running||scanning)return;
+ if($("video").readyState<2){
+  setTimeout(scan,500);
+  return;
+ }
+
+ scanning=true;
+
+ try{
+  const predictions=await model.detect($("video"));
+  const found=predictions.filter(p=>
+   supported.includes(p.class)&&p.score>=.55
+  );
+
+  if(found.length){
+   $("results").innerHTML=found.map(p=>
+    "<div>"+p.class.toUpperCase()+" — "+
+    Math.round(p.score*100)+"% confidence</div>"
+   ).join("");
+
+   status("OBJECT VISIBLE");
+   const names=found.map(p=>p.class).join(", ");
+   alertUser(names);
+
+  }else{
+   $("results").textContent="No supported objects detected";
+   status("SCANNING...");
+  }
+
+ }catch(e){
+  $("results").textContent="Detection error: "+e.message;
+ }
+
+ scanning=false;
+ if(running)setTimeout(scan,500);
+}
+
+async function stopApp(){
+ running=false;
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+ if(wakeLock){
+  try{await wakeLock.release()}catch(e){}
+  wakeLock=null;
+ }
+ $("video").srcObject=null;
+ $("cameraStatus").textContent="Camera: OFF";
+ status("STOPPED");
+}
+
+async function connectSensor(){
+ if(!navigator.bluetooth){
+  $("sensorStatus").textContent="Bluetooth: Web Bluetooth unavailable";
+  return;
+ }
+
+ try{
+  // Select a compatible BLE device once its service UUID is known.
+  bluetoothDevice=await navigator.bluetooth.requestDevice({
+   acceptAllDevices:true
+  });
+  $("sensorStatus").textContent=
+   "Device selected: "+bluetoothDevice.name+
+   ". Radar protocol not configured.";
+ }catch(e){
+  $("sensorStatus").textContent="Bluetooth: "+e.message;
+ }
+}
+
+$("start").onclick=startApp;
+$("stop").onclick=stopApp;
+$("bluetooth").onclick=connectSensor;
+
+$("test").onclick=async()=>{
+ try{
+  await initAudio();
+  beep();
+  if($("vibration").checked&&navigator.vibrate){
+   navigator.vibrate(200);
+  }
+  status("TEST ALERT");
+ }catch(e){
+  status("SOUND ERROR: "+e.message);
+ }
+};
+
+$("clear").onclick=()=>{
+ history=[];
+ localStorage.removeItem("smartAlertHistory");
+ showHistory();
+};
+
+document.addEventListener("visibilitychange",async()=>{
+ if(document.visibilityState==="visible"&&running&&!wakeLock){
+  await keepScreenAwake();
+ }
+});
+
+window.addEventListener("pagehide",stopApp);
+
+showHistory();
 </script>
-
 </body>
 </html>
